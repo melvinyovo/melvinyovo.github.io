@@ -201,7 +201,7 @@
       intro: [
         X('skill', 'Un serious game rend les méthodes de design plus accessibles : on apprend en jouant, en enquêtant, en se trompant sans risque.', 'A serious game makes design methods more accessible: you learn by playing, investigating and making mistakes without risk.'),
         X('format', 'De 2 à 3 heures, pour 4 à 12 personnes, en présentiel comme à distance. Un prototype en papier permet de tester les règles avant toute mise en forme ; à distance, Miro ou FigJam remplacent le plateau.', '2 to 3 hours, for 4 to 12 people, on site or remote. A paper prototype lets you test the rules before any polish; remotely, Miro or FigJam replace the board.'),
-        X('tool', 'Pour fabriquer le jeu lui-même, des cartes et plateaux imprimés suffisent souvent ; un outil comme Figma permet d’en itérer vite la mise en page.', 'To make the game itself, printed cards and boards are often enough; a tool like Figma lets you iterate the layout quickly.')
+        X('skill', 'Un serious game aide à apprendre les approches centrées utilisateur par la pratique : on mène l’enquête, on formule des hypothèses et on confronte ses idées à des cas concrets, plutôt que de subir un cours.', 'A serious game helps people learn user-centred approaches by doing: you investigate, form hypotheses and test ideas against concrete cases, instead of sitting through a lecture.')
       ], sec: {}
     },
     'organizers': {

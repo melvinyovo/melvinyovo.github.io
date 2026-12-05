@@ -435,6 +435,11 @@
   .band-nav svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .band-nav .is-off { opacity:.45; pointer-events:none; box-shadow:none; }
   @media (max-width:560px){ .band-nav .btn{padding-inline:14px} }
+  .band-nav .np { display:inline-flex; flex-direction:column; align-items:center; gap:5px; font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:#3d3f4d; letter-spacing:.02em; }
+  .band-nav .np i { display:flex; gap:3px; }
+  .band-nav .np b { width:14px; height:4px; border-radius:2px; background:rgba(79,70,229,.18); }
+  .band-nav .np b.on { background:#4f46e5; }
+  @media (max-width:560px){ .band-nav{gap:8px} .band-nav .np b{width:9px} }
   /*end-band-nav*/
 
   /* ---------- Sélecteur de langue FR / EN ---------- */
@@ -602,7 +607,7 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
 <div class="band reveal">
   <div class="band-inner glass">
     <p>Voir d’autres réalisations</p>
-    <div class="band-nav" role="group" aria-label="Navigation entre les projets"><span class="btn liquid pv is-off" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Précédent</span><a class="btn liquid nx" href="serenite.html" rel="next">Suivant<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span class="sr"> : Sérénité</span></a></div>
+    <div class="band-nav" role="group" aria-label="Navigation entre les projets"><span class="btn liquid pv is-off" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Précédent</span><span class="np" role="img" aria-label="1 / 5">1 / 5<i aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b></i></span><a class="btn liquid nx" href="serenite.html" rel="next">Suivant<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span class="sr"> : Sérénité</span></a></div>
   </div>
 </div>
 
