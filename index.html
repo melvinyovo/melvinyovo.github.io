@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin YOVO – UX/UI Designer &amp; Product Designer | Portfolio</title>
+<meta name="description" content="Designer senior avec plus de 7 ans d’expérience dans la conception de produits digitaux et industriels : UX/UI, product design et user research.">
+<style>
+  :root {
+    --text: #0b0c14;
+    --text-soft: #3d3f4d;
+    --text-muted: #565868;
+    --focus: #3b3fd8;
+    --accent: #4f46e5;
+    --glass: rgba(255,255,255,.62);
+    --glass-border: rgba(255,255,255,.75);
+    --glass-edge: rgba(120,120,160,.16);
+    --shadow: 0 10px 40px rgba(20,20,40,.10), 0 2px 6px rgba(20,20,40,.06);
+    --pad: clamp(16px, 5.56vw, 80px);
+    --ease: cubic-bezier(.22,.9,.3,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: #eef0f8;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
+
+  /* Fond neutre quadrillé façon board / blueprint */
+  .grid-bg { position: fixed; inset: 0; z-index: -1; background-color: #f3f3f4;
+    background-image:
+      linear-gradient(rgba(20,20,30,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,20,30,.07) 1px, transparent 1px),
+      linear-gradient(rgba(20,20,30,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,20,30,.035) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: 0 0, 0 0, 0 0, 0 0; }
+  .grid-bg::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.75), transparent 60%); }
+
+  /* Barre de progression de lecture */
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 80; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, #0b0c14, #4f46e5); }
+
+  .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; background: #000; color: #fff; padding: 12px 16px; border-radius: 12px; text-decoration: none; }
+  .skip-link:focus { top: 16px; }
+
+  /* ---------- Verre ---------- */
+  .glass {
+    position: relative;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 var(--glass-edge);
+  }
+  /* reflet spéculaire qui suit le pointeur */
+  .glass::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.65), transparent 60%);
+    transition: opacity .35s var(--ease);
+  }
+  @media (hover: hover) { .glass:hover::after { opacity: 1; } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(255,255,255,.94); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+
+  /* Liquid glass : déformation de ce qui est derrière (Chromium) */
+  .liquid-ok .liquid {
+    -webkit-backdrop-filter: blur(6px) url(#liquid) saturate(180%) brightness(1.05);
+    backdrop-filter: blur(6px) url(#liquid) saturate(180%) brightness(1.05);
+    background: rgba(255,255,255,.42);
+  }
+
+  /* ---------- Navbar flottante ---------- */
+  .site-header { position: sticky; top: 12px; z-index: 50; padding: 0 clamp(8px, 2vw, 24px); }
+  .nav {
+    max-width: 1392px; margin: 0 auto; border-radius: 26px;
+    padding: 10px 14px 10px 24px; min-height: 68px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px;
+  }
+  .brand { display: flex; gap: 8px; font-size: 20px; text-decoration: none; }
+  .brand strong { font-weight: 600; }
+  .brand span { font-weight: 300; color: var(--text-muted); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; position: relative; z-index: 1; }
+  .nav li a {
+    position: relative; display: block; padding: 11px 18px; border-radius: 16px;
+    font-size: 16px; font-weight: 500; letter-spacing: .15px; color: #3b3a52; text-decoration: none;
+    transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+  }
+  .nav li a:hover { background: rgba(255,255,255,.7); transform: translateY(-1px); }
+  .nav li a[aria-current="page"] {
+    color: #000; font-weight: 700;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6));
+    box-shadow: 0 4px 14px rgba(79,70,229,.18), inset 0 1px 0 #fff;
+  }
+
+  /* ---------- Menu burger (petits écrans) ---------- */
+  .nav-toggle { display: none; }
+  .nav-panel { display: contents; }
+  @media (max-width: 1140px) {
+    .js .nav-toggle {
+      display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+      border-radius: 16px; border: 1px solid rgba(255,255,255,.9); color: #0b0c14; cursor: pointer;
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6));
+      box-shadow: 0 4px 14px rgba(20,20,40,.12), inset 0 1px 0 #fff;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .js .nav-toggle:active { transform: scale(.94); }
+    .bars { position: relative; display: block; width: 22px; height: 16px; }
+    .bars i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+      transition: transform .4s var(--ease), opacity .25s, top .4s var(--ease); }
+    .bars i:nth-child(1) { top: 0; }
+    .bars i:nth-child(2) { top: 7px; }
+    .bars i:nth-child(3) { top: 14px; }
+    .nav-toggle[aria-expanded="true"] .bars i:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+    .nav-toggle[aria-expanded="true"] .bars i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
+    .js .nav-panel {
+      display: grid; grid-template-rows: 0fr; flex-basis: 100%; visibility: hidden;
+      transition: grid-template-rows .45s var(--ease), visibility 0s .45s;
+    }
+    .js .nav-panel.open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+    .js .nav-panel ul { min-height: 0; overflow: hidden; flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+    .js .nav-panel li { opacity: 0; transform: translateY(-8px); transition: opacity .35s var(--ease), transform .45s var(--ease); }
+    .js .nav-panel.open li { opacity: 1; transform: none; }
+    .js .nav-panel.open li:nth-child(1) { transition-delay: .05s; }
+    .js .nav-panel.open li:nth-child(2) { transition-delay: .09s; }
+    .js .nav-panel.open li:nth-child(3) { transition-delay: .13s; }
+    .js .nav-panel.open li:nth-child(4) { transition-delay: .17s; }
+    .js .nav-panel.open li:nth-child(5) { transition-delay: .21s; }
+    .js .nav-panel li a { padding: 14px 16px; min-height: 48px; display: flex; align-items: center; font-size: 17px; }
+    .js .nav-panel ul { padding: 0; }
+    .js .nav-panel li:first-child { margin-top: 8px; }
+    .js .nav-panel li:last-child { margin-bottom: 4px; }
+    .js .nav { row-gap: 0; min-height: 0; align-content: flex-start; }
+    .js .nav { padding: 8px 10px 8px 20px; }
+    /* sans JS : la liste reste visible et passe à la ligne */
+    .nav ul { flex-wrap: wrap; }
+  }
+  @media (max-width: 400px) {
+    .brand { font-size: 18px; gap: 6px; }
+    .panel { padding: 22px 18px; }
+  }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 24px var(--pad) 8px; display: grid; gap: clamp(20px, 3vw, 36px); }
+  .panel { border-radius: clamp(24px, 3vw, 40px); padding: clamp(24px, 4.5vw, 64px); }
+
+  h1 {
+    margin: 0; padding-bottom: .14em; font-size: clamp(42px, 5vw, 72px); line-height: 1.15; font-weight: 700; letter-spacing: -.03em;
+    background: linear-gradient(100deg, #0b0c14 20%, #3b3fd8 55%, #0b0c14 85%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 9s ease-in-out infinite alternate;
+  }
+  @keyframes sheen { to { background-position: 100% 0; } }
+  h2 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: clamp(32px, 3.33vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -.025em; }
+  .lead { margin: 20px 0 0; max-width: 1061px; font-size: clamp(18px, 1.67vw, 24px); color: var(--text-soft); }
+
+  .hero-img { position: relative; margin: clamp(24px, 3vw, 40px) 0 0; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+  .hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 554; object-fit: cover; transform: scale(1.04); transition: transform 1.6s var(--ease); }
+  .hero-img.in-view img { transform: scale(1); }
+  .badge {
+    position: absolute; left: clamp(12px, 2.5vw, 32px); bottom: clamp(12px, 2.5vw, 32px);
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+    font-weight: 600; font-size: clamp(14px, 1.3vw, 18px); color: #0b0c14;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .badge .dot { width: 12px; height: 12px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.55); animation: pulse 2s ease-out infinite; flex: none; }
+  @keyframes pulse { 70%, 100% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } }
+  @media (prefers-reduced-motion: reduce) { .badge .dot { animation: none; } }
+  @keyframes floaty { 50% { transform: translateY(-6px); } }
+
+  /* Puces */
+  .chips { list-style: none; margin: 0 0 clamp(24px, 3vw, 40px); padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 1100px; }
+  .chips li {
+    border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 500; letter-spacing: .1px; line-height: 20px; color: #3a3850;
+    background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 2px 10px rgba(79,70,229,.08), inset 0 1px 0 #fff;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), opacity .9s var(--ease), filter .9s var(--ease);
+  }
+  .chips li:hover { transform: translateY(-3px) scale(1.04); background: #fff; box-shadow: 0 10px 22px rgba(79,70,229,.2); }
+
+  /* Cartes photo */
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card { border-radius: 28px; padding: 12px 12px 20px; }
+  .card .ph { border-radius: 20px; overflow: hidden; position: relative; }
+  .card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .card:hover .ph::after { transform: translateX(120%); transition: transform .9s var(--ease); }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 404 / 346; object-fit: cover; transition: transform .8s var(--ease); }
+  .card:hover img { transform: scale(1.06); }
+  .card h3 { margin: 18px 12px 0; font-size: 20px; font-weight: 600; }
+  .card p { margin: 4px 12px 0; color: var(--text-muted); font-size: 18px; }
+
+  /* Entrées */
+  .entries { display: grid; gap: 20px; }
+  .entry {
+    border-radius: 24px; padding: clamp(18px, 2.4vw, 32px);
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 4px 18px rgba(60,60,120,.07), inset 0 1px 0 #fff;
+  }
+  .entry:hover { background: rgba(255,255,255,.85); box-shadow: 0 14px 34px rgba(79,70,229,.15), inset 0 1px 0 #fff; }
+  .entry h3 { margin: 0; font-size: clamp(20px, 1.67vw, 24px); font-weight: 600; line-height: 1.4; }
+  .entry .meta { margin: 6px 0 0; font-size: clamp(16px, 1.39vw, 20px); font-weight: 400; font-style: italic; color: var(--accent); }
+  .entry .org { margin: 6px 0 0; font-size: clamp(18px, 1.67vw, 24px); color: var(--text-muted); }
+  .entry ul { margin: 10px 0 0; padding-left: 28px; font-size: clamp(17px, 1.5vw, 22px); color: var(--text-muted); }
+  .entry li::marker { color: #8b8fe8; }
+
+  /* Bandeau + pied */
+  .band { max-width: 1440px; margin: clamp(20px, 3vw, 36px) auto 0; padding: 0 var(--pad); }
+  .band-inner { border-radius: 32px; padding: 20px clamp(20px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .band p { margin: 0; font-size: clamp(28px, 3.33vw, 48px); font-weight: 700; letter-spacing: -.025em; color: #2d2e44; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px; color: #0b0c14; font-weight: 600; font-size: 16px; text-decoration: none;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(79,70,229,.2), inset 0 1px 0 #fff;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 34px rgba(79,70,229,.3), inset 0 1px 0 #fff; background: rgba(79,70,229,.16); border-color: rgba(79,70,229,.4); color: #2a2f8f; }
+  .btn:active { transform: translateY(-1px) scale(1.01); background: rgba(79,70,229,.24); }
+
+  .site-footer { max-width: 1440px; margin: 0 auto; padding: 28px var(--pad) 40px; }
+  .contact { list-style: none; margin: 0 auto; padding: 14px 28px; width: fit-content; max-width: 100%; border-radius: 999px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; color: #2f3042; font-weight: 500; }
+  .contact li { display: flex; align-items: center; gap: 10px; }
+  .contact svg { width: 22px; height: 22px; flex: none; fill: var(--accent); }
+  .contact a { text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .sr { position: absolute; left: -9999px; }
+
+  /* Apparition au scroll (uniquement si JS actif) */
+  .js .reveal { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(8px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js .reveal.in-view { opacity: 1; transform: none; filter: none; }
+  /* survols : après apparition, on retire le délai pour une réaction immédiate */
+  .js .card.reveal.in-view, .js .entry.reveal.in-view, .js .chips li.reveal.in-view {
+    transition: transform .45s var(--ease), box-shadow .45s var(--ease), background .45s var(--ease), opacity .9s var(--ease), filter .9s var(--ease);
+    transition-delay: 0s;
+  }
+  .js .card.reveal.in-view:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(60,60,140,.2), inset 0 1px 0 rgba(255,255,255,.95); }
+  .js .entry.reveal.in-view:hover { transform: translateX(6px); }
+  .js .chips li.reveal.in-view:hover { transform: translateY(-3px) scale(1.04); }
+
+  /* ---------- Curseur tech (réticule + coordonnées), souris uniquement ---------- */
+  .cur-dot, .cur-ring, .cur-label { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .has-cursor .cur-dot, .has-cursor .cur-ring, .has-cursor .cur-label { opacity: 1; }
+  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+  .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #0b0c14; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+  .cur-ring { border: 1px solid rgba(11,12,20,.28); border-radius: 6px; }
+  .cur-ring i { position: absolute; width: 9px; height: 9px; border: 0 solid #0b0c14; }
+  .cur-ring i:nth-child(1) { left: -2px; top: -2px; border-width: 2px 0 0 2px; }
+  .cur-ring i:nth-child(2) { right: -2px; top: -2px; border-width: 2px 2px 0 0; }
+  .cur-ring i:nth-child(3) { left: -2px; bottom: -2px; border-width: 0 0 2px 2px; }
+  .cur-ring i:nth-child(4) { right: -2px; bottom: -2px; border-width: 0 2px 2px 0; }
+  .cur-ring.is-hover { border-color: rgba(79,70,229,.5); background: rgba(79,70,229,.06); }
+  .cur-ring.is-hover i { border-color: #4f46e5; }
+  .cur-ring.is-down { border-color: rgba(79,70,229,.8); }
+  .cur-label { font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; color: #0b0c14;
+    padding: 4px 7px; border-radius: 6px; background: rgba(255,255,255,.8); border: 1px solid rgba(20,20,30,.12); white-space: nowrap; }
+
+  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+    .nav { padding: 8px 10px 10px 16px; border-radius: 22px; }
+    .nav li a { padding: 10px 12px; }
+    .entry ul { padding-left: 22px; }
+    .glass { -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+    .contact { border-radius: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; filter: none; }
+    .hero-img img { transform: none; }
+  }
+
+  /* ---------- Pages catégories : projets ---------- */
+  .projects { display: grid; gap: clamp(20px, 3vw, 36px); }
+  .project { border-radius: clamp(24px, 3vw, 40px); padding: clamp(14px, 2.2vw, 28px); display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(20px, 3.5vw, 56px); align-items: center; }
+  .project.flip .p-media { order: 2; }
+  .p-media { margin: 0; border-radius: 22px; overflow: hidden; position: relative; background: #f1f2f8; box-shadow: 0 6px 24px rgba(40,40,90,.14); }
+  .p-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .project:hover .p-media::after { transform: translateX(120%); transition: transform .9s var(--ease); }
+  .p-media img { display: block; width: 100%; height: auto; aspect-ratio: 645 / 420; object-fit: cover; transition: transform .8s var(--ease); }
+  .project:hover .p-media img { transform: scale(1.04); }
+  .p-media.contain img { object-fit: contain; background: linear-gradient(#f4f5fb,#e9ebf6); }
+  .p-copy h2 { margin: 0 0 16px; color: #3d3f4d; font-size: clamp(26px, 2.78vw, 40px); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+  .p-copy .chips { margin: 0 0 18px; }
+  .p-copy .chips li { background: rgba(255,255,255,.7); display: inline-flex; align-items: center; gap: 8px; padding-left: 12px; }
+  .p-copy .chips svg { width: 20px; height: 20px; flex: none; color: #3d3f4d; }
+  .p-copy .chips li { color: #3d3f4d; }
+  .p-copy p { margin: 0; font-size: clamp(17px, 1.67vw, 22px); color: var(--text-muted); max-width: 52ch; }
+  .p-link { margin-top: 20px; }
+  .p-soon { display: inline-block; margin-top: 20px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #4a4d62; border: 1px dashed rgba(80,80,120,.4); background: rgba(255,255,255,.4); }
+  .js .project.reveal.in-view { transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .9s var(--ease), filter .9s var(--ease); transition-delay: 0s; }
+  .js .project.reveal.in-view:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(60,60,140,.2), inset 0 1px 0 rgba(255,255,255,.95); }
+  .nav a[aria-current="page"] { font-weight: 700; }
+  @media (max-width: 860px) { .project { grid-template-columns: 1fr; } .project.flip .p-media { order: 0; } }
+
+  /* ---------- Accueil ---------- */
+  .home-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .home-hero .role { margin: 14px 0 0; font-size: clamp(18px, 1.9vw, 26px); color: var(--text-soft); }
+  .home-hero hr { border: 0; border-top: 1px solid rgba(90,90,130,.22); margin: clamp(18px, 2vw, 26px) 0; max-width: 592px; }
+  .home-hero .meta { margin: 0; padding: 0; list-style: none; font-size: clamp(16px, 1.3vw, 18px); color: #2d2e44; display: grid; gap: 4px; }
+  .home-hero .meta a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(45,46,68,.35); }
+  .home-hero .meta a:hover { border-bottom-color: currentColor; }
+  .home-hero .about p { margin: 0 0 16px; max-width: 52ch; font-size: clamp(16px, 1.45vw, 19px); color: var(--text-muted); }
+  .home-hero .btn { margin-top: 8px; }
+  .home-photo { margin: 0; }
+  .home-photo img { aspect-ratio: 515 / 665; object-position: center top; }
+  /* Hero accueil */
+  .home-hero .roles { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .home-hero .roles li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #3d3f4d; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 3px 10px rgba(60,60,120,.08), inset 0 1px 0 #fff; }
+  .home-hero .roles svg, .home-hero .meta svg { width: 18px; height: 18px; flex: none; }
+
+  .home-hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 2vw, 26px); }
+  .home-hero .cta-row .btn { margin-top: 0; }
+  .home-hero .cta-main { background: rgba(79,70,229,.14); border-color: rgba(79,70,229,.38); color: #2a2f8f; }
+  .home-hero .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
+  .home-hero .meta li { display: inline-flex; align-items: center; gap: 8px; }
+  .real-title { margin: 0 0 clamp(20px, 2.4vw, 32px); }
+  .real { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+  .hcard { border-radius: clamp(22px, 2.6vw, 34px); padding: clamp(12px, 1.6vw, 20px); display: flex; flex-direction: column; }
+  .hcard-img { display: block; border-radius: 20px; cursor: pointer; }
+  .hcard figure { margin: 0; border-radius: 20px; overflow: hidden; background: #f1f2f8; box-shadow: 0 6px 24px rgba(40,40,90,.14); }
+  .hcard img { display: block; width: 100%; height: auto; aspect-ratio: 624 / 341; object-fit: cover; transition: transform .8s var(--ease); }
+  .hcard:hover img { transform: scale(1.04); }
+  .hcard h3 { margin: 20px 0 8px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; color: #2d2e44; }
+  .hcard p { margin: 0 0 18px; font-size: clamp(16px, 1.45vw, 19px); color: var(--text-muted); max-width: 46ch; }
+  .hcard .btn { margin-top: auto; align-self: flex-start; }
+  .js .hcard.reveal.in-view { transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .9s var(--ease), filter .9s var(--ease); transition-delay: 0s; }
+  .js .hcard.reveal.in-view:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(60,60,140,.2), inset 0 1px 0 rgba(255,255,255,.95); }
+  @media (max-width: 860px) { .home-hero { grid-template-columns: 1fr; } .home-photo { order: -1; max-width: 460px; } .real { grid-template-columns: 1fr; } }
+
+  /* ---------- Sélecteur de langue FR / EN ---------- */
+  .lang { display: none; }
+  .js .lang {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px; order: 2; position: relative; z-index: 1;
+    border-radius: 14px; border: 1px solid rgba(255,255,255,.85);
+    background: rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .lang button {
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .6px; color: #3b3a52; cursor: pointer;
+    min-width: 40px; height: 34px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent;
+    transition: background .3s var(--ease), color .3s var(--ease);
+  }
+  .lang button:hover { background: rgba(255,255,255,.7); }
+  .lang button[aria-pressed="true"] {
+    color: #000; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6));
+    box-shadow: 0 3px 10px rgba(79,70,229,.16), inset 0 1px 0 #fff; cursor: default;
+  }
+  .lang button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  @media (max-width: 1140px) {
+    .js .lang { order: 0; margin-left: auto; margin-right: -8px; }
+    .lang button { min-width: 44px; height: 38px; }
+  }
+  @media (max-width: 520px) {
+    .js .nav { column-gap: 6px; }
+    .js .nav .brand { font-size: 17px; gap: 6px; }
+    .js .lang { margin-right: 0; }
+    .lang button { min-width: 36px; padding: 0 8px; }
+  }
+  @media (max-width: 380px) { .js .nav .brand span { display: none; } }
+  .i18n-wait body { visibility: hidden; }
+
+  /* Bandeau de logos qui défile */
+  .logos-strip { margin: clamp(28px, 3.4vw, 48px) calc(-1 * clamp(24px, 4.5vw, 64px)) calc(-1 * clamp(4px, 1vw, 16px)); overflow: hidden; position: relative; height: 68px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .logos-track { position: absolute; left: 0; top: 0; height: 100%; display: flex; width: max-content; animation: logos-scroll 62s linear infinite; }
+  .logos-strip:hover .logos-track { animation-play-state: paused; }
+  .logos-list { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; }
+  .logos-list li { display: flex; align-items: center; padding: 6px clamp(22px, 3vw, 44px); }
+  .logos-list img { display: block; width: auto; max-width: none; filter: grayscale(1); opacity: .5; transition: opacity .3s var(--ease); }
+  .logos-list li:hover img { opacity: .85; }
+  @keyframes logos-scroll { to { transform: translateX(-50%); } }
+  @media (max-width: 860px) { .logos-list img { transform: scale(.85); } }
+  @media (max-width: 560px) { .logos-strip { margin-inline: -18px; } }
+  @media (prefers-reduced-motion: reduce) { .logos-strip { height: auto; } .logos-track { position: static; animation: none; width: auto; flex-wrap: wrap; justify-content: center; } .logos-list[aria-hidden] { display: none; } .logos-strip { -webkit-mask-image: none; mask-image: none; margin-inline: 0; } }
+
+</style>
+<script>
+(function(){var l='fr';try{l=localStorage.getItem('lang')||'fr'}catch(e){}window.__L=l==='en'?'en':'fr';
+if(window.__L==='en'){document.documentElement.lang='en';document.documentElement.classList.add('i18n-wait');
+document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500);}})();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melvin YOVO – UX/UI &amp; Product Designer · Portfolio">
+<meta property="og:description" content="Portfolio de Melvin YOVO, designer senior UX/UI et produit : projets, ateliers et formations.">
+<meta property="og:url" content="https://melvinyovo.github.io/">
+<meta property="og:image" content="https://melvinyovo.github.io/images/accueil/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-label" aria-hidden="true">x 0000 · y 0000</div>
+
+<!-- Filtre « liquid glass » : déformation par turbulence -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="4" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="3" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+<header class="site-header">
+  <nav class="nav glass liquid" aria-label="Navigation principale">
+    <a class="brand" href="index.html" aria-current="page" aria-label="Melvin YOVO – Portfolio, accueil">
+      <strong>Melvin YOVO</strong> <span>Portfolio</span>
+    </a>
+    <div class="lang" role="group" aria-label="Choisir la langue">
+      <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <div class="nav-panel" id="menu-principal">
+      <ul>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="design-ux-ui.html">Design UX/UI</a></li>
+        <li><a href="design-industriel.html">Design industriel</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="formations.html">Formations</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="contenu">
+  <section class="panel glass reveal" aria-labelledby="titre-page">
+    <div class="home-hero">
+      <div class="copy">
+        <h1 id="titre-page">Designer Senior</h1>
+        <ul class="roles" aria-label="Expertises">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/></svg>UX/UI Designer</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 4.2v8.6L12 20l-7.5-4.2V7.2z"/><path d="M4.5 7.2L12 11.4l7.5-4.2M12 11.4V20"/></svg>Product Designer</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>User Researcher</li>
+        </ul>
+        <hr>
+        <ul class="meta"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+33782561693">(+33) 07 82 56 16 93</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>Français (courant) · Anglais (professionnel)</li></ul>
+        <hr>
+        <div class="about">
+          <p>Designer senior avec plus de 7 ans d’expérience dans la conception de produits digitaux et industriels.</p>
+          <p>Expert en UX Research, Design Thinking et prototypage, avec une forte capacité à transformer les besoins utilisateurs en solutions produit concrètes.</p>
+          <p>Expérience en environnements Agile, collaboration pluridisciplinaire et lead design sur projets complexes.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn liquid cta-main" href="#titre-realisations">Voir mes réalisations</a>
+          <a class="btn liquid" href="apropos.html">En savoir plus</a>
+        </div>
+      </div>
+      <figure class="hero-img home-photo reveal" style="--i:2"><img src="images/accueil/portrait.jpg" width="515" height="665" alt="Portrait de Melvin YOVO, en pull beige, bras croisés, devant des étagères colorées."></figure>
+    </div>
+    <div class="logos-strip" role="region" aria-label="Entreprises, écoles et certifications">
+      <div class="logos-track">
+        <ul class="logos-list">
+          <li><img src="images/logos/strip/segula.png" width="564" height="96" alt="Logo Segula Technologies" style="height:26px" loading="lazy"></li>
+          <li><img src="images/logos/strip/strate.png" width="180" height="96" alt="Logo Strate" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/valeo.png" width="222" height="96" alt="Logo Valeo" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/renault.png" width="236" height="96" alt="Logo Renault" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/epita.png" width="142" height="96" alt="Logo EPITA" style="height:44px" loading="lazy"></li>
+          <li><img src="images/logos/strip/coca-cola.png" width="306" height="96" alt="Logo Coca-Cola" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/mydigitalschool.png" width="263" height="96" alt="Logo MyDigitalSchool" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/msf.png" width="218" height="96" alt="Logo Médecins Sans Frontières" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/voxelwerk.png" width="201" height="96" alt="Logo Voxelwerk" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/psb.png" width="255" height="96" alt="Logo Paris School of Business" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/centralesupelec.png" width="188" height="96" alt="Logo CentraleSupélec" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/fichet-bauche.png" width="981" height="96" alt="Logo Fichet-Bauche" style="height:19px" loading="lazy"></li>
+          <li><img src="images/logos/strip/golani.png" width="347" height="96" alt="Logo Golani" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/colas.png" width="293" height="96" alt="Logo Colas" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/evocime.png" width="344" height="96" alt="Logo Groupe Evocime" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/ponts.png" width="57" height="96" alt="Logo École nationale des ponts et chaussées" style="height:50px" loading="lazy"></li>
+          <li><img src="images/logos/strip/dici.png" width="174" height="96" alt="Logo DiCi positive design" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/elek.png" width="215" height="96" alt="Logo Elek" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/espl.png" width="97" height="96" alt="Logo ESPL" style="height:44px" loading="lazy"></li>
+          <li><img src="images/logos/strip/ensiate.png" width="304" height="96" alt="Logo Ensiate" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/26-academy.png" width="78" height="96" alt="Logo 26 Academy" style="height:50px" loading="lazy"></li>
+          <li><img src="images/logos/strip/opquast.png" width="127" height="96" alt="Logo Opquast" style="height:44px" loading="lazy"></li>
+          <li><img src="images/logos/strip/apci.png" width="164" height="96" alt="Logo APCI" style="height:38px" loading="lazy"></li>
+        </ul>
+        <ul class="logos-list" aria-hidden="true">
+          <li><img src="images/logos/strip/segula.png" width="564" height="96" alt="" style="height:26px" loading="lazy"></li>
+          <li><img src="images/logos/strip/strate.png" width="180" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/valeo.png" width="222" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/renault.png" width="236" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/epita.png" width="142" height="96" alt="" style="height:44px" loading="lazy"></li>
+          <li><img src="images/logos/strip/coca-cola.png" width="306" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/mydigitalschool.png" width="263" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/msf.png" width="218" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/voxelwerk.png" width="201" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/psb.png" width="255" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/centralesupelec.png" width="188" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/fichet-bauche.png" width="981" height="96" alt="" style="height:19px" loading="lazy"></li>
+          <li><img src="images/logos/strip/golani.png" width="347" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/colas.png" width="293" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/evocime.png" width="344" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/ponts.png" width="57" height="96" alt="" style="height:50px" loading="lazy"></li>
+          <li><img src="images/logos/strip/dici.png" width="174" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/elek.png" width="215" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/espl.png" width="97" height="96" alt="" style="height:44px" loading="lazy"></li>
+          <li><img src="images/logos/strip/ensiate.png" width="304" height="96" alt="" style="height:38px" loading="lazy"></li>
+          <li><img src="images/logos/strip/26-academy.png" width="78" height="96" alt="" style="height:50px" loading="lazy"></li>
+          <li><img src="images/logos/strip/opquast.png" width="127" height="96" alt="" style="height:44px" loading="lazy"></li>
+          <li><img src="images/logos/strip/apci.png" width="164" height="96" alt="" style="height:38px" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel glass reveal" aria-labelledby="titre-realisations">
+    <h2 class="real-title" id="titre-realisations">Mes réalisations</h2>
+    <div class="real">
+      <article class="hcard glass reveal"><a class="hcard-img" href="design-ux-ui.html" tabindex="-1" aria-hidden="true"><figure><img src="images/accueil/ux.jpg" width="624" height="341" loading="lazy" alt="Melvin YOVO équipé d’un casque de réalité virtuelle et de manettes dans un open space."></figure></a><h3>Design UX/UI</h3><p>Conception UX/UI à travers différents produits, supports et contextes de collaboration.</p><a class="btn liquid" href="design-ux-ui.html">Voir les réalisations<span class="sr"> Design UX/UI</span></a></article>
+      <article class="hcard glass reveal"><a class="hcard-img" href="design-industriel.html" tabindex="-1" aria-hidden="true"><figure><img src="images/accueil/industriel.jpg" width="624" height="341" loading="lazy" alt="Melvin YOVO accroupi assemblant une pièce en carton, à côté d’une lampe blanche posée sur un socle."></figure></a><h3>Design industriel</h3><p>Conception de produits développés pour des secteurs variés.</p><a class="btn liquid" href="design-industriel.html">Voir les réalisations<span class="sr"> Design industriel</span></a></article>
+      <article class="hcard glass reveal"><a class="hcard-img" href="workshops.html" tabindex="-1" aria-hidden="true"><figure><img src="images/accueil/workshops.jpg" width="624" height="341" loading="lazy" alt="Participants d’un atelier assis sur des canapés, en train d’écrire sur des tablettes."></figure></a><h3>Workshops</h3><p>Conception et facilitation d’ateliers collaboratifs aux formats variés.</p><a class="btn liquid" href="workshops.html">Voir les réalisations<span class="sr"> Workshops</span></a></article>
+      <article class="hcard glass reveal"><a class="hcard-img" href="formations.html" tabindex="-1" aria-hidden="true"><figure><img src="images/accueil/formations.jpg" width="624" height="341" loading="lazy" alt="Melvin YOVO animant une formation devant un grand écran, avec des participants au premier plan."></figure></a><h3>Formations</h3><p>Formations à l’approche centrée utilisateur, déclinées dans différents formats.</p><a class="btn liquid" href="formations.html">Voir les réalisations<span class="sr"> Formations</span></a></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer reveal">
+  <ul class="contact glass">
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      <a href="tel:+33782561693"><span class="sr">Téléphone : </span>07 82 56 16 93</a>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18v-8.2H5.6V18h2.74zM6.97 8.67a1.59 1.59 0 1 0 0-3.18 1.59 1.59 0 0 0 0 3.18zM18.4 18v-4.5c0-2.2-1.17-3.23-2.73-3.23a2.36 2.36 0 0 0-2.14 1.18V9.8h-2.74V18h2.74v-4.57c0-1.2.57-1.92 1.6-1.92s1.5.7 1.5 1.92V18h2.77z"/></svg>
+      <a href="https://www.linkedin.com/in/melvin-yovo/" target="_blank" rel="noopener noreferrer">Melvin YOVO<span class="sr"> sur LinkedIn (nouvel onglet)</span></a>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Paris</span>
+    </li>
+  </ul>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  // Liquid glass : le filtre SVG dans backdrop-filter n'est géré que par Chromium
+  if (/Chrome\//.test(navigator.userAgent)) root.classList.add('liquid-ok');
+
+  // Menu burger
+  var tog = document.querySelector('.nav-toggle'), panel = document.querySelector('.nav-panel');
+  if (tog && panel) {
+    var mq = window.matchMedia('(max-width: 1140px)');
+    function setMenu(open, focusBtn) {
+      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tog.setAttribute('aria-label', open ? (window.__L==='en'?'Close the menu':'Fermer le menu') : (window.__L==='en'?'Open the menu':'Ouvrir le menu'));
+      panel.classList.toggle('open', open);
+      if (!open && focusBtn) tog.focus();
+    }
+    tog.addEventListener('click', function () { setMenu(tog.getAttribute('aria-expanded') !== 'true'); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && tog.getAttribute('aria-expanded') === 'true') setMenu(false, true);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (tog.getAttribute('aria-expanded') === 'true' && !e.target.closest('.nav')) setMenu(false);
+    });
+    var onMq = function () { if (!mq.matches) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
+  }
+
+  // Apparition au scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  // Reflet qui suit le pointeur
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('pointermove', function (ev) {
+      var g = ev.target.closest && ev.target.closest('.glass');
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      g.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      g.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
+  if (window.matchMedia('(pointer:fine)').matches) {
+    var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), lab = document.querySelector('.cur-label');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mx = -100, my = -100, x = -100, y = -100, w = 34, h = 34, tw = 34, th = 34, tx = -100, ty = -100, seen = false;
+    var sel = 'a, button, [role="button"], .card, .chips li';
+    function pad(n) { return ('0000' + Math.round(n)).slice(-4); }
+    document.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-cursor'); }
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      lab.textContent = 'x ' + pad(mx) + ' · y ' + pad(my);
+      var t = e.target.closest ? e.target.closest(sel) : null;
+      if (t) {
+        var r = t.getBoundingClientRect(), p = 6;
+        tx = r.left - p; ty = r.top - p; tw = r.width + 2 * p; th = r.height + 2 * p;
+        ring.classList.add('is-hover');
+      } else {
+        tw = th = 34; tx = mx - 17; ty = my - 17;
+        ring.classList.remove('is-hover');
+      }
+    }, { passive: true });
+    document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
+    document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
+    document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
+    (function loop() {
+      var k = calm ? 1 : 0.22;
+      x += (tx - x) * k; y += (ty - y) * k; w += (tw - w) * k; h += (th - h) * k;
+      ring.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      ring.style.width = w + 'px'; ring.style.height = h + 'px';
+      lab.style.transform = 'translate(' + (mx + 22) + 'px,' + (my + 20) + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Progression de lecture
+  var bar = document.querySelector('.progress'), ticking = false;
+  function upd() {
+    var h = root.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+</script>
+</body>
+</html>

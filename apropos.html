@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos – Melvin YOVO, UX/UI Designer &amp; Product Designer</title>
+<meta name="description" content="Portfolio de Melvin YOVO, UX/UI Designer et Product Designer avec plus de 7 ans d’expérience dans la conception de produits digitaux et industriels.">
+<style>
+  :root {
+    --text: #0b0c14;
+    --text-soft: #3d3f4d;
+    --text-muted: #565868;
+    --focus: #3b3fd8;
+    --accent: #4f46e5;
+    --glass: rgba(255,255,255,.62);
+    --glass-border: rgba(255,255,255,.75);
+    --glass-edge: rgba(120,120,160,.16);
+    --shadow: 0 10px 40px rgba(20,20,40,.10), 0 2px 6px rgba(20,20,40,.06);
+    --pad: clamp(16px, 5.56vw, 80px);
+    --ease: cubic-bezier(.22,.9,.3,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: #eef0f8;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
+
+  /* Fond neutre quadrillé façon board / blueprint */
+  .grid-bg { position: fixed; inset: 0; z-index: -1; background-color: #f3f3f4;
+    background-image:
+      linear-gradient(rgba(20,20,30,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,20,30,.07) 1px, transparent 1px),
+      linear-gradient(rgba(20,20,30,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,20,30,.035) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: 0 0, 0 0, 0 0, 0 0; }
+  .grid-bg::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.75), transparent 60%); }
+
+  /* Barre de progression de lecture */
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 80; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, #0b0c14, #4f46e5); }
+
+  .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; background: #000; color: #fff; padding: 12px 16px; border-radius: 12px; text-decoration: none; }
+  .skip-link:focus { top: 16px; }
+
+  /* ---------- Verre ---------- */
+  .glass {
+    position: relative;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 var(--glass-edge);
+  }
+  /* reflet spéculaire qui suit le pointeur */
+  .glass::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.65), transparent 60%);
+    transition: opacity .35s var(--ease);
+  }
+  @media (hover: hover) { .glass:hover::after { opacity: 1; } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(255,255,255,.94); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+
+  /* Liquid glass : déformation de ce qui est derrière (Chromium) */
+  .liquid-ok .liquid {
+    -webkit-backdrop-filter: blur(6px) url(#liquid) saturate(180%) brightness(1.05);
+    backdrop-filter: blur(6px) url(#liquid) saturate(180%) brightness(1.05);
+    background: rgba(255,255,255,.42);
+  }
+
+  /* ---------- Navbar flottante ---------- */
+  .site-header { position: sticky; top: 12px; z-index: 50; padding: 0 clamp(8px, 2vw, 24px); }
+  .nav {
+    max-width: 1392px; margin: 0 auto; border-radius: 26px;
+    padding: 10px 14px 10px 24px; min-height: 68px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px;
+  }
+  .brand { display: flex; gap: 8px; font-size: 20px; text-decoration: none; }
+  .brand strong { font-weight: 600; }
+  .brand span { font-weight: 300; color: var(--text-muted); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; position: relative; z-index: 1; }
+  .nav li a {
+    position: relative; display: block; padding: 11px 18px; border-radius: 16px;
+    font-size: 16px; font-weight: 500; letter-spacing: .15px; color: #3b3a52; text-decoration: none;
+    transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+  }
+  .nav li a:hover { background: rgba(255,255,255,.7); transform: translateY(-1px); }
+  .nav li a[aria-current="page"] {
+    color: #000; font-weight: 700;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6));
+    box-shadow: 0 4px 14px rgba(79,70,229,.18), inset 0 1px 0 #fff;
+  }
+
+  /* ---------- Menu burger (petits écrans) ---------- */
+  .nav-toggle { display: none; }
+  .nav-panel { display: contents; }
+  @media (max-width: 1140px) {
+    .js .nav-toggle {
+      display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+      border-radius: 16px; border: 1px solid rgba(255,255,255,.9); color: #0b0c14; cursor: pointer;
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6));
+      box-shadow: 0 4px 14px rgba(20,20,40,.12), inset 0 1px 0 #fff;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .js .nav-toggle:active { transform: scale(.94); }
+    .bars { position: relative; display: block; width: 22px; height: 16px; }
+    .bars i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+      transition: transform .4s var(--ease), opacity .25s, top .4s var(--ease); }
+    .bars i:nth-child(1) { top: 0; }
+    .bars i:nth-child(2) { top: 7px; }
+    .bars i:nth-child(3) { top: 14px; }
+    .nav-toggle[aria-expanded="true"] .bars i:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+    .nav-toggle[aria-expanded="true"] .bars i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
+    .js .nav-panel {
+      display: grid; grid-template-rows: 0fr; flex-basis: 100%; visibility: hidden;
+      transition: grid-template-rows .45s var(--ease), visibility 0s .45s;
+    }
+    .js .nav-panel.open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+    .js .nav-panel ul { min-height: 0; overflow: hidden; flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+    .js .nav-panel li { opacity: 0; transform: translateY(-8px); transition: opacity .35s var(--ease), transform .45s var(--ease); }
+    .js .nav-panel.open li { opacity: 1; transform: none; }
+    .js .nav-panel.open li:nth-child(1) { transition-delay: .05s; }
+    .js .nav-panel.open li:nth-child(2) { transition-delay: .09s; }
+    .js .nav-panel.open li:nth-child(3) { transition-delay: .13s; }
+    .js .nav-panel.open li:nth-child(4) { transition-delay: .17s; }
+    .js .nav-panel.open li:nth-child(5) { transition-delay: .21s; }
+    .js .nav-panel li a { padding: 14px 16px; min-height: 48px; display: flex; align-items: center; font-size: 17px; }
+    .js .nav-panel ul { padding: 0; }
+    .js .nav-panel li:first-child { margin-top: 8px; }
+    .js .nav-panel li:last-child { margin-bottom: 4px; }
+    .js .nav { row-gap: 0; min-height: 0; align-content: flex-start; }
+    .js .nav { padding: 8px 10px 8px 20px; }
+    /* sans JS : la liste reste visible et passe à la ligne */
+    .nav ul { flex-wrap: wrap; }
+  }
+  @media (max-width: 400px) {
+    .brand { font-size: 18px; gap: 6px; }
+    .panel { padding: 22px 18px; }
+  }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 24px var(--pad) 8px; display: grid; gap: clamp(20px, 3vw, 36px); }
+  .panel { border-radius: clamp(24px, 3vw, 40px); padding: clamp(24px, 4.5vw, 64px); }
+
+  h1 {
+    margin: 0; padding-bottom: .14em; font-size: clamp(42px, 5vw, 72px); line-height: 1.15; font-weight: 700; letter-spacing: -.03em;
+    background: linear-gradient(100deg, #0b0c14 20%, #3b3fd8 55%, #0b0c14 85%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 9s ease-in-out infinite alternate;
+  }
+  @keyframes sheen { to { background-position: 100% 0; } }
+  h2 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: clamp(32px, 3.33vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -.025em; }
+  .lead { margin: 20px 0 0; max-width: 1061px; font-size: clamp(18px, 1.67vw, 24px); color: var(--text-soft); }
+
+  .hero-img { position: relative; margin: clamp(24px, 3vw, 40px) 0 0; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+  .hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 554; object-fit: cover; transform: scale(1.04); transition: transform 1.6s var(--ease); }
+  .hero-img.in-view img { transform: scale(1); }
+  .hero-img .lp { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transform: scale(1.04); transition: transform 1.6s var(--ease), opacity .4s; --u: 1; }
+  .hero-img .lp.on { opacity: 1; }
+  .hero-img.in-view .lp { transform: scale(1); }
+  .lp img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+  .lp .lp-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lp .lp-abs { position: absolute; height: auto; }
+  .lp-body, .lp-head { position: absolute; inset: 0; will-change: transform; }
+  .lp-eye { position: absolute; overflow: hidden; border-radius: 50%; transform-origin: 50% 50%; }
+  .lp-iris { position: absolute; }
+  .lp .lp-lid { position: absolute; will-change: transform; }
+  .badge {
+    position: absolute; left: clamp(12px, 2.5vw, 32px); bottom: clamp(12px, 2.5vw, 32px);
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+    font-weight: 600; font-size: clamp(14px, 1.3vw, 18px); color: #0b0c14;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .badge .dot { width: 12px; height: 12px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.55); animation: pulse 2s ease-out infinite; flex: none; }
+  @keyframes pulse { 70%, 100% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } }
+  @media (prefers-reduced-motion: reduce) { .badge .dot { animation: none; } }
+  @keyframes floaty { 50% { transform: translateY(-6px); } }
+
+  /* Puces */
+  .chips { list-style: none; margin: 0 0 clamp(24px, 3vw, 40px); padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 1100px; }
+  .chips li {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 500; letter-spacing: .1px; line-height: 20px; color: #3a3850;
+    background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 2px 10px rgba(79,70,229,.08), inset 0 1px 0 #fff;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), opacity .9s var(--ease), filter .9s var(--ease);
+  }
+  .chips li svg { width: 18px; height: 18px; flex: none; color: inherit; }
+  .chips li:hover { transform: translateY(-3px) scale(1.04); background: #fff; box-shadow: 0 10px 22px rgba(79,70,229,.2); }
+
+  /* Cartes photo */
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card { border-radius: 28px; padding: 12px 12px 20px; }
+  .card .ph { border-radius: 20px; overflow: hidden; position: relative; }
+  .card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .card:hover .ph::after { transform: translateX(120%); transition: transform .9s var(--ease); }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 404 / 346; object-fit: cover; transition: transform .8s var(--ease); }
+  .card:hover img { transform: scale(1.06); }
+  .card h3 { margin: 18px 12px 0; font-size: 20px; font-weight: 600; }
+  .card p { margin: 4px 12px 0; color: var(--text-muted); font-size: 18px; }
+
+  /* Entrées */
+  .entries { display: grid; gap: 20px; }
+  .entry {
+    border-radius: 24px; padding: clamp(18px, 2.4vw, 32px);
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 4px 18px rgba(60,60,120,.07), inset 0 1px 0 #fff;
+  }
+  .entry:hover { background: rgba(255,255,255,.85); box-shadow: 0 14px 34px rgba(79,70,229,.15), inset 0 1px 0 #fff; }
+  .entry h3 { margin: 0; font-size: clamp(20px, 1.67vw, 24px); font-weight: 600; line-height: 1.4; }
+  .entry .meta { margin: 6px 0 0; font-size: clamp(16px, 1.39vw, 20px); font-weight: 400; font-style: italic; color: var(--accent); }
+  .entry .org { margin: 6px 0 0; font-size: clamp(18px, 1.67vw, 24px); color: var(--text-muted); }
+  .entry ul { margin: 10px 0 0; padding-left: 28px; font-size: clamp(17px, 1.5vw, 22px); color: var(--text-muted); }
+  .entry li::marker { color: #8b8fe8; }
+  /* Pastilles de logos */
+  .entry.has-logo { display: grid; grid-template-columns: auto minmax(0,1fr); gap: clamp(14px, 2vw, 28px); align-items: start; }
+  .entry.has-logo.center { align-items: center; }
+  .logo-badge { width: clamp(72px, 8vw, 112px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(60,60,120,.14), 0 0 0 1px rgba(20,20,40,.07); flex: none; }
+  .logo-badge img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 560px) { .logo-badge { width: 64px; border-radius: 16px; } }
+
+
+  /* Bandeau + pied */
+  .band { max-width: 1440px; margin: clamp(20px, 3vw, 36px) auto 0; padding: 0 var(--pad); }
+  .band-inner { border-radius: 32px; padding: 20px clamp(20px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .band p { margin: 0; font-size: clamp(28px, 3.33vw, 48px); font-weight: 700; letter-spacing: -.025em; color: #2d2e44; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px; color: #0b0c14; font-weight: 600; font-size: 16px; text-decoration: none;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(79,70,229,.2), inset 0 1px 0 #fff;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 34px rgba(79,70,229,.3), inset 0 1px 0 #fff; background: rgba(79,70,229,.16); border-color: rgba(79,70,229,.4); color: #2a2f8f; }
+  .btn:active { transform: translateY(-1px) scale(1.01); background: rgba(79,70,229,.24); }
+
+  .site-footer { max-width: 1440px; margin: 0 auto; padding: 28px var(--pad) 40px; }
+  .contact { list-style: none; margin: 0 auto; padding: 14px 28px; width: fit-content; max-width: 100%; border-radius: 999px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; color: #2f3042; font-weight: 500; }
+  .contact li { display: flex; align-items: center; gap: 10px; }
+  .contact svg { width: 22px; height: 22px; flex: none; fill: var(--accent); }
+  .contact a { text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .sr { position: absolute; left: -9999px; }
+
+  /* Apparition au scroll (uniquement si JS actif) */
+  .js .reveal { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(8px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js .reveal.in-view { opacity: 1; transform: none; filter: none; }
+  /* survols : après apparition, on retire le délai pour une réaction immédiate */
+  .js .card.reveal.in-view, .js .entry.reveal.in-view, .js .chips li.reveal.in-view {
+    transition: transform .45s var(--ease), box-shadow .45s var(--ease), background .45s var(--ease), opacity .9s var(--ease), filter .9s var(--ease);
+    transition-delay: 0s;
+  }
+  .js .card.reveal.in-view:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(60,60,140,.2), inset 0 1px 0 rgba(255,255,255,.95); }
+  .js .entry.reveal.in-view:hover { transform: translateX(6px); }
+  .js .chips li.reveal.in-view:hover { transform: translateY(-3px) scale(1.04); }
+
+  /* ---------- Curseur tech (réticule + coordonnées), souris uniquement ---------- */
+  .cur-dot, .cur-ring, .cur-label { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .has-cursor .cur-dot, .has-cursor .cur-ring, .has-cursor .cur-label { opacity: 1; }
+  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+  .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #0b0c14; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+  .cur-ring { border: 1px solid rgba(11,12,20,.28); border-radius: 6px; }
+  .cur-ring i { position: absolute; width: 9px; height: 9px; border: 0 solid #0b0c14; }
+  .cur-ring i:nth-child(1) { left: -2px; top: -2px; border-width: 2px 0 0 2px; }
+  .cur-ring i:nth-child(2) { right: -2px; top: -2px; border-width: 2px 2px 0 0; }
+  .cur-ring i:nth-child(3) { left: -2px; bottom: -2px; border-width: 0 0 2px 2px; }
+  .cur-ring i:nth-child(4) { right: -2px; bottom: -2px; border-width: 0 2px 2px 0; }
+  .cur-ring.is-hover { border-color: rgba(79,70,229,.5); background: rgba(79,70,229,.06); }
+  .cur-ring.is-hover i { border-color: #4f46e5; }
+  .cur-ring.is-down { border-color: rgba(79,70,229,.8); }
+  .cur-label { font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; color: #0b0c14;
+    padding: 4px 7px; border-radius: 6px; background: rgba(255,255,255,.8); border: 1px solid rgba(20,20,30,.12); white-space: nowrap; }
+
+  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+    .nav { padding: 8px 10px 10px 16px; border-radius: 22px; }
+    .nav li a { padding: 10px 12px; }
+    .entry ul { padding-left: 22px; }
+    .glass { -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+    .contact { border-radius: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; filter: none; }
+    .hero-img img, .hero-img .lp { transform: none; }
+  }
+
+  /* ---------- Sélecteur de langue FR / EN ---------- */
+  .lang { display: none; }
+  .js .lang {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px; order: 2; position: relative; z-index: 1;
+    border-radius: 14px; border: 1px solid rgba(255,255,255,.85);
+    background: rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .lang button {
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .6px; color: #3b3a52; cursor: pointer;
+    min-width: 40px; height: 34px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent;
+    transition: background .3s var(--ease), color .3s var(--ease);
+  }
+  .lang button:hover { background: rgba(255,255,255,.7); }
+  .lang button[aria-pressed="true"] {
+    color: #000; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6));
+    box-shadow: 0 3px 10px rgba(79,70,229,.16), inset 0 1px 0 #fff; cursor: default;
+  }
+  .lang button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  @media (max-width: 1140px) {
+    .js .lang { order: 0; margin-left: auto; margin-right: -8px; }
+    .lang button { min-width: 44px; height: 38px; }
+  }
+  @media (max-width: 520px) {
+    .js .nav { column-gap: 6px; }
+    .js .nav .brand { font-size: 17px; gap: 6px; }
+    .js .lang { margin-right: 0; }
+    .lang button { min-width: 36px; padding: 0 8px; }
+  }
+  @media (max-width: 380px) { .js .nav .brand span { display: none; } }
+  .i18n-wait body { visibility: hidden; }
+</style>
+<script>
+(function(){var l='fr';try{l=localStorage.getItem('lang')||'fr'}catch(e){}window.__L=l==='en'?'en':'fr';
+if(window.__L==='en'){document.documentElement.lang='en';document.documentElement.classList.add('i18n-wait');
+document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500);}})();
+</script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-label" aria-hidden="true">x 0000 · y 0000</div>
+
+<!-- Filtre « liquid glass » : déformation par turbulence -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="4" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="3" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+<header class="site-header">
+  <nav class="nav glass liquid" aria-label="Navigation principale">
+    <a class="brand" href="index.html" aria-label="Melvin YOVO – Portfolio, accueil">
+      <strong>Melvin YOVO</strong> <span>Portfolio</span>
+    </a>
+    <div class="lang" role="group" aria-label="Choisir la langue">
+      <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <div class="nav-panel" id="menu-principal">
+      <ul>
+        <li><a href="apropos.html" aria-current="page">À propos</a></li>
+        <li><a href="design-ux-ui.html">Design UX/UI</a></li>
+        <li><a href="design-industriel.html">Design industriel</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="formations.html">Formations</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="contenu">
+  <section class="panel glass reveal" aria-labelledby="titre-apropos">
+    <h1 id="titre-apropos">À propos</h1>
+    <p class="lead">UX/UI Designer et Product Designer avec plus de 7 ans d’expérience dans la conception de produits digitaux et industriels.</p>
+    <figure class="hero-img reveal" style="--i:2">
+      <img src="images/hero.jpg" width="1280" height="554" alt="Portrait de Melvin YOVO, assis à un bureau dans une salle de réunion, tenant des cartes de prototype à la main.">
+      <figcaption class="badge glass liquid"><span class="dot" aria-hidden="true"></span>Disponible immédiatement</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel glass reveal" aria-labelledby="titre-interets">
+    <h2 id="titre-interets">Centres d’intérêt</h2>
+    <ul class="chips">
+      <li class="reveal" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>design génératif</li>
+      <li class="reveal" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>block chain</li>
+      <li class="reveal" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 4.2v8.6L12 20l-7.5-4.2V7.2z"/><path d="M4.5 7.2L12 11.4l7.5-4.2M12 11.4V20"/></svg>digital twin</li>
+      <li class="reveal" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9 13v1.5M15 13v1.5M2 13v3M22 13v3"/></svg>agentic AI</li>
+      <li class="reveal" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>prototypage rapide</li>
+      <li class="reveal" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>narration interactive</li>
+      <li class="reveal" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="10" rx="3.5"/><path d="M9.5 17.5c.6-1.2 1.4-1.8 2.5-1.8s1.9.6 2.5 1.8"/></svg>technologies immersives (vr, ar, mr, xr)</li>
+      <li class="reveal" style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="1.8"/><path d="M12.5 9l-3.2 3.4 3 2.1-1 5.5M12.5 9l3 2.2 3-.8M12.3 14.5l3.2 2.8.3 3.2"/></svg>running</li>
+      <li class="reveal" style="--i:8"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3.2 3 9.6 0 12.8M18.4 5.6c-3 3.2-3 9.6 0 12.8"/></svg>basketball</li>
+      <li class="reveal" style="--i:9"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 8V3.2M15.5 10.5l4.9-1.6M14.2 14.5l3 4M9.8 14.5l-3 4M8.5 10.5L3.6 8.9"/></svg>football</li>
+      <li class="reveal" style="--i:10"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.5" cy="9.5" rx="6" ry="6.8" transform="rotate(-45 9.5 9.5)"/><path d="M14 14l6 6"/><circle cx="19" cy="5" r="1.6"/></svg>tennis</li>
+      <li class="reveal" style="--i:11"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5l6-11 4 6.5 2.5-3.5 6.5 8z"/><path d="M8.5 8.5l1.7 2.6"/></svg>randonnée</li>
+      <li class="reveal" style="--i:12"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>musique</li>
+      <li class="reveal" style="--i:13"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>dessin</li>
+      <li class="reveal" style="--i:14"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l1.8-5 15 -.2L18.5 9M8.3 4.1L6.6 9M13.5 4L11.8 9M18.5 4L16.8 9"/></svg>cinéma</li>
+      <li class="reveal" style="--i:15"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1.1 1.6-2.2-.7-1.4.2-2.6 1.7-2.6H17a4 4 0 0 0 4-4c0-5.2-4-9.2-9-9.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>peinture</li>
+    </ul>
+    <ul class="cards">
+      <li class="card glass reveal" style="--i:0">
+        <div class="ph"><img src="images/running.jpg" width="404" height="346" loading="lazy" alt="Melvin à l’arrivée d’une course Paris-Versailles, médaille autour du cou, pouce levé."></div>
+        <h3>Running</h3><p>Paris-Versailles</p>
+      </li>
+      <li class="card glass reveal" style="--i:1">
+        <div class="ph"><img src="images/karting.jpg" width="404" height="346" loading="lazy" alt="Groupe de pilotes installés dans leurs karts sur la piste de Kartland."></div>
+        <h3>Karting</h3><p>Kartland</p>
+      </li>
+      <li class="card glass reveal" style="--i:2">
+        <div class="ph"><img src="images/randonnee-hiver.jpg" width="404" height="346" loading="lazy" alt="Randonneur sur un sentier enneigé au pied d’une montagne dans les Pyrénées."></div>
+        <h3>Randonnée hivernale</h3><p>Pyrénées</p>
+      </li>
+      <li class="card glass reveal" style="--i:0">
+        <div class="ph"><img src="images/randonnee-ete.jpg" width="404" height="346" loading="lazy" alt="Randonneur de dos face à une vallée de montagne et des pins en été, dans les Pyrénées."></div>
+        <h3>Randonnée estivale</h3><p>Pyrénées</p>
+      </li>
+      <li class="card glass reveal" style="--i:1">
+        <div class="ph"><img src="images/tennis.jpg" width="404" height="346" loading="lazy" alt="Quatre joueurs de tennis posant sur un court, raquettes en main, lors d’un match en double."></div>
+        <h3>Tennis</h3><p>Match en double</p>
+      </li>
+      <li class="card glass reveal" style="--i:2">
+        <div class="ph"><img src="images/basketball.jpg" width="404" height="346" loading="lazy" alt="Équipe de basketball posant dans un gymnase avec un ballon, après un match."></div>
+        <h3>Basketball</h3><p>Match inter-entreprises à la pause</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel glass reveal" aria-labelledby="titre-experience">
+    <h2 id="titre-experience">Expérience professionnelle</h2>
+    <div class="entries">
+      <article class="entry reveal has-logo"><span class="logo-badge"><img src="images/logos/voxelwerk.png" width="320" height="320" loading="lazy" alt="Logo Voxelwerk"></span><div class="entry-body">
+        <h3>Designer produit senior – Voxelwerk</h3>
+        <p class="meta">Janvier 2026 – Mai 2026 | Berlin</p>
+        <ul>
+          <li>Conception d’une nouvelle gamme de produit entièrement imprimée en 3D</li>
+          <li>Refonte des offres commerciales et conception d’un sample pack destiné aux clients</li>
+          <li>Animation d’ateliers de brainstorming dans le cadre de la refonte du site web</li>
+        </ul>
+      </div></article>
+      <article class="entry reveal has-logo"><span class="logo-badge"><img src="images/logos/segula.png" width="320" height="320" loading="lazy" alt="Logo Segula Technologies"></span><div class="entry-body">
+        <h3>Lead Designer UX/UI – Segula Technologies</h3>
+        <p class="meta">Octobre 2022 – Novembre 2025 | Trappes</p>
+        <ul>
+          <li>Conception d’applications embarquées, web et mobiles (Figma, Qt Design Studio)</li>
+          <li>Réalisation d’études ethnographiques, tests utilisateurs et spécifications techniques</li>
+          <li>Animation d’ateliers, formation au design thinking, prototypage en impression 3D</li>
+        </ul>
+      </div></article>
+      <article class="entry reveal has-logo"><span class="logo-badge"><img src="images/logos/epita.png" width="320" height="320" loading="lazy" alt="Logo EPITA"></span><div class="entry-body">
+        <h3>Designer UX/UI – EPITA</h3>
+        <p class="meta">Septembre 2020 – Septembre 2022 | Kremlin-Bicêtre</p>
+        <ul>
+          <li>Conception d’expériences digitales pour applications mobiles, web et VR/AR</li>
+          <li>Conception de serious games et d’expériences narratives</li>
+          <li>Animation de workshops UX et enseignement Design Thinking</li>
+        </ul>
+      </div></article>
+      <article class="entry reveal has-logo"><span class="logo-badge"><img src="images/logos/golani.png" width="320" height="320" loading="lazy" alt="Logo Golani"></span><div class="entry-body">
+        <h3>Designer produit &amp; Webdesigner – Freelance</h3>
+        <p class="meta">Mars 2019 – Juillet 2020 | Rouen</p>
+        <ul>
+          <li>Conception produit et modélisation 3D</li>
+          <li>Conception de site web vitrine</li>
+          <li>Conception d’identité visuelle (branding)</li>
+        </ul>
+      </div></article>
+      <article class="entry reveal has-logo"><span class="logo-badge"><img src="images/logos/elek.png" width="320" height="320" loading="lazy" alt="Logo Elek"></span><div class="entry-body">
+        <h3>Designer produit – ELEK Company Limited</h3>
+        <p class="meta">Juillet 2018 – Novembre 2018 | Hô Chi Minh-Ville</p>
+        <ul>
+          <li>Conception de plus de 50 modèles de luminaire en CAO</li>
+          <li>Supervision de la production des luminaires dans les ateliers bois et métallique</li>
+          <li>Création de nouvelles collections de luminaires</li>
+        </ul>
+      </div></article>
+    </div>
+  </section>
+
+  <section class="panel glass reveal" aria-labelledby="titre-formation">
+    <h2 id="titre-formation">Formation</h2>
+    <div class="entries">
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/mydigitalschool.png" width="320" height="320" loading="lazy" alt="Logo MyDigitalSchool"></span><div class="entry-body"><h3>MBA 2 - Management de projet</h3><p class="meta">2020–2022</p><p class="org">MyDigitalSchool</p></div></article>
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/centralesupelec.png" width="320" height="320" loading="lazy" alt="Logo CentraleSupélec"></span><div class="entry-body"><h3>Méthodologie d’innovation (RID)</h3><p class="meta">2017–2018</p><p class="org">CentraleSupélec</p></div></article>
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/strate.png" width="320" height="320" loading="lazy" alt="Logo Strate"></span><div class="entry-body"><h3>Mastère - Design Produit</h3><p class="meta">2013–2018</p><p class="org">Strate – École de Design</p></div></article>
+    </div>
+  </section>
+
+  <section class="panel glass reveal" aria-labelledby="titre-certifications">
+    <h2 id="titre-certifications">Certifications</h2>
+    <div class="entries">
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/ponts.png" width="320" height="320" loading="lazy" alt="Logo École nationale des ponts et chaussées – IP Paris"></span><div class="entry-body"><h3>Fondamentaux du design thinking</h3><p class="meta">2023</p><p class="org">École nationale des ponts et chaussées</p></div></article>
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/espl.png" width="320" height="320" loading="lazy" alt="Logo ESPL"></span><div class="entry-body"><h3>Consultant en management de projets</h3><p class="meta">2022</p><p class="org">École Supérieure des Pays de Loire</p></div></article>
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/26-academy.png" width="320" height="320" loading="lazy" alt="Logo 26 Academy"></span><div class="entry-body"><h3>Développeur Web front-end</h3><p class="meta">2020</p><p class="org">26 Academy</p></div></article>
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/opquast.png" width="320" height="320" loading="lazy" alt="Logo Opquast"></span><div class="entry-body"><h3>Maîtrise de la qualité en projet Web</h3><p class="meta">2020</p><p class="org">Opquast</p></div></article>
+      <article class="entry reveal has-logo center"><span class="logo-badge"><img src="images/logos/apci.png" width="320" height="320" loading="lazy" alt="Logo APCI – Promotion du design"></span><div class="entry-body"><h3>Label de l’Observeur du design</h3><p class="meta">2019</p><p class="org">Association pour la Promotion de la Création Industrielle - APCI</p></div></article>
+    </div>
+  </section>
+</main>
+
+<div class="band reveal">
+  <div class="band-inner glass">
+    <p>Voir d’autres réalisations</p>
+    <a class="btn liquid" href="index.html">Retour à l’accueil</a>
+  </div>
+</div>
+
+<footer class="site-footer reveal">
+  <ul class="contact glass">
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      <a href="tel:+33782561693"><span class="sr">Téléphone : </span>07 82 56 16 93</a>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18v-8.2H5.6V18h2.74zM6.97 8.67a1.59 1.59 0 1 0 0-3.18 1.59 1.59 0 0 0 0 3.18zM18.4 18v-4.5c0-2.2-1.17-3.23-2.73-3.23a2.36 2.36 0 0 0-2.14 1.18V9.8h-2.74V18h2.74v-4.57c0-1.2.57-1.92 1.6-1.92s1.5.7 1.5 1.92V18h2.77z"/></svg>
+      <a href="https://www.linkedin.com/in/melvin-yovo/" target="_blank" rel="noopener noreferrer">Melvin YOVO<span class="sr"> sur LinkedIn (nouvel onglet)</span></a>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Paris</span>
+    </li>
+  </ul>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  // Liquid glass : le filtre SVG dans backdrop-filter n'est géré que par Chromium
+  if (/Chrome\//.test(navigator.userAgent)) root.classList.add('liquid-ok');
+
+  // Menu burger
+  var tog = document.querySelector('.nav-toggle'), panel = document.querySelector('.nav-panel');
+  if (tog && panel) {
+    var mq = window.matchMedia('(max-width: 1140px)');
+    function setMenu(open, focusBtn) {
+      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tog.setAttribute('aria-label', open ? (window.__L==='en'?'Close the menu':'Fermer le menu') : (window.__L==='en'?'Open the menu':'Ouvrir le menu'));
+      panel.classList.toggle('open', open);
+      if (!open && focusBtn) tog.focus();
+    }
+    tog.addEventListener('click', function () { setMenu(tog.getAttribute('aria-expanded') !== 'true'); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && tog.getAttribute('aria-expanded') === 'true') setMenu(false, true);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (tog.getAttribute('aria-expanded') === 'true' && !e.target.closest('.nav')) setMenu(false);
+    });
+    var onMq = function () { if (!mq.matches) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
+  }
+
+  // Apparition au scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  // Reflet qui suit le pointeur
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('pointermove', function (ev) {
+      var g = ev.target.closest && ev.target.closest('.glass');
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      g.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      g.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
+  if (window.matchMedia('(pointer:fine)').matches) {
+    var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), lab = document.querySelector('.cur-label');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mx = -100, my = -100, x = -100, y = -100, w = 34, h = 34, tw = 34, th = 34, tx = -100, ty = -100, seen = false;
+    var sel = 'a, button, [role="button"], .card, .chips li';
+    function pad(n) { return ('0000' + Math.round(n)).slice(-4); }
+    document.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-cursor'); }
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      lab.textContent = 'x ' + pad(mx) + ' · y ' + pad(my);
+      var t = e.target.closest ? e.target.closest(sel) : null;
+      if (t) {
+        var r = t.getBoundingClientRect(), p = 6;
+        tx = r.left - p; ty = r.top - p; tw = r.width + 2 * p; th = r.height + 2 * p;
+        ring.classList.add('is-hover');
+      } else {
+        tw = th = 34; tx = mx - 17; ty = my - 17;
+        ring.classList.remove('is-hover');
+      }
+    }, { passive: true });
+    document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
+    document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
+    document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
+    (function loop() {
+      var k = calm ? 1 : 0.22;
+      x += (tx - x) * k; y += (ty - y) * k; w += (tw - w) * k; h += (th - h) * k;
+      ring.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      ring.style.width = w + 'px'; ring.style.height = h + 'px';
+      lab.style.transform = 'translate(' + (mx + 22) + 'px,' + (my + 20) + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Progression de lecture
+  var bar = document.querySelector('.progress'), ticking = false;
+  function upd() {
+    var h = root.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+</script>
+<script>
+/* Portrait vivant : calques rigides (fond, corps, tête, iris). Le regard suit le curseur, la tête et le corps suivent plus lentement. */
+(function () {
+  var fig = document.querySelector('.hero-img'); if (!fig) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var base = fig.querySelector('img'); var D = 'images/portrait/';
+  var W = 1280, H = 554;
+  var L = {
+    body: [322, 211, 1094, 554], head: [521, 5, 696, 280],
+    eyes: [ // centre de l'ouverture (px source), demi-axes, rotation, centre de l'iris
+      { cx: 555, cy: 120.5, rx: 11.5, ry: 7.2, rot: -8, ix: 556, iy: 120, src: 'iris_l.png', s: [545, 109, 23], k: 'l', lid: [528, 100, 54, 40] },
+      { cx: 621, cy: 106, rx: 13.5, ry: 6.6, rot: -15, ix: 620.5, iy: 106, src: 'iris_r.png', s: [609, 95, 23], k: 'r', lid: [594, 86, 54, 40] }
+    ]
+  };
+  function pc(v, t) { return (v / t * 100) + '%'; }
+  function box(el, b) { el.style.left = pc(b[0], W); el.style.top = pc(b[1], H); el.style.width = pc(b[2] - b[0], W); el.style.height = pc(b[3] - b[1], H); }
+  function mk(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  function img(src) { var i = new Image(); i.alt = ''; i.decoding = 'async'; i.draggable = false; i.src = src; return i; }
+
+  var root = mk('div', 'lp'); root.setAttribute('aria-hidden', 'true');
+  var bg = img(D + 'base.jpg'); bg.className = 'lp-fill';
+  var body = mk('div', 'lp-body'), bi = img(D + 'body.webp'); bi.className = 'lp-abs'; box(bi, L.body); body.appendChild(bi);
+  var head = mk('div', 'lp-head'), hi = img(D + 'head.webp'); hi.className = 'lp-abs'; box(hi, L.head); head.appendChild(hi);
+  var eyes = L.eyes.map(function (e) {
+    var clip = mk('span', 'lp-eye'), ir = img(D + e.src); ir.className = 'lp-iris';
+    clip.appendChild(ir); head.appendChild(clip);
+    var lu = img(D + 'lidU_' + e.k + '.png'), ld = img(D + 'lidD_' + e.k + '.png'); lu.className = ld.className = 'lp-lid';
+    head.appendChild(ld); head.appendChild(lu);
+    return { e: e, clip: clip, ir: ir, lu: lu, ld: ld };
+  });
+  body.appendChild(head); root.appendChild(bg); root.appendChild(body);
+  body.style.transformOrigin = pc(700, W) + ' 100%'; head.style.transformOrigin = pc(610, W) + ' ' + pc(262, H);
+
+  var u = 1;
+  function layout() {
+    u = fig.clientWidth / W; root.style.setProperty('--u', u);
+    eyes.forEach(function (o) {
+      var e = o.e, c = o.clip;
+      c.style.width = (2 * e.rx * u) + 'px'; c.style.height = (2 * e.ry * u) + 'px';
+      c.style.left = ((e.cx - e.rx) * u) + 'px'; c.style.top = ((e.cy - e.ry) * u) + 'px';
+      c.style.transform = 'rotate(' + e.rot + 'deg)';
+      o.ir.style.width = (e.s[2] * u) + 'px'; o.ir.style.height = (e.s[2] * u) + 'px';
+      [o.lu, o.ld].forEach(function (l) { l.style.left = (e.lid[0] * u) + 'px'; l.style.top = (e.lid[1] * u) + 'px'; l.style.width = (e.lid[2] * u) + 'px'; l.style.height = (e.lid[3] * u) + 'px'; });
+    });
+    paint();
+  }
+  // état : gaze courant des yeux / de la tête / du corps, entre -1 et 1
+  var tg = { x: 0, y: 0 }, ge = { x: 0, y: 0 }, gh = { x: 0, y: 0 }, gb = { x: 0, y: 0 };
+  function paint() {
+    body.style.transform = 'translate(' + (gb.x * 0.9 * u) + 'px,' + (gb.y * 0.5 * u) + 'px) rotate(' + (gb.x * 0.15) + 'deg)';
+    head.style.transform = 'translate(' + (gh.x * 1.5 * u) + 'px,' + (gh.y * 1.0 * u) + 'px) perspective(1100px) rotateY(' + (gh.x * 1.4) + 'deg) rotate(' + (gh.x * 0.9) + 'deg)';
+    eyes.forEach(function (o) {
+      var e = o.e, a = e.rot * Math.PI / 180, dx = ge.x * 3.4, dy = ge.y * 3.0;
+      // position de l'iris dans le repère (pivoté) de l'ouverture
+      var px = (e.ix - e.cx) + dx, py = (e.iy - e.cy) + dy;
+      var lx = px * Math.cos(-a) - py * Math.sin(-a), ly = px * Math.sin(-a) + py * Math.cos(-a);
+      var half = e.s[2] / 2;
+      o.ir.style.left = ((e.rx + lx - half) * u) + 'px'; o.ir.style.top = ((e.ry + ly - half) * u) + 'px';
+      // paupières : la supérieure suit le regard vers le bas, l'inférieure remonte légèrement quand on regarde en haut
+      var g = ge.y;
+      o.lu.style.transform = 'translateY(' + (Math.max(0, g) * 1.9 * u) + 'px)';
+      o.ld.style.transform = 'translateY(' + (Math.min(0, g) * 1.1 * u) + 'px)';
+    });
+  }
+  var raf = 0, last = 0, visible = true, ready = false;
+  function step(t) {
+    var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    var ke = 1 - Math.exp(-dt * 16), kh = 1 - Math.exp(-dt * 4.2), kb = 1 - Math.exp(-dt * 2.2);
+    ge.x += (tg.x - ge.x) * ke; ge.y += (tg.y - ge.y) * ke;
+    gh.x += (tg.x - gh.x) * kh; gh.y += (tg.y - gh.y) * kh;
+    gb.x += (tg.x - gb.x) * kb; gb.y += (tg.y - gb.y) * kb;
+    paint();
+    var moving = Math.abs(tg.x - gb.x) + Math.abs(tg.y - gb.y) + Math.abs(tg.x - ge.x) + Math.abs(tg.y - ge.y) > 0.002;
+    if (moving && visible) raf = requestAnimationFrame(step); else { raf = 0; last = 0; }
+  }
+  function kick() { if (ready && visible && !raf) raf = requestAnimationFrame(step); }
+  function aim(x, y) {
+    var r = fig.getBoundingClientRect(), s = r.width / W;
+    var fx = r.left + 606 * s, fy = r.top + 125 * s;           // centre du visage à l'écran
+    var dx = x - fx, dy = y - fy;
+    // un axe à la fois : le regard monte / descend dès que le curseur est au-dessus / en dessous, même loin sur le côté
+    tg.x = Math.tanh(dx / 320); tg.y = Math.tanh(dy / 200); kick();
+  }
+  window.addEventListener('pointermove', function (e) { aim(e.clientX, e.clientY); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () { tg.x = tg.y = 0; kick(); });
+  window.addEventListener('blur', function () { tg.x = tg.y = 0; kick(); });
+  window.addEventListener('resize', layout);
+  window.addEventListener('scroll', function () { if (tg.x || tg.y) { var p = lastPt; if (p) aim(p[0], p[1]); } }, { passive: true });
+  var lastPt = null; window.addEventListener('pointermove', function (e) { lastPt = [e.clientX, e.clientY]; }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); }, { threshold: 0.01 }).observe(fig);
+
+  var all = [bg, bi, hi].concat(eyes.map(function (o) { return o.ir; }), eyes.map(function (o) { return o.lu; }), eyes.map(function (o) { return o.ld; }));
+  Promise.all(all.map(function (i) { return i.decode ? i.decode() : Promise.resolve(); })).then(function () {
+    base.insertAdjacentElement('afterend', root); layout(); ready = true;
+    requestAnimationFrame(function () { root.classList.add('on'); fig.classList.add('is-live'); });
+  }).catch(function () { /* la photo d'origine reste affichée */ });
+})();
+</script>
+</body>
+</html>
