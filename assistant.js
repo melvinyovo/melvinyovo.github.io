@@ -328,7 +328,7 @@
 
   var btn = el('button', 'ma-btn'); btn.type = 'button';
   btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ma-bubble'); btn.setAttribute('aria-label', label);
-  var im = new Image(); im.src = 'images/assistant/melvin.jpg'; im.alt = ''; im.width = 200; im.height = 200; im.decoding = 'async';
+  var im = new Image(); im.src = 'images/assistant/melvin.jpg?v=2'; im.alt = ''; im.width = 200; im.height = 200; im.decoding = 'async';
   btn.appendChild(im); btn.appendChild(el('span', 'ma-dot'));
   root.appendChild(bubble); root.appendChild(btn);
 
