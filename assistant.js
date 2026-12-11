@@ -10,6 +10,7 @@
     skill:  { fr: 'Compétence',    en: 'Skill',         d: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>' },
     path:   { fr: 'Mon parcours',  en: 'My background', d: '<rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>' },
     result: { fr: 'Résultat',      en: 'Result',        d: '<path d="M4 18l5-5 3.5 3.5L20 8.5"/><path d="M15 8h5v5"/>' },
+    test:   { fr: 'À tester',       en: 'Try it',        d: '<path d="M6 3l12 7.5-5.2 1.6L16 19l-2.4 1.2-3.2-6.9L6 17z"/>' },
     format: { fr: 'Format',        en: 'Format',        d: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' }
   };
 
@@ -133,7 +134,7 @@
         X('result', 'Ce projet a permis de pratiquement doubler la conversion des clients (×2), sur une application mobile conçue en 3 mois avec 13 collaborateurs.', 'This project almost doubled customer conversion (×2) on a mobile app designed in 3 months with 13 collaborators.'),
         X('tool', 'Tout est dans Figma. Sketch ou ProtoPie auraient aussi pu convenir ; Figma l’emporte surtout quand beaucoup de monde travaille en même temps sur le même fichier.', 'Everything lives in Figma. Sketch or ProtoPie could also have worked; Figma wins mostly when many people work at the same time on the same file.'),
         X('method', 'Recherche utilisateur, cas d’usage, architecture de l’information, puis wireframes en basse et haute fidélité : le chemin le plus court vers un produit utilisable.', 'User research, use cases, information architecture, then low- and high-fidelity wireframes: the shortest path to a usable product.')
-      ], sec: { 't-gestion': 'gestion', 't-recherche': 'recherche', 't-usage': 'usage', 't-archi': 'archi', 't-low': 'low', 't-high': 'high' }
+      ], sec: { 't-proto': X('test', 'À vous de tester : cliquez sur les boutons dans le téléphone pour parcourir l’application comme un vrai utilisateur. Sur ordinateur, les menus sous le téléphone permettent aussi de simuler les états et les notifications de l’assistant.', 'Your turn to test it: click the buttons inside the phone to browse the app like a real user. On desktop, the menus under the phone also let you simulate the assistant’s states and notifications.'), 't-gestion': 'gestion', 't-recherche': 'recherche', 't-usage': 'usage', 't-archi': 'archi', 't-low': 'low', 't-high': 'high' }
     },
     'chateau-fort': {
       intro: [
