@@ -343,6 +343,11 @@
   .cs h3 { margin: 0 0 8px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; color: #3d3f4d; }
   .cs .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); margin: 0 0 clamp(20px, 2.6vw, 32px); }
   .cs .cols p { margin: 0; color: var(--text-muted); font-size: clamp(16px, 1.45vw, 19px); }
+  .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #f4f3f8; isolation: isolate; }
+  .viewer-frame iframe { display: block; width: 100%; height: clamp(700px, 92vh, 820px); border: 0; }
+  .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .viewer-hint { margin: 0; font-size: .95em; color: #5a5c70; }
+  @media (max-width: 760px) { .viewer-frame iframe { height: 1560px; } }
   .shot { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #f1f2f8; isolation: isolate; }
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: 426 / 282; object-fit: cover; }
   .shot.uc img { aspect-ratio: 1158 / 482; }
@@ -553,6 +558,12 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     <div class="tags-row"><ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>3 mois</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>13 collaborateurs</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Conversion ×2</li></ul></div>
     <figure class="shot hero-shot"><img src="images/serenite/hero.jpg" loading="lazy" alt="Six écrans mobiles de l’application Sérénité : accueil avec l’assistant digital, planification du trajet, mode de conduite automatisé et aperçu du trajet."></figure>
   </section>
+  <section class="panel glass reveal cs" aria-labelledby="t-proto">
+    <h2 id="t-proto"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span>Visionneuse du wireframe mobile</span></h2>
+    <p class="intro">Le <strong>wireframe cliquable</strong> de l’application, affiché dans un mockup de smartphone : on réveille l’assistant animé, on déclare ses passagers, son mode de conduite et ses centres d’intérêt, puis on simule ses états et ses notifications depuis le panneau à côté du téléphone.</p>
+    <div class="viewer-frame"><iframe src="prototype-serenite/index.html" title="Visionneuse du wireframe mobile de l’application Sérénité" loading="lazy" allow="fullscreen"></iframe></div>
+    <div class="viewer-actions"><p class="viewer-hint">Cliquer dans le téléphone pour parcourir les écrans.</p><a class="btn" href="prototype-serenite/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
+  </section>
   <section class="panel glass reveal cs" aria-labelledby="t-gestion">
     <h2 id="t-gestion"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/></svg><span>Gestion de projet</span></h2>
     <p class="intro">J’ai piloté le projet tout en étant l’<strong>unique designer UX/UI</strong>. J’ai <strong>co-conçu la solution</strong> en collaboration avec l’<strong>équipe de développement</strong>, dont un développeur web full-stack et un architecte système. Le POC réalisé a permis de démontrer au client comment la <strong>personnalisation pouvait enrichir l’expérience</strong> à bord du véhicule.</p>
@@ -696,6 +707,15 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     }, { passive: true });
   }
 
+  // Visionneuse du wireframe : sur mobile, le cadre prend la hauteur de son contenu empilé
+  (function () {
+    var fr = document.querySelector('.viewer-frame iframe');
+    if (!fr) return;
+    window.addEventListener('message', function (e) {
+      if (e.source !== fr.contentWindow || !e.data || !e.data.embedH) return;
+      fr.style.height = e.data.stacked ? Math.min(2400, e.data.embedH) + 'px' : '';
+    });
+  })();
   // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
   if (window.matchMedia('(pointer:fine)').matches) {
     var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), lab = document.querySelector('.cur-label');
@@ -721,6 +741,8 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
+    var vfr = document.querySelector('.viewer-frame');
+    if (vfr) vfr.addEventListener('pointerenter', function () { root.classList.remove('has-cursor'); seen = false; });
     (function loop() {
       var k = calm ? 1 : 0.22;
       x += (tx - x) * k; y += (ty - y) * k; w += (tw - w) * k; h += (th - h) * k;

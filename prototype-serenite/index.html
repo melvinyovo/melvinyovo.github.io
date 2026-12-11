@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sérénité – prototype mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17151a;--mute:#8b8792;--line:#ececee;--lil:#8c74d8;--vg:#82d400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--lil);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{display:flex;justify-content:center;align-items:center;gap:64px;min-height:100vh;padding:20px 28px}
+.side{display:flex;flex-direction:column;gap:26px;width:250px}
+.side h1{font-size:22px;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.3px}
+.side h1 span{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:6px;letter-spacing:0}
+.side h2{font-size:11px;font-weight:500;color:var(--mute);margin:0 0 6px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl button,.link{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:7px 12px;border:1px solid #d6d4db;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;text-align:left;box-shadow:0 1px 2px rgba(20,15,30,.06);transition:background .15s,border-color .15s,box-shadow .15s}
+.ctl button:hover,.link:hover{background:#f6f5f8;border-color:#bdbac4}
+.ctl button:active,.link:active{background:#eeedf1;box-shadow:inset 0 1px 2px rgba(20,15,30,.1)}
+.ctl i{width:8px;height:8px;border-radius:50%;background:var(--d);flex:none}
+.link{justify-content:center;font-weight:500}
+.note{font-size:11.5px;color:var(--mute);margin:0;line-height:1.5}
+@media (max-width:760px){body{min-height:0}.wrap{min-height:0;flex-direction:column;gap:28px}.side{width:100%;max-width:384px}}
+</style>
+<div class="wrap">
+
+
+<style>
+.stage{position:relative}
+.dev-holder{position:relative}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0;width:384px;height:828px;border-radius:52px;padding:12px;
+background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 1.5px #c9c5cf,0 30px 60px rgba(30,20,50,.18)}
+.dev::before,.dev::after{content:"";position:absolute;right:-4px;width:4px;border-radius:0 3px 3px 0;background:#3b3542}
+.dev::before{top:150px;height:90px}.dev::after{top:270px;height:50px}
+.scr{position:relative;width:360px;height:804px;border-radius:40px;overflow:hidden;background:#fff;color:#1d1d1f;font-size:12px;line-height:1.4;isolation:isolate}
+.cam{position:absolute;top:9px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#0b0b0d;box-shadow:0 0 0 2px #1d1b21;z-index:60}
+.sb{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 24px;font-size:12px;font-weight:500;background:#000;color:#fff;position:relative;z-index:50;transition:background .4s,color .4s}
+.sb.lt{background:#fff;color:#111}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.sb svg{width:14px;height:14px;fill:currentColor}
+.app{position:absolute;top:28px;bottom:44px;left:0;right:0;overflow:hidden;background:#fff}
+.nb{position:absolute;bottom:0;left:0;right:0;height:44px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:50}
+.nb button{background:none;border:0;width:64px;height:40px;display:grid;place-items:center}
+.nb svg{width:16px;height:16px;fill:#fff}
+</style>
+<div class="stage"><div class="dev-holder" id="holder"><div class="dev" id="dev"><div class="scr" id="scr">
+  <div class="cam"></div>
+  <div class="sb" id="sb"><span id="clock">12:30</span><span class="ic">
+    <svg viewBox="0 0 24 24"><path d="M12 21 0 8.5C3.3 5.4 7.5 3.7 12 3.7s8.7 1.7 12 4.8z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M2 22h20V2z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M8 3h2V1h4v2h2a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div>
+  <div class="app" id="app"></div>
+  <div class="nb"><button id="nbBack" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M18 3v18L4 12z"/></svg></button><button id="nbHome" aria-label="Accueil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></button><button id="nbRec" aria-label="Récents"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/></svg></button></div>
+</div></div></div></div>
+
+<aside class="side r">
+  <div><h2>Simuler des états de l'assistant</h2><div class="ctl" id="states"></div></div>
+  <div><h2>Simuler des notifications de l'assistant</h2><div class="ctl" id="scenes"></div></div>
+  <div><button class="link" id="replay">Redémarrer</button></div>
+</aside>
+</div>
+
+<style>
+/* ===== assistant orb ===== */
+.orb{--s:40px;--c:#a990e0;--k:#ffe8b8;--g:rgba(165,140,235,.6);--e:#17101f;position:relative;width:var(--s);height:var(--s);flex:none;transition:--c .6s}
+.orb i{position:absolute;border-radius:50%;display:block}
+.orb .halo{inset:-30%;background:radial-gradient(circle,var(--g) 0%,transparent 62%);animation:breathe 3.4s ease-in-out infinite;transition:background .6s,opacity .6s}
+.orb .ring{inset:-5%;background:conic-gradient(from 0deg,transparent 0 10%,var(--c) 25%,transparent 45%,var(--k) 62%,transparent 80%);
+ -webkit-mask:radial-gradient(circle,transparent 63%,#000 65%,#000 69%,transparent 72%);mask:radial-gradient(circle,transparent 63%,#000 65%,#000 69%,transparent 72%);animation:spin 7s linear infinite;opacity:.85;transition:opacity .6s}
+.orb .ball{inset:5%;background:radial-gradient(circle at 50% 40%,var(--k) 0%,var(--c) 34%,color-mix(in srgb,var(--c) 30%,#1c1529) 72%,#0e0a15 100%);
+ box-shadow:inset 0 0 0 calc(var(--s)*.025) color-mix(in srgb,var(--c) 60%,#fff),0 0 calc(var(--s)*.3) var(--g);transition:background .6s,box-shadow .6s,opacity .7s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.orb .eyes{left:23%;right:23%;top:50%;height:calc(var(--s)*.17);margin-top:calc(var(--s)*-.085);border-radius:0;display:flex;align-items:center;justify-content:space-between;animation:look 8s ease-in-out infinite;transition:transform .4s}
+.orb .eyes b{display:block;background:var(--e);transition:transform .45s cubic-bezier(.3,1.7,.5,1),border-radius .3s,height .3s}
+.orb .eyes .p{width:calc(var(--s)*.17);height:calc(var(--s)*.17);border-radius:50%;animation:blink 4.6s infinite;position:relative;z-index:1}
+.orb .eyes .bar{position:absolute;left:12%;right:12%;top:50%;height:calc(var(--s)*.06);margin-top:calc(var(--s)*-.03);border-radius:9px}
+/* states */
+.orb[data-s=talk] .ball{animation:talk .55s ease-in-out infinite alternate}
+.orb[data-s=info]{--c:#4aa8ff;--k:#d8f0ff;--g:rgba(70,160,255,.6)}
+.orb[data-s=warn]{--c:#ff9a1f;--k:#ffe08a;--g:rgba(255,150,30,.65)}
+.orb[data-s=warn] .eyes{transform:rotate(-7deg)}
+.orb[data-s=err]{--c:#ff4a55;--k:#ffc2c0;--g:rgba(255,70,80,.65)}
+.orb[data-s=err] .eyes{animation:shake .5s 3}
+.orb[data-s=err] .eyes .p{transform:scaleY(.55)}
+.orb[data-s=ok]{--c:#7fd31a;--k:#eaffb5;--g:rgba(130,215,30,.6)}
+.orb[data-s=ok] .eyes .p{border-radius:50% 50% 15% 15%;transform:scaleY(.6) translateY(-25%)}
+.orb[data-s=ok] .ball{animation:hop .5s 2}
+.orb[data-s=sleep]{--c:#6d6380;--k:#b7aec8;--g:rgba(120,105,150,.3)}
+.orb[data-s=sleep] .halo{animation-duration:6s;opacity:.6}.orb[data-s=sleep] .ring{opacity:.2}
+.orb[data-s=sleep] .eyes{animation:none}
+.orb[data-s=sleep] .eyes .p,.orb.closed .eyes .p{transform:scale(0);animation:none}
+.orb[data-s=sleep] .eyes .bar,.orb.closed .eyes .bar{left:0;right:0;height:calc(var(--s)*.035)}
+/* wake phases */
+.orb.off .ball{opacity:0;transform:scale(.7)}.orb.off .eyes{opacity:0}.orb.off .ring{opacity:0}.orb.off .halo{opacity:.35}
+.orb.dim .ball{opacity:.55;transform:scale(.94)}.orb.dim .ring{opacity:.15}
+.orb .eyes{transition:opacity .5s,transform .4s}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes look{0%,38%,100%{transform:translateX(0)}44%,58%{transform:translateX(-7%)}64%,80%{transform:translateX(7%)}}
+@keyframes talk{to{transform:scale(1.045)}}
+@keyframes shake{25%{transform:translateX(-8%)}75%{transform:translateX(8%)}}
+@keyframes hop{50%{transform:translateY(-8%) scale(1.04)}}
+</style>
+
+<style>
+/* ===== in-app UI ===== */
+.full{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s}
+.splash-w{background:#fff}.splash-b{background:#000}
+.full img{width:190px;animation:pop .8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.wake{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.wake .say{background:#fff;color:#111;border-radius:12px;padding:10px 18px;font-size:14px;opacity:0;transform:translateY(8px);transition:.5s}
+.wake .say.show{opacity:1;transform:none}
+.wake .skip{position:absolute;bottom:22px;font-size:11px;color:#6f667c;background:none;border:0}
+.hdr{position:absolute;left:0;right:0;top:0;background:#000;color:#fff;border-radius:0 0 16px 16px;padding:6px 16px 14px;z-index:20;transition:transform .55s cubic-bezier(.3,1.1,.4,1),box-shadow .6s}
+.hdr.hide{transform:translateY(-110%);box-shadow:none!important}
+.hdr .top{display:flex;justify-content:space-between;align-items:center;height:34px;border-bottom:1px solid #2a2a2a;margin-bottom:10px}
+.vlogo{font:italic 800 21px Poppins;letter-spacing:-1px;background:none;border:0;color:#fff;padding:0 4px}
+.pbtn{position:relative;background:none;border:0;padding:4px}
+.pbtn svg{width:22px;height:22px;fill:#fff;display:block}
+.pbtn .dot{position:absolute;top:3px;right:2px;width:7px;height:7px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #000}
+.arow{display:flex;gap:14px;align-items:center}
+.tile{width:54px;height:54px;border-radius:15px;background:#000;border:1px solid #232027;display:grid;place-items:center;flex:none;padding:0;overflow:visible}
+.bub{position:relative;flex:1;background:#fff;color:#1a1a1a;border-radius:10px;padding:9px 12px;min-height:44px;display:flex;align-items:center;font-size:12px;line-height:1.35;box-shadow:0 2px 10px rgba(255,255,255,.12)}
+.bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:#fff}
+.bub span{animation:txt .45s ease both}
+.bub.err{color:#e5303c}.bub.warn{color:#e88a00}.bub.ok{color:#3c9a10}.bub.info{color:#1f7fd6}
+.g{color:#6cc000;font-weight:500}.u{color:#2a8de0}
+@keyframes txt{from{opacity:0;transform:translateX(-6px)}}
+.view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:132px 18px 22px;display:flex;flex-direction:column}
+.view::-webkit-scrollbar{display:none}
+.view.nohdr{padding-top:0}
+.view.anim{animation:vin .35s ease both}
+@keyframes vin{from{opacity:0;transform:translateX(14px)}}
+h3{font-size:15px;font-weight:500;margin:6px 0 10px}
+.card{border:1px solid #e3e3e3;border-radius:12px;padding:12px;background:#fff;margin-bottom:16px}
+.lbl{font-size:10.5px;color:#8a8a8a;margin:0 0 4px;display:block}
+.fld{position:relative;margin-bottom:10px}
+.in{width:100%;height:34px;border:1px solid #dcdcdc;border-radius:5px;padding:0 32px 0 10px;font:12px Poppins;color:#222;background:#fff;appearance:none;-webkit-appearance:none}
+.in::placeholder{color:#a8a8a8}
+.in:focus{outline:none;border-color:#111}
+.fld svg.ico{position:absolute;right:9px;bottom:9px;width:15px;height:15px;fill:#333;pointer-events:none}
+.fld.err .in{border-color:#e5303c;color:#e5303c}.fld.err .in::placeholder{color:#e5303c}
+.fld.ok .in{border-color:#3c9a10}
+.wprow{display:flex;gap:8px;align-items:flex-end}.wprow .fld{flex:1}
+.xbtn{width:34px;height:34px;margin-bottom:10px;border:1px solid #d6d6d6;border-radius:5px;background:#fff;display:grid;place-items:center}
+.xbtn svg{width:14px;height:14px;fill:#9a9a9a}
+.addwp{display:flex;align-items:center;gap:10px;background:none;border:0;padding:2px 0 10px;color:#777;font-size:12px}
+.addwp b{width:30px;height:30px;border:1px solid #d6d6d6;border-radius:5px;display:grid;place-items:center;font-weight:300;font-size:18px;color:#999}
+.btns{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.btns.c{justify-content:center}
+.bt{min-width:120px;height:34px;border-radius:4px;border:0;background:#141414;color:#fff;font-size:12px;font-weight:500}
+.bt.sec{background:#e2e2e2;color:#555}.bt.grn{background:var(--vg);color:#fff}
+.bt.out{background:#fff;color:#222;border:1px solid #222;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bt.out svg{width:14px;height:14px}
+.dots{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:#d8d8d8}.dots i.on{background:#888}
+.veh{display:flex;justify-content:space-between;align-items:center;padding:2px 0 12px;border-bottom:1px solid #eee;margin-bottom:14px}
+.veh p{margin:0;color:#9a9a9a;font-size:11px;line-height:1.35}
+.veh img{width:96px;mix-blend-mode:multiply}
+.batt{background:none;border:0;padding:4px;display:grid;place-items:center}
+.batt svg{width:14px;height:24px}
+.trips{display:flex;flex-direction:column;gap:12px}
+.trip{border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12);overflow:hidden;background:#fff;border:0;padding:0;text-align:left;width:100%}
+.trip .ph{height:84px;background-size:cover;background-position:center;position:relative}
+.tag{position:absolute;left:8px;top:6px;background:#fff;border-radius:999px;padding:1px 9px;font-size:9.5px}
+.trip .bd{padding:8px 12px 10px;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
+.trip .t{font-size:12.5px;font-weight:500}.trip .d{font-size:16px;font-weight:600}
+.trip .s{font-size:9px;color:#9a9a9a}
+.trip .dt{font-size:10px;color:#777;margin-top:8px}
+.ava{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.empty{display:grid;place-items:center;height:150px;font:italic 800 70px Poppins;color:#ececec}
+.drv{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.usr{display:flex;align-items:center;gap:14px;border:1px solid transparent;border-radius:8px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.13);background:#fff;font-size:12px;text-align:left}
+.usr.on{border-color:#111}
+.usr img{width:34px;height:34px;border-radius:50%}
+.sum{display:grid;grid-template-columns:1fr auto;font-size:11px;row-gap:9px;padding:4px 0}
+.sum span:nth-child(even){color:#888;font-size:10px;text-align:right}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.mod{background:none;border:0;color:#999;font-size:10px;display:flex;gap:4px;align-items:center;padding:6px 0}
+.mod svg{width:12px;height:12px;fill:#bbb}
+.rng{width:100%;accent-color:#111;margin:10px 0 0}
+.ticks{display:flex;justify-content:space-between;font-size:9.5px;color:#777;padding:0 2px}
+.chk{display:flex;align-items:center;gap:10px;font-size:11.5px;color:#444;padding:6px 0}
+.chk input{width:15px;height:15px;accent-color:#111}
+.chk svg{width:18px;height:18px;margin-left:6px}
+.pic{width:100%;height:118px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:block}
+.dev-row{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:11.5px;background:none;border:0;width:100%;text-align:left}
+.dev-row svg{width:18px;height:18px}
+.dev-row .st{margin-left:auto;font-size:10px;color:#999}
+.dev-row .st.on{color:#3c9a10}
+.sw{display:flex;gap:10px;justify-content:space-around}
+.sw button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:#666}
+.sw i{width:26px;height:26px;border-radius:50%;background:var(--x);border:2px solid #fff;box-shadow:0 0 0 1px #ddd}
+.sw button.on i{box-shadow:0 0 0 2px #111}
+.bhv{background:#000;border-radius:10px;height:150px;display:grid;place-items:center;margin-bottom:12px;overflow:hidden}
+.vch{display:flex;align-items:center;gap:14px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:12px 14px;margin:0 0 12px;background:#fff;border:0;width:100%;font-size:11.5px;text-align:left}
+.vch svg{width:22px;height:22px}
+.vch.used{opacity:.55}
+/* menu + modal */
+.menu{position:absolute;inset:0;z-index:30;pointer-events:none}
+.menu .sh{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:.3s}
+.menu .pn{position:absolute;left:0;right:0;top:0;background:#000;border-radius:0 0 16px 16px;padding:50px 18px 18px;transform:translateY(-105%);transition:transform .4s cubic-bezier(.3,1,.4,1)}
+.menu.open{pointer-events:auto}.menu.open .sh{opacity:1}.menu.open .pn{transform:none}
+.menu .pn button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#fff;font-size:14px;padding:5px 0;text-align:left}
+.menu .pn button:hover{color:var(--vg)}
+.badge{background:#ff3b30;color:#fff;font-size:9px;border-radius:999px;min-width:14px;height:14px;display:inline-grid;place-items:center;padding:0 3px}
+.mdl{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.45);display:grid;place-items:center;animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+.mdl .bx{width:250px;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .3s both}
+.mdl .bx h4{margin:0;font-size:12px;font-weight:500;padding:10px 14px;border-bottom:1px solid #eee}
+.mdl .bx p{margin:0;padding:12px 18px;font-size:11px;color:#444}
+.mdl .bx .btns{padding:6px 12px 12px;margin:0}
+.mdl .bx .bt{min-width:0;flex:1}
+.tl{position:relative;padding:4px 0 0 4px}
+.tl .r{display:grid;grid-template-columns:18px 1fr auto auto 22px;gap:8px;align-items:center;font-size:10px;padding:7px 0;position:relative}
+.tl .r::before{content:"";position:absolute;left:5px;top:-8px;height:16px;border-left:1px solid #ccc}
+.tl .r:first-child::before{display:none}
+.tl .k{width:11px;height:11px;border-radius:50%;background:#1a1a1a}
+.tl .r.w .k{width:7px;height:7px;margin-left:2px;background:#fff;border:1px solid #bbb}
+.tl .r.w{color:#999}
+.tl .ed{background:none;border:0;padding:0;display:grid;place-items:center}
+.tl .ed svg{width:13px;height:13px;fill:#999}
+.carw{position:relative;width:190px;margin:0 auto}.carw>img{width:100%;display:block}
+.seat{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px dashed #fff;background:rgba(0,0,0,.4);color:#fff;font-size:16px;line-height:1;display:grid;place-items:center;padding:0;overflow:hidden;transition:transform .2s}
+.seat:hover{transform:scale(1.1)}.seat.on,.seat.drv{border:2px solid var(--vg);background:#fff}.seat img{width:100%;height:100%}.kid{font-size:8px;color:#111}
+.paxc{text-align:center;font-size:11px;color:#666;margin:10px 0 0}
+.qr{display:grid;place-items:center;padding:14px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1)}.qr img{width:170px}
+.note2{font-size:10.5px;color:#888;text-align:center;margin:10px 0 0}
+.meta{display:flex;justify-content:space-between;font-size:10px;color:#777;padding:0 2px 8px;border-bottom:1px solid #eee;margin-bottom:6px}
+.tl .r.poi .k{background:var(--vg);border:0;width:9px;height:9px;margin-left:1px}.tl .r.poi{color:#3c8a10}
+.poil{border:1px solid #111;border-radius:5px;overflow:hidden;margin-top:4px;animation:pop .25s both}
+.poih{font-size:10.5px;color:#2a8de0;padding:7px 10px;border-bottom:1px solid #eee}
+.poil button{display:flex;flex-direction:column;align-items:flex-start;width:100%;background:#f6f6f6;border:0;border-bottom:1px solid #fff;padding:7px 10px;font-size:11px;text-align:left}
+.poil button:hover{background:#ececec}.poil small{font-size:9.5px;color:#888}.poil p{margin:0;padding:10px;font-size:11px;color:#888}
+.bt.dng{background:#fff;color:#e5303c;border:1px solid #e5303c}
+.undo{background:none;border:0;color:var(--vg);font:600 11px Poppins;margin-left:8px;padding:0}
+.morph{position:absolute;inset:0;z-index:26;pointer-events:none}.morph .say{background:#fff;color:#111;border-radius:12px;padding:10px 18px;font-size:14px;opacity:1;transform:none}.mbg{position:absolute;left:0;right:0;top:0;height:100%;background:#000}
+.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#111;color:#fff;font-size:11px;padding:8px 14px;border-radius:999px;z-index:45;animation:pop .3s both;white-space:nowrap}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A='assets/';const AV=i=>A+(i?'user-woman.png':'user-man.png');
+/* ---------- icons ---------- */
+const I={
+pin:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+cal:'<svg class="ico" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></svg>',
+clk:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.5 2.1-1 1.7L11 13V6h2z"/></svg>',
+home:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>',
+work:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 4h6V5H9z"/></svg>',
+qr:'<svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg>',
+down:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 9h12l-6 7z"/></svg>',
+ud:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3l5 6H7zm0 18-5-6h10z"/></svg>',
+eye:'<svg class="ico" viewBox="0 0 24 24"><path d="M2 4.3 3.3 3 21 20.7 19.7 22l-3.4-3.4A11 11 0 0 1 12 19.5C6 19.5 2.4 14.8 1 12a17 17 0 0 1 4.4-5.3zM12 4.5c6 0 9.6 4.7 11 7.5a17 17 0 0 1-3.3 4.4l-3.2-3.2A4.5 4.5 0 0 0 11 7.6L8.6 5.2A11 11 0 0 1 12 4.5z"/></svg>',
+user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg>',
+x:'<svg viewBox="0 0 24 24"><path d="M5.6 4.2 12 10.6l6.4-6.4 1.4 1.4-6.4 6.4 6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4 6.4-6.4-6.4-6.4z"/></svg>',
+edit:'<svg viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L17.8 10l-3.8-3.8zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z"/></svg>',
+trash:'<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></svg>',
+send:'<svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg>',
+bt:'<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg>',
+watch:'<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6"><circle cx="12" cy="12" r="6"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 9v3l2 1"/></svg>',
+car:'<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6"><path d="M3 16v-4l2-5h14l2 5v4zM3 16v3h3v-3m12 0v3h3v-3M7 13h1m8 0h1"/></svg>',
+gift:'<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C10 5 7 5 7 7s5 2 5 2 5 0 5-2-3-2-5 2"/></svg>',
+ev:'<svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><path d="M5 21V4h9v17M3 21h13M14 9h3l2 3v6a1.5 1.5 0 0 1-3 0v-3M8 8l-1.5 4h3L8 16"/></svg>',
+bench:'<svg viewBox="0 0 24 24"><path fill="#333" d="M3 5h18v2.5h-6.2l1.3 3.5H22v2h-5.2l2.4 6.5h-2.6L14.2 13H9.8l-2.4 6.5H4.8L7.2 13H2v-2h5.9l1.3-3.5H3zm8.8 2.5-1.3 3.5h3l-1.3-3.5z"/></svg>',
+fork:'<svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><path d="M7 3v8m-3-8v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 0-3 3-3 7h3"/></svg>',
+bag:'<svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+bed:'<svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><path d="M3 19V6m0 9h18v4m0-4v-3a3 3 0 0 0-3-3h-7v6M7 11h.01"/></svg>'
+};
+const batt=lvl=>{const c=lvl<.35?'#ff9a1f':lvl<.6?'#f5c400':'#6cc000';return `<svg viewBox="0 0 14 24"><rect x="4" y="0" width="6" height="2.5" rx="1" fill="#bbb"/><rect x="1" y="2.5" width="12" height="21" rx="2" fill="none" stroke="#bbb" stroke-width="1.4"/><rect x="3" y="${4.5+17*(1-lvl)}" width="8" height="${17*lvl}" rx="1" fill="${c}"/></svg>`};
+const orbHTML=(s='idle',cls='')=>`<div class="orb ${cls}" data-s="${s}"><i class="halo"></i><i class="ring"></i><i class="ball"></i><i class="eyes"><b class="p"></b><b class="bar"></b><b class="p"></b></i></div>`;
+
+/* ---------- state ---------- */
+const S={user:'John',driver:0,battery:.28,warned:false,
+ trips:[{from:'La Rochelle',to:'Madrid',img:'madrid',tag:'In 2 days',dur:'8h43',km:'878 km | 12% of automated sections',date:'05 August 2023',iso:'2023-08-05',time:'08:30',auto:'some',pax:[null,null,null,null],pois:[],rawWps:['Bordeaux','Burgos'],wps:['Bordeaux','Burgos']},
+        {from:'Paris',to:'Montbéliard',img:'montbeliard',tag:'Past',dur:'5h12',km:'468 km | 30% of automated sections',date:'14 July 2023',iso:'2023-07-14',time:'07:45',auto:'all',pax:['adult',null,null,null],pois:[],rawWps:['Troyes'],wps:['Troyes']}],sel:0,editIdx:null,
+ t:null,food:['Fast food','Seafood','Sandwich'],poi:['Landmark attraction'],detour:15,meals:{lunch:'12:30',dinner:'19:30',snack:true},
+ prof:{name:'John Martin',home:'11, rue *******, Paris',work:'7, rue *******, Créteil',gender:'Male',birth:'1982-06-21',height:'173 cm',weight:'75 kg'},
+ drive:{session:3,short:10,long:90},stops:{ev:true,rest:false,food:false,mall:true,hotel:false},
+ dev:{garmin:true,vw:true},light:'Green',intens:50,music:{platform:'',type:'Soul'},voucher:1,behavior:'Friendly'};
+const nm=()=>S.driver?'Emma':S.user;
+const fmtH=h=>Number.isInteger(h)?h+'h':Math.floor(h)+'h30';
+const newTrip=()=>({dst0:'',dep:'',dst:'',wps:[''],date:'',time:'',auto:'some',pax:[null,null,null,null],pois:[],img:''});
+const POOL=['madrid','montbeliard','castle','mountain','goldengate','highway','smartroad'];
+const pickImg=d=>{const used=S.trips.map(t=>t.img),c=POOL.filter(x=>!used.includes(x)),L=c.length?c:POOL;let h=0;for(const ch of d)h+=ch.charCodeAt(0);return L[h%L.length]};
+const FOOD_T=['Fast food','Vegan','Vegetarian','Seafood','Sandwich','Local cuisine'];
+const POI_T=['Landmark attraction','Museum','Nature & parks','Viewpoints','Beaches','Historic city centres'];
+const POIS=[['f','Fast food','Burger Stop','A10 · Poitiers'],['f','Vegan','Green Bowl','Bordeaux centre'],['f','Vegetarian','Le Potager','Saintes'],['f','Seafood','La Marée','Biarritz harbour'],['f','Sandwich','Pain & Co','Aire de Tours'],['f','Local cuisine','Asador del Castillo','Burgos'],['p','Landmark attraction','Dune du Pilat','Arcachon'],['p','Museum','Guggenheim Museum','Bilbao'],['p','Nature & parks','Landes forest park','Mimizan'],['p','Viewpoints','Mirador de la Concha','San Sebastián'],['p','Beaches','Grande Plage','Biarritz'],['p','Historic city centres','Old town','Burgos']];
+const poiSuggest=()=>{const r=POIS.filter(([g,k])=>(g==='f'?S.food:S.poi).includes(k)).map(([g,k,n,d])=>({n,k,d,why:g==='f'?'food habits':'points of interest'}));if(S.stops.ev)r.unshift({n:'Ionity charging hub',k:'EV charging',d:'Burgos · 350 kW',why:'stop services'});return r};
+const sec=(t,k,rows,lab='Modify')=>`<div class="hrow"><h3>${t}</h3><button class="mod" data-go="${k}">${I.edit}${lab}</button></div><div class="card"><div class="sum">${rows.map(([a,b])=>`<span>${a}</span>${b==='@'?`<img class="ava" src="${AV(S.driver)}" alt="">`:`<span>${esc(b)}</span>`}`).join('')}</div></div>`;
+
+const LIGHT={Red:['#ff4d4f','#ff8a8a','#d4232b','#a8131b'],Blue:['#3fa9ff','#7cc4ff','#1f7fd6','#0d4f99'],White:['#ffffff','#f0f0f0','#dedede','#c9c9c9'],Green:['#7fd31a','#a7e85c','#33c48a','#0b7a53']};
+S.t=newTrip();
+const greet=()=>({Friendly:`Hello <span class="u">${esc(nm())}</span>! Shall we start a trip together?`,Concise:`Hi <span class="u">${esc(nm())}</span>. Ready when you are.`,Coach:`Good to see you <span class="u">${esc(nm())}</span>! Let's plan a calm, safe drive.`})[S.behavior];
+
+/* ---------- shell ---------- */
+const app=$('#app');
+app.innerHTML=`<div class="hdr hide" id="hdr"><div class="top"><button class="vlogo" id="vl" aria-label="Accueil">V</button><button class="pbtn" id="pb" aria-label="Menu du compte">${I.user}<i class="dot"></i></button></div>
+<div class="arow"><button class="tile" id="tile" aria-label="Assistant">${orbHTML('idle')}</button><div class="bub" id="bub"><span></span></div></div></div>
+<div class="view nohdr" id="view"></div>
+<div class="menu" id="menu"><div class="sh"></div><div class="pn">${[['profile','Profile'],['driverscore','Driver profile'],['devices','Connect device'],['ambiance','Ambiance preferences'],['food','Food habits'],['poi','Points of interest'],['vouchers','Voucher',1],['behavior','Digital assistant behavior']].map(([k,l,b])=>`<button data-go="${k}">${l}${b?' <span class="badge" id="vbadge">1</span>':''}</button>`).join('')}</div></div>`;
+const hdr=$('#hdr'),view=$('#view'),bub=$('#bub'),orb=$('#tile .orb'),menu=$('#menu');
+let hint='',stack=[],cur=null,timer=null,seq=[];
+const later=(f,ms)=>{const id=setTimeout(f,ms);seq.push(id);return id};
+const clearSeq=()=>{seq.forEach(clearTimeout);seq=[]};
+
+function say(html,state='talk',cls=''){
+  bub.className='bub '+cls;bub.innerHTML=`<span>${html}</span>`;
+  orb.dataset.s=state;clearTimeout(timer);
+  if(state==='talk')timer=setTimeout(()=>orb.dataset.s='idle',Math.min(4200,900+html.replace(/<[^>]+>/g,'').length*45));
+}
+function notify(state,html,ms=5200){
+  const cls={warn:'warn',err:'err',ok:'ok',info:'info'}[state]||'';
+  say(html,state,cls);
+  timer=setTimeout(()=>say(hint,'talk'),ms);
+}
+function undoToast(t,fn){const d=document.createElement('div');d.className='toast';d.innerHTML=`${esc(t)} <button class="undo">Undo</button>`;d.querySelector('button').onclick=()=>{d.remove();fn()};app.appendChild(d);setTimeout(()=>d.remove(),6000)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;app.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function modal(title,text,yes='Yes',no='No'){return new Promise(res=>{const m=document.createElement('div');m.className='mdl';
+ m.innerHTML=`<div class="bx" role="dialog" aria-label="${esc(title)}"><h4>${esc(title)}</h4><p>${text}</p><div class="btns">${no?`<button class="bt sec" data-v="0">${no}</button>`:''}<button class="bt" data-v="1">${yes}</button></div></div>`;
+ m.onclick=e=>{const b=e.target.closest('[data-v]');if(b||e.target===m){m.remove();res(b?b.dataset.v==='1':false)}};app.appendChild(m);m.querySelector('[data-v="1"]').focus()})}
+
+/* ---------- screens ---------- */
+const fld=(id,lbl,ph,val='',ico='',type='text',extra='')=>`<div class="fld" id="f-${id}">${lbl?`<label class="lbl" for="${id}">${lbl}</label>`:''}<input class="in" id="${id}" type="${type}" placeholder="${ph}" value="${esc(val)}" ${extra}>${ico}</div>`;
+const sel=(id,lbl,ph,opts,val='')=>`<div class="fld"><label class="lbl" for="${id}">${lbl}</label><select class="in" id="${id}"><option value="">${ph}</option>${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>${I.down}</div>`;
+const tripCard=(t,i)=>`<button class="trip" data-trip="${i}"><div class="ph" style="background-image:url(${A}${t.img}.jpg)"><span class="tag">${esc(t.tag)}</span></div><div class="bd"><div><div class="t">${esc(t.from)} &gt; ${esc(t.to)}</div><div class="s">${esc(t.km)}</div></div><div class="d">${esc(t.dur)}</div><div class="dt">${esc(t.date)}</div><img class="ava" src="${AV(t.drv||0)}" alt=""></div></button>`;
+const dots=n=>`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
+const CITIES=['La Rochelle','Madrid','Paris','Montbéliard','Lyon','Bordeaux','Bilbao','Burgos','Biarritz','Valladolid','Tours','Poitiers'];
+
+const SC={
+splash:{full:1,label:'Splash screen',grp:'Démarrage'},
+login:{label:'Login',grp:'Démarrage',hint:()=>'Login to your profile.',
+ html:()=>`<h3>Login</h3><div class="card">${fld('name','Name','[User name]',S.user==='John'?'':S.user)}</div><div class="btns" style="justify-content:flex-end"><button class="bt" id="nx">Next</button></div>`,
+ on(){const n=$('#name');n.focus();n.onkeydown=e=>{if(e.key==='Enter')$('#nx').click()};
+  $('#nx').onclick=()=>{const v=n.value.trim();if(!v){$('#f-name').classList.add('err');n.placeholder='Please enter your name';notify('err','Error: please enter your user name.',3800);return}
+   $('#f-name').classList.remove('err');S.user=v.split(' ')[0];go('driver')}}},
+driver:{label:'Who is driving?',grp:'Démarrage',hint:()=>'Share the driver\'s choice with <span class="g">Serenite</span>',
+ html:()=>`<h3>Login</h3><div class="card"><p class="lbl" style="font-weight:500;color:#999;padding-bottom:10px;border-bottom:1px solid #eee">Who is Driving ?</p><div class="drv">${[S.user,'Emma'].map((u,i)=>`<button class="usr ${S.driver===i?'on':''}" data-u="${i}"><img src="${AV(i)}" alt="">User ${i+1} · ${esc(u)}</button>`).join('')}</div></div><div class="btns" style="justify-content:flex-end"><button class="bt" id="nx">Next</button></div>`,
+ on(){view.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{S.driver=+b.dataset.u;view.querySelectorAll('.usr').forEach(x=>x.classList.toggle('on',x===b));say(`${b.dataset.u==='0'?esc(nm()):'Emma'} is driving today. Noted!`,'talk')});
+  $('#nx').onclick=()=>go('home',{reset:1})}},
+home:{label:'Home',grp:'Accueil',hint:greet,
+ html:()=>`<div class="veh"><div><p>Volkswagen ID.5</p><p>AA - 123 - AA</p></div><img src="${A}car.jpg" alt="Volkswagen ID.5"><button class="batt" id="bat" aria-label="Batterie ${Math.round(S.battery*100)} %">${batt(S.battery)}</button></div>
+ <div class="card" style="flex:1;display:flex;flex-direction:column;margin-bottom:12px"><h3 style="margin-top:0">Planned trip</h3>${S.trips.length?`<div class="trips">${S.trips.map(tripCard).join('')}</div>`:'<div class="empty">V</div>'}</div>
+ <div class="btns c" style="padding-top:0;margin-top:0"><button class="bt out" id="nt">${I.send}New trip</button></div>`,
+ on(){$('#nt').onclick=()=>{S.t=newTrip();S.editIdx=null;go('trip1')};
+  $('#bat').onclick=()=>notify('warn',`<span class="u">${esc(nm())}</span>, battery at ${Math.round(S.battery*100)} %. I'll add a charging stop to your next trip.`);
+  view.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.trip;go('tripdetail')});
+  if(!S.warned){S.warned=1;later(()=>{if(cur==='home')notify('warn',`<span class="u">${esc(nm())}</span>, be careful your battery level is not full`,6000)},3200)}}},
+trip1:{label:'Trip planification · 1',grp:'Nouveau trajet',hint:()=>S.editIdx!=null?'Modify the details of your trip.':'Please indicate the details of your trip.',
+ html:()=>`<h3>Trip planification</h3><div class="card">${fld('dep','Departure point','Put your departure point',S.t.dep,I.pin,'text','list="cities" autocomplete="off"')}${fld('dst','Destination point','Put your destination point',S.t.dst,I.pin,'text','list="cities" autocomplete="off"')}
+ ${S.t.wps.map((w,i)=>`<div class="wprow">${fld('wp'+i,`Add destination ${i+1}`,'Put your way point',w,I.pin,'text','list="cities" autocomplete="off" data-wp="'+i+'"')}<button class="xbtn" data-rm="${i}" aria-label="Remove way point ${i+1}">${I.x}</button></div>`).join('')}
+ ${S.t.wps.length<3?'<button class="addwp" id="add"><b>+</b>Add way point</button>':''}<datalist id="cities">${CITIES.map(c=>`<option value="${c}">`).join('')}</datalist></div>${dots(0)}
+ <div class="btns"><button class="bt sec" id="bk">Back</button><button class="bt" id="nx">Next</button></div>`,
+ on(){const sync=()=>{S.t.dep=$('#dep').value;S.t.dst=$('#dst').value;view.querySelectorAll('[data-wp]').forEach(i=>S.t.wps[i.dataset.wp]=i.value)};
+  ['dep','dst'].forEach(k=>$('#'+k).oninput=()=>{$('#f-'+k).classList.remove('err');sync()});
+  view.querySelectorAll('[data-wp]').forEach(i=>i.oninput=sync);
+  const add=$('#add');if(add)add.onclick=()=>{sync();S.t.wps.push('');render(true);say('Add a stop along the way, I\'ll check charging points nearby.','talk')};
+  view.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{sync();const i=+b.dataset.rm;
+   const ok=await modal('Removal confirmation',`Do you really want to remove the [${esc(S.t.wps[i]||'Way point '+(i+1))}] ?`);if(ok){S.t.wps.splice(i,1);render(true);toast('Way point removed')}});
+  $('#bk').onclick=back;
+  $('#nx').onclick=()=>{sync();const miss=['dep','dst'].filter(k=>!S.t[k].trim());miss.forEach(k=>$('#f-'+k).classList.add('err'));
+   if(miss.length){notify('err',miss.length===2?'Error: departure and destination points are required.':`Error: the ${miss[0]==='dep'?'departure':'destination'} point is missing.`,4200);return}
+   if(S.t.dst!==S.t.dst0)S.t.img='';go('trip2')}}},
+trip2:{label:'Trip planification · 2',grp:'Nouveau trajet',hint:()=>'You need to indicate the details of your trip to <span class="g">Serenite</span>',
+ html:()=>`<h3>Trip planification</h3><div class="card">${fld('dep2','Departure point','Address',S.t.dep,I.pin,'text','readonly')}${fld('dst2','Destination point','Address',S.t.dst,I.pin,'text','readonly')}
+ ${fld('date','Departure date','DD/MM/YYYY',S.t.date,'','date')}${fld('time','Departure time','00:00',S.t.time,'','time')}</div>${dots(1)}
+ <div class="btns"><button class="bt sec" id="bk">Back</button><button class="bt" id="nx">Next</button></div>`,
+ on(){['date','time'].forEach(k=>$('#'+k).oninput=e=>{S.t[k]=e.target.value;$('#f-'+k).classList.remove('err');$('#f-'+k).classList.add('ok')});
+  $('#bk').onclick=back;
+  $('#nx').onclick=()=>{const miss=['date','time'].filter(k=>!S.t[k]);miss.forEach(k=>$('#f-'+k).classList.add('err'));
+   if(miss.length){notify('warn','Warning: choose a departure date and time so I can plan your breaks.',4200);return}go('auto')}}},
+auto:{label:'Automated mode',grp:'Nouveau trajet',hint:()=>'Choose the automated mode of your trip with <span class="g">Serenite</span>',
+ html:()=>`<h3>Automated mode</h3><div class="card"><img class="pic" src="${A}smartroad.jpg" alt="Route connectée">${[['never','Never automated'],['some','Automated sometimes'],['all','Automated all the time']].map(([k,l])=>`<label class="chk"><input type="radio" name="am" value="${k}" ${S.t.auto===k?'checked':''}>${l}</label>`).join('')}</div>${dots(2)}
+ <div class="btns"><button class="bt sec" id="bk">Previous</button><button class="bt" id="nx">Next</button></div>`,
+ on(){view.querySelectorAll('[name=am]').forEach(r=>r.onchange=()=>{S.t.auto=r.value;say({never:'You keep full control. I\'ll keep an eye on your fatigue.',some:'I\'ll take over on motorways only.',all:'I\'ll drive whenever the road allows it. Relax!'}[r.value],'talk')});
+  $('#bk').onclick=back;$('#nx').onclick=()=>go('pax')}},
+pax:{label:'Passenger declaration',grp:'Nouveau trajet',hint:()=>'Indicate the number of passenger to <span class="g">Serenite</span>',
+ html:()=>{const P=[[64.1,43.7],[34.8,65.4],[49.5,67],[64.1,65.4]],n=S.t.pax.filter(Boolean).length;
+  return `<h3>Passenger declaration</h3><div class="card"><div class="carw"><img src="${A}cartop.jpg" alt="Vue de dessus du véhicule"><span class="seat drv" style="left:34.8%;top:43.7%" title="Driver"><img src="${AV(S.driver)}" alt="Driver"></span>
+  ${P.map(([x,y],i)=>{const v=S.t.pax[i];return `<button class="seat ${v?'on':''}" data-seat="${i}" style="left:${x}%;top:${y}%" aria-label="Seat ${i+1}: ${v||'empty'}">${v==='adult'?`<img src="${AV(S.driver?0:1)}" alt="">`:v==='child'?'<b class="kid">Kid</b>':'+'}</button>`}).join('')}</div>
+  <p class="paxc">Driver + <b>${n}</b> passenger${n>1?'s':''} · tap a seat: adult → child → empty</p></div>${dots(3)}
+  <div class="btns"><button class="bt sec" id="bk">Previous</button><button class="bt" id="nx">Next</button></div>`},
+ on(){view.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>{const i=+b.dataset.seat,v=S.t.pax[i];S.t.pax[i]=v==null?'adult':v==='adult'?'child':null;render(true);
+   const n=S.t.pax.filter(Boolean).length;S.t.pax[i]==='child'?say('A child on board: I\'ll plan more frequent breaks and kid-friendly stops.','talk'):say(`${1+n} ${n?'people':'person'} on board. I'll adapt the comfort settings.`,'talk')});
+  $('#bk').onclick=back;$('#nx').onclick=()=>go('trip3')}},
+trip3:{label:'Trip overview',grp:'Nouveau trajet',hint:()=>S.editIdx!=null?'Validate the changes of your trip with <span class="g">Serenite</span>':'Validate your trip planification with <span class="g">Serenite</span>',
+ calc(){const t=S.t,d=t.date?new Date(t.date+'T12:00'):null;this.dd=d;this.ds=d?d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}):'05 August 2023';
+  const h=3+((t.dep.length*7+t.dst.length*3)%6),m=(t.dep.length*13+t.dst.length*7)%60;this.dur=`${h}h${String(m).padStart(2,'0')}`;
+  this.km=`${h*96+m} km | ${{never:0,some:12+(m%20),all:60+(m%25)}[t.auto]}% of automated sections`;if(!t.img)t.img=pickImg(t.dst)},
+ html(){this.calc();const t=S.t,dt=this.dd?this.dd.toLocaleDateString('fr-FR'):'00/00/2023',wps=t.wps.filter(w=>w.trim()),n=t.pax.filter(Boolean).length;
+  const row=(cls,name,act)=>`<div class="r ${cls}"><i class="k"></i><span>${esc(name)}</span><span>${cls?'—':esc(t.time||'00h00')}</span><span>${dt}</span>${act}</div>`,ed=`<button class="ed" data-edit aria-label="Edit">${I.edit}</button>`;
+  const mid=[...wps.map((w,i)=>row('w',w,`<button class="ed" data-del="${i}" aria-label="Delete">${I.trash}</button>`)),...t.pois.map((p,i)=>row('w poi',p.n,`<button class="ed" data-dp="${i}" aria-label="Remove">${I.trash}</button>`))];
+  return `<h3>Overview</h3><div class="card"><div style="margin-bottom:12px">${tripCard({from:t.dep,to:t.dst,img:t.img,tag:'Planned',dur:this.dur,km:this.km,date:this.ds,drv:S.driver},-1)}</div>
+  <div class="meta"><span>${{never:'Never automated',some:'Automated sometimes',all:'Automated all the time'}[t.auto]}</span><span>${1+n} on board${t.pax.includes('child')?' · kid':''}</span></div>
+  <div class="tl">${row('',t.dep,ed)}${mid.join('')}${row('',t.dst,ed)}</div>
+  <button class="addwp" id="addpoi" style="margin-top:6px"><b>+</b>Add a point of interest</button><div id="poibox"></div></div>${dots(4)}
+  <div class="btns"><button class="bt sec" id="bk">Previous</button><button class="bt grn" id="fin">Finish</button></div>`},
+ on(){$('#bk').onclick=back;view.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>go('trip1'));
+  view.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const wps=S.t.wps.filter(w=>w.trim()),w=wps[+b.dataset.del];
+   if(await modal('Removal confirmation',`Do you really want to remove the [${esc(w)}] ?`)){S.t.wps=S.t.wps.filter(x=>x!==w);if(!S.t.wps.length)S.t.wps=[''];render(true)}});
+  view.querySelectorAll('[data-dp]').forEach(b=>b.onclick=async()=>{const p=S.t.pois[+b.dataset.dp];if(await modal('Removal confirmation',`Do you really want to remove the [${esc(p.n)}] ?`)){S.t.pois.splice(+b.dataset.dp,1);render(true)}});
+  $('#addpoi').onclick=()=>{const box=$('#poibox');if(box.innerHTML){box.innerHTML='';return}const sug=poiSuggest().filter(p=>!S.t.pois.some(x=>x.n===p.n));
+   box.innerHTML=`<div class="poil"><div class="poih">Suggested from your preferences ▾</div>${sug.map((p,i)=>`<button data-ps="${i}"><b>${esc(p.n)}</b><small>${esc(p.k)} · ${esc(p.d)}</small></button>`).join('')||'<p>No suggestion: set your food habits or points of interest in your profile.</p>'}</div>`;
+   say('Here are stops matching your food habits and points of interest.','talk');
+   box.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const p=sug[+b.dataset.ps];S.t.pois.push(p);render(true);say(`${esc(p.n)} added. I picked it from your ${p.why}.`,'talk')});
+   box.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  $('#fin').onclick=()=>{const s=SC.trip3,ed=S.editIdx,old=ed!=null?S.trips[ed]:null,rw=S.t.wps.filter(w=>w.trim());
+   const o={from:S.t.dep,to:S.t.dst,img:S.t.img,tag:old?old.tag:'Planned',dur:s.dur,km:s.km,date:s.ds,iso:S.t.date,time:S.t.time,drv:S.driver,auto:S.t.auto,pax:[...S.t.pax],pois:[...S.t.pois],rawWps:rw,wps:[...rw,...S.t.pois.map(p=>p.n)]};
+   if(old)S.trips[ed]=o;else S.trips.unshift(o);S.editIdx=null;
+   go('home',{reset:1,silent:1});old?notify('ok',`Your trip to <b>${esc(o.to)}</b> has been updated. I've adjusted your stops.`,5000):notify('ok',`Success for your trip planification <span class="u">${esc(nm())}</span>! See you on the road to <b>${esc(S.t.dst)}</b>.`,5000)}}},
+tripdetail:{label:'Trip details',grp:'Accueil',hint:()=>{const t=S.trips[S.sel];return t?(t.tag==='Past'?`Your past trip to <b>${esc(t.to)}</b>. Plan it again or delete it.`:`Your trip to <b>${esc(t.to)}</b>. You can modify or delete it.`):'No trip selected.'},
+ html(){const t=S.trips[S.sel];if(!t)return '<h3>Trip details</h3><div class="card"><div class="empty">V</div></div>';const past=t.tag==='Past',rows=[t.from,...(t.wps||[]),t.to],n=(t.pax||[]).filter(Boolean).length;
+  return `<h3>Trip details</h3><div class="card"><div style="margin-bottom:12px">${tripCard(t,-1)}</div>
+  <div class="meta"><span>${{never:'Never automated',some:'Automated sometimes',all:'Automated all the time'}[t.auto||'some']}</span><span>${1+n} on board${(t.pax||[]).includes('child')?' · kid':''}</span></div>
+  <div class="tl">${rows.map((r,i)=>{const mid=i>0&&i<rows.length-1,poi=(t.pois||[]).some(p=>p.n===r);return `<div class="r ${mid?'w':''}${poi?' poi':''}"><i class="k"></i><span>${esc(r)}</span><span>${mid?'—':i?'':esc(t.time||'')}</span><span>${i?'':esc(t.iso?new Date(t.iso+'T12:00').toLocaleDateString('fr-FR'):'')}</span><span></span></div>`}).join('')}</div></div>
+  <div class="btns"><button class="bt dng" id="del">Delete</button><button class="bt" id="mod">${past?'Plan again':'Modify'}</button></div>`},
+ on(){const t=S.trips[S.sel];if(!t)return;const past=t.tag==='Past';
+  $('#mod').onclick=()=>{S.t={...newTrip(),dep:t.from,dst:t.to,dst0:past?'':t.to,wps:t.rawWps&&t.rawWps.length?[...t.rawWps]:[''],date:past?'':(t.iso||''),time:t.time||'',auto:t.auto||'some',pax:[...(t.pax||[null,null,null,null])],pois:[...(t.pois||[])],img:past?'':t.img};
+   S.editIdx=past?null:S.sel;go('trip1');if(past)say('Same route, new date: pick when you want to leave.','talk')};
+  $('#del').onclick=async()=>{if(!await modal('Delete confirmation',`Do you really want to delete the trip [${esc(t.from)} &gt; ${esc(t.to)}] ?`,'Delete','Cancel'))return;
+   const i=S.sel;S.trips.splice(i,1);go('home',{reset:1,silent:1});notify('info',`Trip to <b>${esc(t.to)}</b> deleted.`,4000);
+   undoToast('Trip deleted',()=>{S.trips.splice(i,0,t);if(cur==='home')render(true,{silent:1});notify('ok',`Trip to <b>${esc(t.to)}</b> restored.`,3000)})}}},
+profile:{label:'Profile',grp:'Compte',hint:()=>'You need to indicate or verify your informations to <span class="g">Serenite</span>',
+ html:()=>{const p=S.prof;return `<button class="bt out" data-go="showid" style="width:100%;margin-bottom:12px">${I.qr}Show your ID</button>`
+  +sec('Account','driver',[['Profile picture','@'],['First name',nm()],['Name',p.name]],'Switch')
+  +sec('Address','editaddr',[['Home address',p.home],['Work address',p.work]])
+  +sec('Profile','editinfo',[['Gender',p.gender],['Birthdate',p.birth?new Date(p.birth+'T12:00').toLocaleDateString('fr-FR'):''],['Height',p.height],['Weight',p.weight]])
+  +sec('Time session','driverprof',[['Driving session',fmtH(S.drive.session)],['Short / long breaks',`${S.drive.short} min / ${S.drive.long} min`]])
+  +sec('Type of food','food',[['Food',S.food.join(', ')||'None'],['Lunch / dinner',`${S.meals.lunch} / ${S.meals.dinner}`]])
+  +sec('Points of interest','poi',[['Interests',S.poi.join(', ')||'None'],['Max detour',S.detour+' min']])
+  +sec('Relaxation','relax',[['Ambient light',`${S.intens}% | ${S.light}`],['Relaxing music',S.music.type||'—'],['Assistant',S.behavior]])}},
+showid:{label:'Show your ID',grp:'Compte',hint:()=>'Share your profile informations with <span class="g">Serenite</span>',
+ html:()=>`<h3>Show your ID</h3><div class="card"><div class="usr on" style="margin-bottom:14px"><img src="${AV(S.driver)}" alt="">User ${S.driver+1} · ${esc(nm())}</div><div class="qr"><img src="${A}qr.png" alt="QR code du profil"></div><p class="note2">Scan it in the vehicle to load your preferences.</p></div><div class="btns c"><button class="bt" id="bk">Back</button></div>`,
+ on(){$('#bk').onclick=back}},
+driverscore:{label:'Driver profile',grp:'Compte',hint:()=>'Follow the evolution of your driving behavior with <span class="g">Serenite</span>',
+ html:()=>`<h3>Driver profile</h3><div class="card"><img class="pic" src="${A}mountain.jpg" alt="Voiture sur une route de montagne"><div class="sum">${[['Driving safety score','15 / 20'],['Driving ability score','3 / 5'],['Well being score','7 / 10'],['Risk target','Expert']].map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div></div>
+ ${sec('Driving rhythm','driverprof',[['Driving session',fmtH(S.drive.session)],['Short / long breaks',`${S.drive.short} min / ${S.drive.long} min`]])}<p class="note2">Scores : exemple de contenu</p>`},
+food:{label:'Food habits',grp:'Personnalisation',hint:()=>'Share your type of food with <span class="g">Serenite</span>',
+ html:()=>`<h3>Type of food</h3><div class="card"><img class="pic" src="${A}food.jpg" alt="Bol de légumes">${FOOD_T.map(k=>`<label class="chk"><input type="checkbox" data-f="${k}" ${S.food.includes(k)?'checked':''}>${k}</label>`).join('')}</div>
+ <h3>Meal habits</h3><div class="card">${sel('lun','Lunch around','Select a time',['11:30','12:00','12:30','13:00','13:30'],S.meals.lunch)}${sel('din','Dinner around','Select a time',['18:30','19:00','19:30','20:00','20:30'],S.meals.dinner)}<label class="chk"><input type="checkbox" id="snk" ${S.meals.snack?'checked':''}>Snack break on long trips</label></div>
+ <div class="btns c"><button class="bt" id="sv">Save</button></div>`,
+ on(){view.querySelectorAll('[data-f]').forEach(c=>c.onchange=()=>{const k=c.dataset.f;S.food=c.checked?[...S.food,k]:S.food.filter(x=>x!==k);say(c.checked?`${k} noted. I'll suggest matching restaurants on your trips.`:`OK, no more ${k.toLowerCase()} suggestions.`,'talk')});
+  $('#lun').onchange=e=>{S.meals.lunch=e.target.value;say(`I'll plan your lunch stop around ${e.target.value}.`,'talk')};$('#din').onchange=e=>S.meals.dinner=e.target.value;$('#snk').onchange=e=>S.meals.snack=e.target.checked;$('#sv').onclick=saved}},
+poi:{label:'Points of interest',grp:'Personnalisation',hint:()=>'Specify your points of interests to <span class="g">Serenite</span>',
+ html:()=>`<h3>Points of interests</h3><div class="card"><img class="pic" src="${A}castle.jpg" alt="Château dans la campagne">${POI_T.map(k=>`<label class="chk"><input type="checkbox" data-p="${k}" ${S.poi.includes(k)?'checked':''}>${k}</label>`).join('')}</div>
+ <h3>Maximum detour</h3><div class="card"><input class="rng" type="range" id="det" min="5" max="30" step="5" value="${S.detour}" aria-label="Maximum detour"><div class="ticks"><span>5 min</span><span>15 min</span><span>30 min</span></div></div>
+ <div class="btns c"><button class="bt" id="sv">Save</button></div>`,
+ on(){view.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{const k=c.dataset.p;S.poi=c.checked?[...S.poi,k]:S.poi.filter(x=>x!==k);say(c.checked?`${k}: I'll point them out along your route.`:`${k} removed from your interests.`,'talk')});
+  $('#det').oninput=e=>{S.detour=+e.target.value;say(`I won't suggest detours longer than ${e.target.value} min.`,'talk')};$('#sv').onclick=saved}},
+relax:{label:'Relaxation mode',grp:'Personnalisation',hint:()=>'Indicate your relaxation preferences to <span class="g">Serenite</span>',
+ html:()=>`<h3>Relaxation mode</h3><div class="card"><img class="pic" src="${A}lotus.jpg" alt="Fleur de lotus"><div class="sum"><span>Ambient light colors</span><span>${S.intens}% | ${esc(S.light)}</span><span>Type of relaxing music</span><span>${esc(S.music.type||'—')}</span><span>Digital assistant behaviour</span><span>${esc(S.behavior)}</span></div></div>
+ <div class="card" style="display:flex;flex-direction:column;gap:2px"><button class="mod" data-go="ambiance">${I.edit}Ambient light colors</button><button class="mod" data-go="music">${I.edit}Relaxing music</button><button class="mod" data-go="behavior">${I.edit}Digital assistant behaviour</button></div>`},
+editname:{label:'Edit name',grp:'Compte',sub:1,hint:()=>'Modify your profile information.',
+ html:()=>`<h3>User profile</h3><div class="card">${fld('pn','Name','[User name]',S.prof.name)}</div><div class="btns c"><button class="bt" id="sv">Save</button></div>`,
+ on(){$('#sv').onclick=()=>{S.prof.name=$('#pn').value.trim()||S.prof.name;saved()}}},
+editaddr:{label:'Edit addresses',grp:'Compte',sub:1,hint:()=>'Indicate your favorite addresses.',
+ html:()=>`<h3>Favorite addresses</h3><div class="card">${fld('ah','Home','Address',S.prof.home,I.home)}${fld('aw','Work','Address',S.prof.work,I.work)}</div><div class="btns c"><button class="bt" id="sv">Save</button></div>`,
+ on(){$('#sv').onclick=()=>{S.prof.home=$('#ah').value;S.prof.work=$('#aw').value;saved()}}},
+editinfo:{label:'Edit personal info',grp:'Compte',sub:1,hint:()=>'Please enter your personal information.',
+ html:()=>`<h3>Personal information</h3><div class="card">${sel('pg','Gender','Select gender',['Male','Female','Other'],S.prof.gender)}${fld('pb','Birthdate','Select your birthdate',S.prof.birth,'','date')}
+ ${sel('ph','Height','Select your height',['160 cm','165 cm','170 cm','173 cm','180 cm','185 cm','190 cm'],S.prof.height).replace(I.down,I.ud)}${sel('pw','Weight','Select your weight',['60 kg','65 kg','70 kg','75 kg','80 kg','90 kg'],S.prof.weight).replace(I.down,I.ud)}</div><div class="btns c"><button class="bt" id="sv">Save</button></div>`,
+ on(){$('#sv').onclick=()=>{Object.assign(S.prof,{gender:$('#pg').value,birth:$('#pb').value,height:$('#ph').value,weight:$('#pw').value});saved()}}},
+driverprof:{label:'Driving rhythm',grp:'Compte',hint:()=>'Set your driving time session and breaking time.',
+ html:()=>{const d=S.drive;return `<h3>Driving time session</h3><div class="card"><input class="rng" type="range" id="r1" min="1" max="4" step=".5" value="${d.session}" aria-label="Driving time session"><div class="ticks"><span>1h</span><span>2h</span><span>3h</span><span>4h</span></div></div>
+ <h3>Breaking time</h3><div class="card"><span class="lbl">Short breaks (resting)</span><input class="rng" type="range" id="r2" min="5" max="20" step="5" value="${d.short}" aria-label="Short breaks"><div class="ticks"><span>5 min</span><span>10 min</span><span>15 min</span><span>20 min</span></div>
+ <span class="lbl" style="margin-top:14px">Long breaks (meal)</span><input class="rng" type="range" id="r3" min="30" max="120" step="30" value="${d.long}" aria-label="Long breaks"><div class="ticks"><span>30 min</span><span>1 h</span><span>1 h 30</span><span>2h</span></div></div>
+ <div class="btns c"><button class="bt" id="sv">Save</button></div>`},
+ on(){const f=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60:'');
+  $('#r1').oninput=e=>{S.drive.session=+e.target.value;say(`I'll suggest a break every ${String(e.target.value).replace('.5','h30').replace(/^(\d)$/,'$1h')}.`,'talk')};
+  $('#r2').oninput=e=>{S.drive.short=+e.target.value;say(`Short breaks: ${f(+e.target.value)}.`,'talk')};
+  $('#r3').oninput=e=>{S.drive.long=+e.target.value;say(`Meal breaks: ${f(+e.target.value)}.`,'talk')};
+  $('#sv').onclick=()=>go('stops',{silent:1,after:()=>notify('ok','Driving rhythm saved. Now, your stop services.',3000)})}},
+stops:{label:'Stop services',grp:'Personnalisation',sub:1,hint:()=>'Select your stop services preferences.',
+ html:()=>`<h3>Stop services</h3><div class="card"><img class="pic" src="${A}station.jpg" alt="Service station">${[['ev','Ev Charging Station',I.ev],['rest','Rest Area',I.bench],['food','Restaurant',I.fork],['mall','Shopping Mall',I.bag],['hotel','Hotel',I.bed]].map(([k,l,ic])=>`<label class="chk"><input type="checkbox" data-k="${k}" ${S.stops[k]?'checked':''}>${l}${ic}</label>`).join('')}</div><div class="btns c"><button class="bt" id="sv">Save</button></div>`,
+ on(){view.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>S.stops[c.dataset.k]=c.checked);$('#sv').onclick=saved}},
+devices:{label:'Connected devices',grp:'Compte',hint:()=>'Add or modify your connected devices.',
+ html:()=>`<h3>Connected devices</h3><div class="card"><img class="pic" src="${A}watch.jpg" alt="Montre connectée">${[['garmin','Garmin',I.watch],['vw','Volkswagen ID.5',I.car]].map(([k,l,ic])=>`<button class="dev-row" data-d="${k}">${ic}${l}${I.bt.replace('<svg','<svg style="width:14px;height:14px"')}<span class="st ${S.dev[k]?'on':''}">${S.dev[k]?'Connected':'Tap to connect'}</span></button>`).join('')}</div>`,
+ on(){view.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;S.dev[k]=!S.dev[k];render(true);
+  S.dev[k]?notify('ok',`${k==='vw'?'Volkswagen ID.5':'Garmin watch'} connected. I can now read its data.`,3500):notify('info',`${k==='vw'?'Volkswagen ID.5':'Garmin watch'} disconnected.`,3500)})}},
+ambiance:{label:'Ambiance preferences',grp:'Personnalisation',hint:()=>'Indicate your ambient light colors.',
+ html:()=>`<h3>Ambient light colors</h3><div class="card">${Object.keys(LIGHT).map(c=>`<label class="chk"><input type="radio" name="lc" value="${c}" ${S.light===c?'checked':''}>${c} color</label>`).join('')}</div>
+ <div class="card"><div class="sw">${LIGHT[S.light].map((x,i)=>`<button data-sw="${i}" class="${i===0?'on':''}"><i style="--x:${x}"></i>Color ${i+1}</button>`).join('')}</div></div>
+ <h3>Intensity light colors</h3><div class="card"><input class="rng" type="range" id="ri" min="25" max="100" step="25" value="${S.intens}" aria-label="Intensity"><div class="ticks"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+ <div class="btns"><button class="bt sec" id="bk">Back</button><button class="bt" id="nx">Music</button></div>`,
+ on(){view.querySelectorAll('[name=lc]').forEach(r=>r.onchange=()=>{S.light=r.value;S.shade=LIGHT[S.light][0];ambient();render(true);say(`${r.value} ambiance applied in the cabin.`,'talk')});
+  view.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{view.querySelectorAll('[data-sw]').forEach(x=>x.classList.toggle('on',x===b));S.shade=LIGHT[S.light][b.dataset.sw];ambient()});
+  $('#ri').oninput=e=>{S.intens=+e.target.value;ambient()};$('#bk').onclick=back;$('#nx').onclick=()=>go('music')}},
+music:{label:'Relaxing music',grp:'Personnalisation',sub:1,hint:()=>'Indicate your type of relaxation music.',
+ html:()=>`<h3>Type of relaxing music</h3><div class="card">${sel('mp','Platform','Select your music platform',['Spotify','Deezer','Apple Music','YouTube Music'],S.music.platform)}${fld('me','E-mail or ID','Put your e-mail or ID')}${fld('mpw','Password','Enter your password','','<button type="button" id="eye" aria-label="Afficher le mot de passe" style="position:absolute;right:2px;bottom:0;width:32px;height:34px;background:none;border:0"></button>'+I.eye,'password')}
+ <button class="bt grn" id="cn" style="width:100%;margin:2px 0 14px">Connect</button>${sel('mt','Type of relaxing music','Select your relaxing music',['Soul','Nature sounds','Lo-fi','Classical','Ambient','Jazz'],S.music.type)}</div>
+ <div class="btns c"><button class="bt" id="bk">Back</button></div>`,
+ on(){$('#eye').onclick=()=>{const p=$('#mpw');p.type=p.type==='password'?'text':'password'};$('#bk').onclick=back;
+  $('#mt').onchange=e=>{S.music.type=e.target.value;if(e.target.value)say(`${esc(e.target.value)} it is. I'll play it when stress rises.`,'talk')};
+  $('#cn').onclick=()=>{const p=$('#mp').value;S.music.platform=p;if(!p){notify('warn','Warning: select a music platform first.',3500);return}notify('ok',`${esc(p)} connected (simulation).`,3500)}}},
+vouchers:{label:'Vouchers',grp:'Compte',hint:()=>'Find your rewards.',
+ html:()=>`<h3>Vouchers</h3><div class="card" style="flex:1">${[1,2,3,4].map(i=>`<button class="vch ${i>S.voucher?'used':''}" data-v="${i}">${I.gift}Voucher ${i}${i===1&&S.voucher?' <span class="badge" style="margin-left:auto">New</span>':''}</button>`).join('')}</div>`,
+ on(){view.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.v;
+  const txt=['10 min of free charging on partner stations.','A free coffee at your next rest area.','15% off your next hotel stop.','A relaxing playlist, offered.'][i-1];
+  await modal(`Voucher ${i}`,`${txt}<br><span style="color:#999">Exemple de contenu</span>`,'OK','');if(i===1&&S.voucher){S.voucher=0;const vb=$('#vbadge');if(vb)vb.remove();$('#pb .dot').style.display='none';render(true)}})}},
+behavior:{label:'Digital assistant behavior',grp:'Personnalisation',hint:()=>'Set the digital assistant behavior.',
+ html:()=>`<h3>Digital assistant behavior</h3><div class="card"><div class="bhv" id="bhv">${orbHTML('idle').replace('class="orb','style="--s:96px" class="orb')}</div>
+ ${sel('bt','Type of behavior','Select your type of language',['Friendly','Concise','Coach'],S.behavior)}<button class="bt out" id="rw" style="width:100%">Replay the wake-up animation</button></div>`,
+ on(){$('#bt').onchange=e=>{if(!e.target.value)return;S.behavior=e.target.value;say({Friendly:'Great! I\'ll stay warm and chatty 😊'.replace(' 😊',''),Concise:'OK. Short answers.',Coach:'Let\'s make every drive a calm one!'}[S.behavior],'talk')};
+  $('#rw').onclick=()=>wakeAnim($('#bhv .orb'))}}
+};
+
+/* ---------- router ---------- */
+function ambient(){const c=S.shade||LIGHT[S.light][0],a=S.intens/100;hdr.style.boxShadow=`0 6px ${10+24*a}px ${-2+4*a}px ${c}${Math.round(40+150*a).toString(16).padStart(2,'0')}`}
+function go(id,o={}){menu.classList.remove('open');if(id==='splash'){boot();return}
+ if(!['login','driver','splash'].includes(id)&&!S.booted){S.booted=1}
+ if(cur&&cur!==id&&!o.reset&&!o.replace)stack.push(cur);if(o.reset)stack=(id==='home'||['login','driver'].includes(id))?[]:['home'];
+ cur=id;render(false,o);if(o.after)o.after();navMark()}
+function back(){if(menu.classList.contains('open')){menu.classList.remove('open');return}if(!stack.length)return;cur=stack.pop();render();navMark()}
+function saved(){back();notify('ok','Saved! Your information is up to date.',3000)}
+function render(keep,o={}){const s=SC[cur];if(!s)return;clearSeq();
+ const top=keep?view.scrollTop:0;hdr.classList.remove('hide');view.className='view'+(keep?'':' anim');
+ view.innerHTML=s.html();view.scrollTop=top;
+ view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ hint=s.hint();if(!keep&&!o.silent)say(hint,'talk');else if(o.silent)hint=s.hint();
+ s.on&&s.on();$('#sb').classList.remove('lt')}
+
+/* ---------- boot: splash + wake ---------- */
+function wakeAnim(o,done){if(!o)return;o.dataset.s='idle';o.classList.add('off','closed');
+ const t=[setTimeout(()=>{o.classList.remove('off');o.classList.add('dim')},700),setTimeout(()=>o.classList.remove('dim'),1700),
+ setTimeout(()=>o.classList.remove('closed'),2500),setTimeout(()=>{o.classList.add('closed')},3050),setTimeout(()=>{o.classList.remove('closed');done&&done()},3250)];seq.push(...t)}
+function morphToApp(){
+ const wake=view.querySelector('.wake');if(!wake){go('login',{reset:1});stack=[];return}
+ const ar=app.getBoundingClientRect(),k=ar.width/360;
+ const R=el=>{const r=el.getBoundingClientRect();return{x:(r.left-ar.left)/k,y:(r.top-ar.top)/k,w:r.width/k,h:r.height/k}};
+ const big=wake.querySelector('.orb'),hi=wake.querySelector('.say'),o0=R(big),h0=R(hi);
+ const ov=document.createElement('div');ov.className='morph';ov.innerHTML='<div class="mbg"></div>';
+ ov.appendChild(big);Object.assign(big.style,{position:'absolute',left:o0.x+'px',top:o0.y+'px',margin:0,transformOrigin:'0 0'});
+ ov.appendChild(hi);Object.assign(hi.style,{position:'absolute',left:h0.x+'px',top:h0.y+'px',margin:0,whiteSpace:'nowrap',boxSizing:'border-box',overflow:'hidden'});
+ app.appendChild(ov);
+ go('login',{reset:1,silent:1});stack=[];
+ hdr.style.transition='none';hdr.classList.remove('hide');hdr.style.opacity='0';
+ bub.className='bub';bub.innerHTML=`<span>${hint}</span>`;
+ const hr=R(hdr),tr=R(orb),br=R(bub);
+ const D=1150,E='cubic-bezier(.7,0,.2,1)';
+ ov.querySelector('.mbg').animate([{height:'100%',borderRadius:'0 0 0 0'},{height:hr.h+'px',borderRadius:'0 0 16px 16px'}],{duration:D,easing:E,fill:'forwards'});
+ big.animate([{transform:'none'},{transform:`translate(${tr.x-o0.x}px,${tr.y-o0.y}px) scale(${tr.w/o0.w})`}],{duration:D,easing:E,fill:'forwards'});
+ hi.innerHTML=`<span style="display:block">${esc(hi.textContent)}</span>`;hi.animate([{left:h0.x+'px',top:h0.y+'px',width:h0.w+'px',height:h0.h+'px',borderRadius:'12px'},{left:br.x+'px',top:br.y+'px',width:br.w+'px',height:br.h+'px',borderRadius:'10px'}],{duration:D,easing:E,fill:'forwards'});hi.firstChild.animate([{opacity:1},{opacity:0}],{duration:D*.35,fill:'forwards'});
+ view.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:650,delay:D*.55,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'});
+ setTimeout(()=>{hdr.style.opacity='';const f=ov.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});
+  f.onfinish=()=>{ov.remove();hdr.style.transition='';say(hint,'talk')}},D);
+}
+function boot(){app.querySelectorAll('.morph').forEach(e=>e.remove());hdr.style.opacity='';hdr.style.transition='';clearSeq();clearTimeout(timer);cur='splash';stack=[];S.warned=false;menu.classList.remove('open');navMark();
+ hdr.classList.add('hide');view.className='view nohdr';$('#sb').classList.remove('lt');
+ later(()=>{view.innerHTML=`<div class="full wake">${orbHTML('idle').replace('class="orb','style="--s:170px" class="orb')}<div class="say" id="hi">Hi! I'm waking up…</div><button class="skip" id="skip">Tap to skip</button></div>`;
+  const o=view.querySelector('.orb');$('#skip').onclick=()=>{clearSeq();go('login',{reset:1,replace:1});stack=[]};
+  wakeAnim(o,()=>{const h=$('#hi');h.textContent='Hi!';h.classList.add('show');o.dataset.s='talk';
+   later(()=>{const h2=$('#hi');if(h2)h2.textContent='Hi! Let\'s get you settled.'},900);
+   later(morphToApp,1700)})},0)}
+
+/* ---------- events ---------- */
+$('#pb').onclick=()=>{if(cur==='splash')return;menu.classList.toggle('open');if(menu.classList.contains('open'))say('What would you like to set up?','talk')};
+menu.querySelector('.sh').onclick=()=>menu.classList.remove('open');
+menu.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#vl').onclick=()=>{if(cur!=='splash'&&cur!=='login'&&cur!=='driver')go('home',{reset:1})};
+$('#tile').onclick=()=>{orb.dataset.s==='sleep'?(orb.dataset.s='idle',say('I\'m awake! '+hint,'talk')):say(hint,'talk')};
+$('#nbBack').onclick=back;$('#nbHome').onclick=()=>{if(S.booted&&cur!=='splash')go('home',{reset:1})};$('#nbRec').onclick=()=>toast('Recent apps');
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))back();if(e.key==='Escape')menu.classList.remove('open')});
+
+/* viewer panels */
+const NAV=['splash','login','driver','home','tripdetail','trip1','trip2','auto','pax','trip3','profile','showid','driverscore','driverprof','devices','vouchers','stops','food','poi','relax','ambiance','music','behavior'];
+function navMark(){document.querySelectorAll('#nav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===cur||(SC[cur]?.sub&&false)))}
+{let g='',h='';NAV.forEach((k,i)=>{const s=SC[k];if(s.grp!==g){g=s.grp;h+=`<div class="grp">${g}</div>`}h+=`<button data-n="${k}">${s.label}<small>${String(i+1).padStart(2,'0')}</small></button>`});const nv=$('#nav');if(nv)nv.innerHTML=h}
+document.querySelectorAll('#nav [data-n]').forEach(b=>b.onclick=()=>{const k=b.dataset.n;S.editIdx=null;
+ if(['trip2','auto','pax','trip3'].includes(k)&&!S.t.dep)S.t={...newTrip(),dep:'La Rochelle',dst:'Madrid',wps:['Bordeaux','Burgos'],date:k==='trip2'?'':'2023-08-05',time:k==='trip2'?'':'08:30'};
+ if(k!=='splash'&&k!=='login'&&k!=='driver')S.booted=1;go(k,k==='home'?{reset:1}:{reset:1})});
+const ST=[['idle','Repos','#a990e0','Ready when you are.'],['talk','Parle','#c7b4f5',null],['info','Info','#4aa8ff','Info: a rest area is 12 km ahead.'],['warn','Alerte','#ff9a1f','Warning: traffic jam ahead, +15 min.'],['err','Erreur','#ff4a55','Error: connection lost, retrying…'],['ok','Succès','#7fd31a','Success: everything is set!'],['sleep','Veille','#6d6380','Zzz… tap me to wake me up.']];
+$('#states').innerHTML=ST.map(([k,l,c])=>`<button data-st="${k}" style="--d:${c}"><i></i>${l}</button>`).join('');
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(cur==='splash')return;const [k,,,m]=ST.find(x=>x[0]===b.dataset.st);
+ if(k==='idle'){say(hint,'idle');return}if(k==='talk'){say(hint,'talk');return}
+ if(k==='sleep'){clearTimeout(timer);bub.className='bub';bub.innerHTML=`<span>${m}</span>`;orb.dataset.s='sleep';return}notify(k,m,4500)});
+const SN=[['warn','#ff9a1f','Batterie faible',()=>{S.battery=.18;if(cur==='home')render(true,{silent:1});return `<span class="u">${esc(nm())}</span>, battery at 18 %. I've found a charging station 9 km away.`}],
+ ['info','#4aa8ff','Pause recommandée',()=>`You've been driving for ${String(S.drive.session).replace('.5','h30')}${Number.isInteger(S.drive.session)?'h':''}. A rest area is 12 km ahead.`],
+ ['warn','#ff9a1f','Stress détecté',()=>`You seem tense. Shall I start some ${esc(S.music.type||'relaxing music')}?`],
+ ['ok','#7fd31a','Montre connectée',()=>{S.dev.garmin=true;return 'Garmin watch connected. Heart rate is calm.'}],
+ ['err','#ff4a55','Perte de connexion',()=>'Error: network lost. Navigation continues offline.'],
+ ['info','#4aa8ff','Nouveau bon',()=>'You earned a new reward! Check your vouchers.']];
+$('#scenes').innerHTML=SN.map(([k,c,l],i)=>`<button data-sn="${i}" style="--d:${c}"><i></i>${l}</button>`).join('');
+document.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{if(cur==='splash'||cur==null)return;const [k,,,f]=SN[b.dataset.sn];notify(k,f())});
+$('#replay').onclick=boot;
+
+/* fit the phone to the viewport */
+const holder=$('#holder'),dev=$('#dev');
+const ro=new ResizeObserver(fit);function fit(){const narrow=innerWidth<=1040,availH=narrow?Math.min(innerHeight-24,900):innerHeight-40,availW=Math.min(innerWidth-24,384);
+ const k=Math.min(1,availH/828,availW/384);dev.style.transform=`scale(${k})`;holder.style.width=384*k+'px';holder.style.height=828*k+'px'}
+ro.observe(document.body);fit();
+const tick=()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,20000);
+ambient();boot();
+}
+</script>
+<script>
+(function(){var h=function(){if(parent===window)return;try{parent.postMessage({embedH:document.documentElement.scrollHeight,stacked:matchMedia('(max-width:760px)').matches},'*')}catch(e){}};addEventListener('resize',h);addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h();})();
+</script>
+</body>
+</html>
