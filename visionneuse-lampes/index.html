@@ -105,16 +105,16 @@ button{font:inherit;color:inherit}
 @media(max-width:760px){
  .app{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
  .stage{height:min(62vh,460px)}.panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
- .hint{display:none}.fab{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .cust{display:none}.panel .sec{border-bottom:0}
 }
 @media(max-width:420px){.fab{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 <aside class="panel" aria-label="Réglages">
   <div class="sec" style="padding-top:0"><h2>Modèle <b id="dims"></b></h2><div class="models" id="models"></div></div>
-  <div class="sec"><h2>Essence de bois <b id="wname">Chêne</b></h2><div class="sw" id="woods"></div>
+  <div class="sec cust"><h2>Essence de bois <b id="wname">Chêne</b></h2><div class="sw" id="woods"></div>
     </div>
-  <div class="sec"><h2>Finition métal <b id="mname">Noir mat</b></h2><div class="sw met" id="metals"></div></div>
-  <div class="sec"><h2>Abat-jour <b id="fname">Cream</b></h2><div class="sw fab" id="fabrics"></div><p class="note" id="fnote" hidden>Ce modèle n'a pas d'abat-jour en tissu.</p></div>
+  <div class="sec cust"><h2>Finition métal <b id="mname">Noir mat</b></h2><div class="sw met" id="metals"></div></div>
+  <div class="sec cust"><h2>Abat-jour <b id="fname">Cream</b></h2><div class="sw fab" id="fabrics"></div><p class="note" id="fnote" hidden>Ce modèle n'a pas d'abat-jour en tissu.</p></div>
 </aside>
 </div>
 
@@ -348,7 +348,7 @@ new MutationObserver(applyLook).observe(document.documentElement,{attributes:tru
 
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});ro.observe(stage);
 // intégration dans le portfolio : la page parente adapte la hauteur du cadre quand la mise en page est empilée (mobile)
-const postH=()=>{if(parent!==window)try{parent.postMessage({elekViewerH:document.documentElement.scrollHeight,stacked:matchMedia('(max-width:760px)').matches},'*')}catch(e){}};
+const postH=()=>{if(parent!==window)try{parent.postMessage({elekViewerH:Math.ceil(document.querySelector('.app').getBoundingClientRect().height),stacked:matchMedia('(max-width:760px)').matches},'*')}catch(e){}};
 addEventListener('resize',postH);new ResizeObserver(postH).observe(document.querySelector('.panel'));postH();
 const AUTOROT=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const thumbCam=new THREE.PerspectiveCamera(28,1,.01,30);let thumbDirty=false,thumbT=0,thumbAgain=false;
@@ -365,6 +365,9 @@ function snapThumb(){
 
 let lastT=performance.now();
 renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;const d=MIX.t-MIX.k;if(Math.abs(d)>.001||MIX.dirty){MIX.k+=d*(REDUCED?1:Math.min(1,dt*5));MIX.dirty=false;mix(MIX.k)}controls.update();renderer.render(scene,camera);if(thumbDirty&&Math.abs(MIX.t-MIX.k)<.002&&now>thumbT){thumbDirty=false;snapThumb();if(!thumbAgain){thumbAgain=true;thumbDirty=true;thumbT=now+900}else thumbAgain=false}});
+const MOBILE=matchMedia('(max-width:760px)');
+const mobileDefaults=()=>{if(MOBILE.matches){st.wood='pin';st.metal='xam_mo';st.fab='Peanut'}};
+mobileDefaults();MOBILE.addEventListener('change',()=>{mobileDefaults();if(lampObj)applyLook();else syncUI()});
 syncUI();loadLamp(st.lamp);
 }
 </script>
