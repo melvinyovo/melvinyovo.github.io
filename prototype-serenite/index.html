@@ -44,14 +44,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 1.5px #c9c5cf,0 30px 60px rgba(30,20,50,.18)}
 .dev::before,.dev::after{content:"";position:absolute;right:-4px;width:4px;border-radius:0 3px 3px 0;background:#3b3542}
 .dev::before{top:150px;height:90px}.dev::after{top:270px;height:50px}
-.scr{position:relative;width:360px;height:804px;border-radius:40px;overflow:hidden;background:#fff;color:#1d1d1f;font-size:12px;line-height:1.4;isolation:isolate}
+.scr{position:relative;width:360px;height:804px;border-radius:40px;overflow:hidden;background:#000;color:#1d1d1f;font-size:12px;line-height:1.4;isolation:isolate}
 .cam{position:absolute;top:9px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#0b0b0d;box-shadow:0 0 0 2px #1d1b21;z-index:60}
-.sb{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 24px;font-size:12px;font-weight:500;background:#000;color:#fff;position:relative;z-index:50;transition:background .4s,color .4s}
-.sb.lt{background:#fff;color:#111}
+.sb{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 24px;font-size:12px;font-weight:500;background:#000;color:#fff;position:relative;z-index:50;box-shadow:0 1px 0 #000;transition:background .4s,color .4s,box-shadow .4s}
+.sb.lt{background:#fff;color:#111;box-shadow:0 1px 0 #fff}
 .sb .ic{display:flex;gap:5px;align-items:center}
 .sb svg{width:14px;height:14px;fill:currentColor}
 .app{position:absolute;top:28px;bottom:44px;left:0;right:0;overflow:hidden;background:#fff}
-.nb{position:absolute;bottom:0;left:0;right:0;height:44px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:50}
+.nb{position:absolute;bottom:0;left:0;right:0;height:44px;background:#000;box-shadow:0 -1px 0 #000;display:flex;justify-content:space-around;align-items:center;z-index:50}
 .nb button{background:none;border:0;width:64px;height:40px;display:grid;place-items:center}
 .nb svg{width:16px;height:16px;fill:#fff}
 </style>
@@ -126,15 +126,15 @@ background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 
 .wake .skip{position:absolute;bottom:22px;font-size:11px;color:#6f667c;background:none;border:0}
 .hdr{position:absolute;left:0;right:0;top:0;background:#000;color:#fff;border-radius:0 0 16px 16px;padding:6px 16px 14px;z-index:20;transition:transform .55s cubic-bezier(.3,1.1,.4,1),box-shadow .6s}
 .hdr.hide{transform:translateY(-110%);box-shadow:none!important}
-.hdr .top{display:flex;justify-content:space-between;align-items:center;height:34px;border-bottom:1px solid #2a2a2a;margin-bottom:10px}
+.hdr .top{display:flex;justify-content:space-between;align-items:center;height:34px;margin-bottom:10px}
 .vlogo{font:italic 800 21px Poppins;letter-spacing:-1px;background:none;border:0;color:#fff;padding:0 4px}
 .pbtn{position:relative;background:none;border:0;padding:4px}
 .pbtn svg{width:22px;height:22px;fill:#fff;display:block}
 .pbtn .dot{position:absolute;top:3px;right:2px;width:7px;height:7px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #000}
 .arow{display:flex;gap:14px;align-items:center}
 .tile{width:54px;height:54px;border-radius:15px;background:#000;border:1px solid #232027;display:grid;place-items:center;flex:none;padding:0;overflow:visible}
-.bub{position:relative;flex:1;background:#fff;color:#1a1a1a;border-radius:10px;padding:9px 12px;min-height:44px;display:flex;align-items:center;font-size:12px;line-height:1.35;box-shadow:0 2px 10px rgba(255,255,255,.12)}
-.bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:#fff}
+.bub{position:relative;flex:1;background:#fff;color:#1a1a1a;border-radius:10px;padding:9px 12px;min-height:44px;display:flex;align-items:center;font-size:12px;line-height:1.35}
+.bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;width:8px;height:12px;background:#fff;clip-path:polygon(0 50%,6px 0,100% 0,100% 100%,6px 100%)}
 .bub span{animation:txt .45s ease both}
 .bub.err{color:#e5303c}.bub.warn{color:#e88a00}.bub.ok{color:#3c9a10}.bub.info{color:#1f7fd6}
 .g{color:#6cc000;font-weight:500}.u{color:#2a8de0}
