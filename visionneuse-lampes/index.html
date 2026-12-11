@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elek — visionneuse des lampes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, précis, catalogue de luminaires — l'objet d'abord, l'interface s'efface.
+   IDEA: la planche de bureau d'études Elek — la vue isométrique au trait devient l'objet réel.
+   PICTURE: la lampe en 3D, grande, sur un sol qui se fond dans le fond ; au chargement, son dessin se trace.
+   COLOUR and TYPE: pierre chaude #ebe8e2 / encre #1c1b19, aucun accent hors les matières elles-mêmes ; Jost (proche du lettrage des plans).
+   LAYOUT: scène plein cadre à gauche, colonne de réglages 340px à droite ; en dessous de 760px, scène puis réglages. */
+:root{color-scheme:light dark;--bg:light-dark(#ebe8e2,#151411);--stage:#e3e0da;--panel:light-dark(#f5f3ef,#1f1e1b);--ink:light-dark(#1c1b19,#ece8df);--mute:light-dark(#6f6a61,#9d978b);--line:light-dark(#d6d1c7,#34322d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100vh;height:100dvh}
+.stage{position:relative;background:var(--stage);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.head{color:#1c1b19;position:absolute;left:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);z-index:3;pointer-events:none;transition:color .8s}
+.logo{width:64px;height:30px;background:currentColor;-webkit-mask:url(elek_logo.png) left/contain no-repeat;mask:url(elek_logo.png) left/contain no-repeat;margin-bottom:18px}
+.head h1{margin:0;font-weight:500;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:.01em}
+.head p{margin:6px 0 0;color:#6f6a61;font-size:15px}
+.lbar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px -14px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#1c1b19;transition:background .6s,color .6s,border-color .6s}
+.lbar button{height:40px;border:0;border-radius:20px;background:transparent;color:inherit;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:7px;padding:0 14px;white-space:nowrap;transition:background .25s,color .25s}
+.lbar .pw{padding:0 14px 0 10px}
+.lbar .pw svg{width:20px;height:20px}
+.lbar .pw[aria-checked=true]{background:#1c1b19;color:#fff}
+.lbar .pw[aria-checked=true] .glow{fill:#ffcf7a}
+.lbar .sep{width:1px;height:22px;background:currentColor;opacity:.15;margin:0 4px}
+.lbar #temps button u{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.lbar #temps button[aria-pressed=true]{background:rgba(0,0,0,.08);font-weight:500}
+.lbar #temps.off{opacity:.45}
+.hint{max-width:28%}@media(max-width:1100px){.hint{display:none}}
+.stage.night .lbar{background:rgba(30,28,25,.72);border-color:rgba(255,255,255,.12);color:#efe9dd}
+.stage.night .lbar .pw[aria-checked=true]{background:#efe9dd;color:#1c1b19}
+.stage.night .lbar #temps button[aria-pressed=true]{background:rgba(255,255,255,.14)}
+@media(max-width:520px){.lbar #temps button span{display:none}.lbar #temps button{padding:0 11px}}
+.stage.night .head{color:#efe9dd}.stage.night .head p{color:#a59f92}.stage.night .hint,.stage.night .ltxt{color:#8f897d!important}
+.stage.night .loader{background:#1c1a17}.stage.night .loader path{stroke:#e9e3d6}.stage.night .bar i{background:#e9e3d6}
+.hint{color:#6f6a61!important;position:absolute;left:clamp(16px,3vw,36px);bottom:20px;z-index:3;font-size:13px;color:var(--mute);pointer-events:none}
+</style>
+<div class="app">
+<section class="stage" id="stage" aria-label="Lampe en 3D">
+  <div class="head"><div class="logo" role="img" aria-label="Elek"></div><h1 id="lname">CONOD 1</h1><p id="ltype">Lampe à poser</p></div>
+  <div class="lbar" role="group" aria-label="Lumière"><button class="pw" id="power" role="switch" aria-checked="true" title="Allumer / éteindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glow" d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 19.5h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="kname">Allumée</span></button><span class="sep"></span>
+    <div id="temps" style="display:flex;gap:2px"><button data-k="2700" aria-pressed="false"><u style="background:#ffb066"></u><span>Chaude</span></button><button data-k="4000" aria-pressed="false"><u style="background:#ffe6c8"></u><span>Neutre</span></button><button data-k="6500" aria-pressed="false"><u style="background:#dfe9ff"></u><span>Froide</span></button></div></div>
+<style>
+.loader{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:var(--stage);transition:opacity .6s,background .8s}
+.loader.off{opacity:0;pointer-events:none}
+.loader svg{width:min(56%,520px);height:min(66%,620px);overflow:visible}
+.loader path{fill:none;stroke:#1c1b19;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out}
+.loader path.on{stroke-dashoffset:0}
+.ltxt{color:#6f6a61!important;position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:14px;color:var(--mute)}
+.bar{display:block;width:160px;height:2px;margin:10px auto 0;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#1c1b19;transition:width .2s}
+</style>
+  <div class="loader" id="loader" aria-live="polite"><svg id="iso" preserveAspectRatio="xMidYMid meet"></svg><div class="ltxt"><span id="ltxt">Chargement du modèle 3D</span><span class="bar"><i id="lbar"></i></span></div></div>
+</section>
+<style>
+.panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:24px 22px 40px}
+.sec{padding:18px 0 22px;border-bottom:1px solid var(--line)}.sec:last-child{border:0}
+.sec h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.sec h2 b{font-weight:500;color:var(--ink)}
+.models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.models button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 6px;border:1px solid transparent;border-radius:11px;background:color-mix(in srgb,var(--ink) 4%,transparent);cursor:pointer;font-size:10.5px;letter-spacing:.01em;white-space:nowrap;color:var(--mute);transition:background .2s,border-color .2s,color .2s}
+.models button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.models .pic{position:relative;width:100%;height:52px;display:grid;place-items:center}
+.models svg{width:100%;height:100%;transition:opacity .3s}
+.models path{fill:none;stroke:currentColor;stroke-width:.7;vector-effect:non-scaling-stroke}
+.models img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.models button[aria-pressed=true]{background:var(--panel);border-color:var(--ink);color:var(--ink);box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
+.models button[aria-pressed=true] .pic.ok img{opacity:1}
+.models button[aria-pressed=true] .pic.ok svg{opacity:0}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw button{border:0;background:none;padding:0;cursor:pointer;font-size:13px;text-align:center}
+.sw i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);margin:0 auto 6px;max-width:58px;transition:transform .2s}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.fab{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.met{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}.met i{max-width:44px}.met button{font-size:12px;line-height:1.25;align-self:start}
+.fab button{min-height:44px}
+.fab i{max-width:40px;margin-bottom:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:22px;padding:3px;margin-top:14px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:19px;background:transparent;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.seg u{width:9px;height:9px;border-radius:50%;flex:none;text-decoration:none}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;border:0;background:none;padding:0;cursor:pointer;font-size:15px}
+.toggle span:last-child{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .3s}
+.toggle span:last-child::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--panel);transition:transform .3s}
+.toggle[aria-checked=true] span:last-child{background:var(--ink)}
+.toggle[aria-checked=true] span:last-child::after{transform:translateX(18px)}
+.fab.dis{opacity:.35;pointer-events:none}
+.credit{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:760px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+ .stage{height:min(62vh,460px)}.panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
+ .hint{display:none}.fab{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(max-width:420px){.fab{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<aside class="panel" aria-label="Réglages">
+  <div class="sec" style="padding-top:0"><h2>Modèle <b id="dims"></b></h2><div class="models" id="models"></div></div>
+  <div class="sec"><h2>Essence de bois <b id="wname">Chêne</b></h2><div class="sw" id="woods"></div>
+    </div>
+  <div class="sec"><h2>Finition métal <b id="mname">Noir mat</b></h2><div class="sw met" id="metals"></div></div>
+  <div class="sec"><h2>Abat-jour <b id="fname">Cream</b></h2><div class="sw fab" id="fabrics"></div><p class="note" id="fnote" hidden>Ce modèle n'a pas d'abat-jour en tissu.</p></div>
+</aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const $=id=>document.getElementById(id);
+const LAMPS=[
+ ['CONOD 1','Lampe à poser'],['CONOD 3','Lampe à poser'],['COUOD 4','Lampe à poser'],['STELOD 1','Lampe à poser'],
+ ['NOSSOD 6','Lampe à poser'],['DUOD 1','Lampadaire'],['ELOD 1','Lampadaire'],['ELOD 3','Lampadaire'],['SLOD 1','Lampe de sol'],['BAROD 2','Suspension']];
+const WOODS=[['chene','Chêne'],['frene','Frêne'],['pin','Pin'],['pyinkado','Pyinkado']];
+const FIN={brut:{r:.78,cc:0},mat:{r:.6,cc:0},vernis:{r:.42,cc:.7}};
+const KCOL={2700:0xffad5e,4000:0xffdcb4,6500:0xe4ecff};
+const slug=s=>s.toLowerCase().replace(' ','-');
+let st={lamp:'CONOD 1',wood:'chene',metal:'den_mo',k:2700,on:true,fab:'Cream',spin:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem('elek-viewer')||'{}'))}catch(e){}
+st.fin='vernis';if(!LAMPS.find(l=>l[0]===st.lamp))st.lamp='CONOD 1';
+const fromHash=()=>LAMPS.find(l=>slug(l[0])===location.hash.slice(1));
+if(fromHash()) st.lamp=fromHash()[0];
+const save=()=>{try{localStorage.setItem('elek-viewer',JSON.stringify(st))}catch(e){}};
+
+const [ISO,META,MAT]=await Promise.all(['iso.json','lamps.json','materials.json'].map(u=>fetch(u).then(r=>r.json())));
+
+// ---------- UI ----------
+const svgOf=(d,cls='')=>`<svg viewBox="-8 -8 ${d.w+16} ${d.h+16}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${d.paths.map(p=>`<path class="${cls}" pathLength="1" d="${p}"/>`).join('')}</svg>`;
+$('models').innerHTML=LAMPS.map(([n])=>`<button data-l="${n}" aria-label="${n}"><span class="pic">${svgOf(ISO[n])}<img alt=""></span><span>${n}</span></button>`).join('');
+$('woods').innerHTML=WOODS.map(([k,n])=>`<button data-w="${k}"><i style="background-image:url(tex/${MAT.wood[k].vernis})"></i>${n}</button>`).join('');
+if(!MAT.metal.find(x=>x.id===st.metal))st.metal='den_mo';
+$('metals').innerHTML=MAT.metal.map(x=>`<button data-m="${x.id}" title="${x.name} (${x.code})"><i style="background-image:url(tex/${x.file})"></i>${x.name}</button>`).join('');
+$('fabrics').innerHTML=MAT.fabric.map(f=>`<button data-f="${f.name}" title="${f.name}" aria-label="${f.name}"><i style="background-image:url(tex/${f.file})"></i></button>`).join('');
+const press=(box,attr,val)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))));
+function syncUI(){
+  press($('models'),'l',st.lamp);press($('woods'),'w',st.wood);press($('metals'),'m',st.metal);press($('temps'),'k',st.k);press($('fabrics'),'f',st.fab);
+  $('wname').textContent=WOODS.find(w=>w[0]===st.wood)[1]+' · vernis';$('mname').textContent=MAT.metal.find(x=>x.id===st.metal).name;
+  $('kname').textContent=st.on?'Allumée':'Éteinte';$('temps').classList.toggle('off',!st.on);
+  $('fname').textContent=st.fab;$('power').setAttribute('aria-checked',String(st.on));
+  const L=LAMPS.find(l=>l[0]===st.lamp),m=META[st.lamp],s=m.size.map(v=>Math.round(v*1000));
+  $('lname').textContent=L[0];$('ltype').textContent=L[1];
+  $('dims').textContent=`H ${s[1]} × ${Math.max(s[0],s[2])} mm`;
+  const noShade=!m.groups.shade;$('fabrics').classList.toggle('dis',noShade);$('fnote').hidden=!noShade;
+}
+
+// ---------- three ----------
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;renderer.setClearColor(0x000000,0);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(32,1,.01,30);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.autoRotateSpeed=.6;controls.maxPolarAngle=Math.PI*.52;
+controls.addEventListener('start',()=>{controls.autoRotate=false});
+renderer.domElement.addEventListener('dblclick',()=>{if(lampObj)frame(META[st.lamp])});
+
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a8072,.9);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xfff6ea,1.6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key,key.target);
+
+// floor with radial fade
+const fc=document.createElement('canvas');fc.width=fc.height=256;const g=fc.getContext('2d');
+const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'#fff');gr.addColorStop(.3,'#ddd');gr.addColorStop(.75,'#333');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,256,256);
+const floorMat=new THREE.MeshStandardMaterial({color:0xe4e0d8,roughness:.95,dithering:true,alphaMap:new THREE.CanvasTexture(fc),transparent:true,depthWrite:false});
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+// contact shadow
+const cc=document.createElement('canvas');cc.width=cc.height=128;const c2=cc.getContext('2d');
+const cg=c2.createRadialGradient(64,64,0,64,64,64);cg.addColorStop(0,'rgba(0,0,0,.55)');cg.addColorStop(.45,'rgba(0,0,0,.28)');cg.addColorStop(1,'rgba(0,0,0,0)');c2.fillStyle=cg;c2.fillRect(0,0,128,128);
+const contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cc),transparent:true,depthWrite:false}));
+contact.rotation.x=-Math.PI/2;contact.position.y=.0008;contact.renderOrder=1;scene.add(contact);
+// textures
+const tl=new THREE.TextureLoader(),tcache={};
+const tex=f=>tcache[f]||(tcache[f]=tl.load('tex/'+f,t=>{t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.anisotropy=8;t.needsUpdate=true}));
+function triplanar(mat,uni,emis){
+  mat.onBeforeCompile=sh=>{
+    Object.assign(sh.uniforms,uni);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vTP;varying vec3 vTN;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvTP=position;vTN=normal;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+uniform sampler2D tMap;uniform vec2 tScale;uniform float tGrainX;uniform float tMode;uniform float tRad;varying vec3 vTP;varying vec3 vTN;
+vec4 triSample(){vec3 nn=normalize(vTN);
+ if(tMode>.5){float ang=abs(atan(vTP.z,vTP.x));vec2 uc=vec2(ang*tRad,vTP.y);
+  vec4 side=texture2D(tMap,uc*tScale);vec4 top=texture2D(tMap,vTP.xz*tScale);
+  return mix(side,top,smoothstep(.62,.9,abs(nn.y)));}
+ vec3 w=pow(abs(nn),vec3(12.));w/=(w.x+w.y+w.z);
+ vec2 ux=mix(vTP.zy,vTP.yz,tGrainX),uy=mix(vTP.xz,vTP.zx,tGrainX),uz=mix(vTP.xy,vTP.yx,tGrainX);
+ return texture2D(tMap,ux*tScale)*w.x+texture2D(tMap,uy*tScale)*w.y+texture2D(tMap,uz*tScale)*w.z;}`)
+      .replace('#include <map_fragment>','#include <map_fragment>\nvec4 triC=triSample();diffuseColor.rgb*=triC.rgb;');
+    if(emis) sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=triC.rgb;');
+  };
+  mat.customProgramCacheKey=()=>emis?'triE':'tri';
+}
+const woodU={tMap:{value:null},tScale:{value:new THREE.Vector2(1/.12,1/.18)},tGrainX:{value:0},tMode:{value:0},tRad:{value:.05}};
+const fabU={tMap:{value:null},tScale:{value:new THREE.Vector2(1/.07,1/.07)},tGrainX:{value:0},tMode:{value:0},tRad:{value:.1}};
+const woodMat=new THREE.MeshPhysicalMaterial({roughness:.6,envMapIntensity:.8});triplanar(woodMat,woodU,false);
+const shadeMat=new THREE.MeshStandardMaterial({roughness:.95,side:THREE.DoubleSide,emissive:0x000000});triplanar(shadeMat,fabU,true);
+const metalMat=new THREE.MeshStandardMaterial({color:0x1e1d1b,roughness:.45,metalness:.7,side:THREE.DoubleSide});
+const socketMat=new THREE.MeshStandardMaterial({color:0x141414,roughness:.6});
+const diffMat=new THREE.MeshStandardMaterial({color:0xf4f2ee,roughness:.4,emissive:0x000000});
+const ledMat=new THREE.MeshBasicMaterial({color:0xffffff});
+const MATS={wood:woodMat,shade:shadeMat,metal:metalMat,socket:metalMat,diffuser:diffMat,led:ledMat};
+
+// lamp lights
+const lights=new THREE.Group();scene.add(lights);
+const bulbMat=new THREE.MeshBasicMaterial({color:0xffffff});
+let lampObj=null,shadeLights=[],transLights=[];
+function buildLights(m){
+  lights.clear();shadeLights=[];transLights=[];const G=m.groups,pts=[];let spread=0;
+  if(G.socket){const b=G.socket.bb;let y=b[4]+.03;if(G.shade){const sb=G.shade.bb;y=Math.min(y,sb[4]-.055);y=Math.max(y,Math.min(b[4]+.012,sb[4]-.04))}pts.push([(b[0]+b[3])/2,y,(b[2]+b[5])/2])}
+  else if(G.led&&!G.shade&&!G.diffuser){const b=G.led.bb,r=(b[3]-b[0])/2*.7,y=b[1]-.01;for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;pts.push([Math.cos(a)*r,y,Math.sin(a)*r])}spread=1}
+  else if(G.diffuser&&!G.shade){const b=G.diffuser.bb;for(let i=0;i<4;i++)pts.push([b[0]+(b[3]-b[0])*(i+.5)/4,b[1]-.012,0]);spread=1}
+  else if(G.diffuser&&G.shade){const b=G.shade.bb,c=G.diffuser.bb;for(let i=0;i<3;i++){const x=b[0]+(b[3]-b[0])*(.2+.3*i);pts.push([x,b[1]+(b[4]-b[1])*.45,0]);pts.push([x,c[1]-.008,0])}spread=1}
+  else if(G.shade){const b=G.shade.bb;if(b[3]-b[0]>b[4]-b[1]){for(let i=0;i<3;i++)pts.push([b[0]+(b[3]-b[0])*(i+.5)/3*.8+(b[3]-b[0])*.1,b[1]+(b[4]-b[1])*.4,(b[2]+b[5])/2])}else for(let i=0;i<3;i++)pts.push([(b[0]+b[3])/2,b[1]+(b[4]-b[1])*(i+.5)/3,(b[2]+b[5])/2])}
+  pts.forEach((p,i)=>{
+    const L=new THREE.PointLight(0xffffff,0,0,2);L.position.set(...p);
+    if(i===0&&!spread){L.castShadow=true;L.shadow.mapSize.set(512,512);L.shadow.bias=-.002;L.shadow.radius=4;L.shadow.camera.near=.01}
+    lights.add(L);shadeLights.push(L);
+    const T=new THREE.PointLight(0xffffff,0,0,2);T.position.set(...p);lights.add(T);transLights.push(T);
+    if(G.socket){const s=new THREE.Mesh(new THREE.SphereGeometry(.018,24,16),bulbMat);s.position.set(...p);lights.add(s)}
+  });
+  lights.userData.n=pts.length;
+}
+
+// ---------- appearance ----------
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MIX={k:st.on?1:0,t:st.on?1:0,dirty:true},LK={I:0,lum:0,lc:new THREE.Color(),avg:new THREE.Color()};
+const DAYTOP=new THREE.Color(0xc9c5bd),DAYBOT=new THREE.Color(0xe3e0da),NTOP=new THREE.Color(0x121110),NBOT=new THREE.Color(0x221f1b),TOP=new THREE.Color(),BOT=new THREE.Color(),DAYBG=new THREE.Color();
+const L_=(a,b,k)=>a+(b-a)*k;
+function mix(k){
+  TOP.copy(DAYTOP).lerp(NTOP,k);BOT.copy(DAYBOT).lerp(NBOT,k);scene.background=null;floorMat.color.copy(BOT).multiplyScalar(L_(.74,1.5,k));
+  hemi.intensity=L_(.45,.1,k);key.intensity=L_(2.4,.12,k);scene.environmentIntensity=L_(.55,.16,k);
+  const I=LK.I*k;shadeLights.forEach(L=>L.intensity=I);transLights.forEach(L=>L.intensity=I*.8*LK.lum);
+  shadeMat.emissive.copy(LK.lc).multiplyScalar(1.1*k);diffMat.emissive.copy(LK.lc).multiplyScalar(2.2*k);
+  bulbMat.color.copy(LK.lc).multiplyScalar(L_(.25,1.6,k));ledMat.color.copy(LK.lc).multiplyScalar(L_(.3,3,k));
+  contact.material.opacity=L_(1,.55,k);stage.style.background=`linear-gradient(180deg,#${TOP.getHexString(THREE.SRGBColorSpace)} 0%,#${BOT.getHexString(THREE.SRGBColorSpace)} 62%,#${BOT.getHexString(THREE.SRGBColorSpace)} 100%)`;
+}
+const probe=document.createElement('i');probe.style.cssText='position:absolute;width:0;height:0;background:var(--stage)';document.body.append(probe);
+function cssColor(){const m=getComputedStyle(probe).backgroundColor.match(/[\d.]+/g)||[228,224,216];return new THREE.Color().setRGB(m[0]/255,m[1]/255,m[2]/255,THREE.SRGBColorSpace)}
+function applyLook(){
+  const W=MAT.wood[st.wood];woodU.tMap.value=tex(W[st.fin]);
+  woodMat.roughness=FIN[st.fin].r;woodMat.clearcoat=FIN[st.fin].cc;woodMat.clearcoatRoughness=.18;
+  const ME=MAT.metal.find(x=>x.id===st.metal),mc=new THREE.Color(ME.avg);mc.r=Math.max(mc.r,.009);mc.g=Math.max(mc.g,.009);mc.b=Math.max(mc.b,.009);
+  metalMat.color.copy(mc);metalMat.roughness=ME.r;metalMat.metalness=ME.m;
+  if(!MAT.fabric.find(f=>f.name===st.fab))st.fab='Cream';const F=MAT.fabric.find(f=>f.name===st.fab);fabU.tMap.value=tex(F.file);
+  const lc=new THREE.Color(KCOL[st.k]),avg=new THREE.Color(F.avg),lum=avg.r*.3+avg.g*.55+avg.b*.15;
+  const n=lights.userData.n||1,m=META[st.lamp],big=Math.max(...m.size);
+  LK.I=(META[st.lamp].name==='COUOD 4'?2.4:META[st.lamp].name==='BAROD 2'?2.2:META[st.lamp].name==='SLOD 1'?1.6:3)*Math.max(.6,big*2)/n;LK.lum=lum*(META[st.lamp].groups.shade?1:0);LK.lc.copy(lc);LK.avg.copy(avg);
+  shadeLights.forEach(L=>L.color.copy(lc));transLights.forEach(L=>L.color.copy(lc).multiply(avg.clone().lerp(new THREE.Color(1,1,1),.2)));
+  stage.classList.toggle('night',st.on);MIX.t=st.on?1:0;
+  // ambiance: soir quand la lampe est allumée
+  DAYBG.copy(cssColor());
+  MIX.dirty=true;thumbDirty=true;thumbAgain=false;thumbT=performance.now()+250;syncUI();save();
+}
+
+// ---------- framing ----------
+function frame(m,instant){
+  const [w,h,d]=m.size,lift=m.name==='BAROD 2'?.55:0,r=.5*Math.hypot(w,h,d);
+  const dist=r/Math.sin(THREE.MathUtils.degToRad(camera.fov/2))*1.22;
+  const t=new THREE.Vector3(0,lift+h*.5,0),az=.62,el=.26;
+  controls.target.copy(t);camera.position.set(t.x+dist*Math.sin(az)*Math.cos(el),t.y+dist*Math.sin(el),t.z+dist*Math.cos(az)*Math.cos(el));
+  controls.minDistance=r*1.1;controls.maxDistance=dist*2.4;controls.update();
+  const s=Math.max(w,h,d)*1.6;Object.assign(key.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:.1,far:12});key.shadow.camera.updateProjectionMatrix();
+  key.position.set(-1.1*s,3.4*s+lift,.9*s);key.target.position.set(0,0,0);
+  floor.scale.setScalar(Math.max(1,Math.max(w,d)*3+h*1.2));
+  const wb=m.groups.wood.bb,fw=Math.max(wb[3]-wb[0],m.groups.metal?0:0),fd=wb[5]-wb[2];contact.visible=m.name!=='BAROD 2';contact.scale.set(Math.max(.12,fw*1.8),Math.max(.12,fd*1.8),1);
+}
+
+// ---------- loading with isometric drawing ----------
+const buf={};const loader=new GLTFLoader();let token=0;
+function fetchBuf(name,onp){
+  if(buf[name])return Promise.resolve(buf[name]);
+  return fetch('glb/'+name.replace(' ','_')+'.gltf.json').then(async r=>{
+    const total=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp(total?got/total:Math.min(.9,got/9e5),got)}
+    const b=new Uint8Array(got);let o=0;for(const p of parts){b.set(p,o);o+=p.length}
+    const js=JSON.parse(new TextDecoder().decode(b)),u=js.buffers[0].uri,bin=Uint8Array.from(atob(u.slice(u.indexOf(',')+1)),c=>c.charCodeAt(0));
+    delete js.buffers[0].uri;let jb=new TextEncoder().encode(JSON.stringify(js));const jp=(4-jb.length%4)%4,bp=(4-bin.length%4)%4;
+    const tot=12+8+jb.length+jp+8+bin.length+bp,out=new Uint8Array(tot),dv=new DataView(out.buffer);
+    dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,tot,true);
+    dv.setUint32(12,jb.length+jp,true);dv.setUint32(16,0x4E4F534A,true);out.set(jb,20);out.fill(32,20+jb.length,20+jb.length+jp);
+    let o2=20+jb.length+jp;dv.setUint32(o2,bin.length+bp,true);dv.setUint32(o2+4,0x004E4942,true);out.set(bin,o2+8);
+    return buf[name]=out.buffer;
+  });
+}
+async function loadLamp(name){
+  const my=++token,m=META[name],iso=ISO[name];
+  const L=$('loader'),svg=$('iso');L.classList.remove('off');
+  svg.setAttribute('viewBox',`-8 -8 ${iso.w+16} ${iso.h+16}`);
+  svg.innerHTML=iso.paths.map(p=>`<path pathLength="1" d="${p}"/>`).join('');
+  const paths=[...svg.children];svg.getBoundingClientRect();
+  const t0=performance.now(),minT=buf[name]?900:2000;let prog=0,shown=0;
+  const tick=()=>{if(my!==token)return;const p=Math.min(prog,(performance.now()-t0)/minT),n=Math.round(p*paths.length);
+    for(;shown<n;shown++)paths[shown].classList.add('on');
+    $('lbar').style.width=Math.round(p*100)+'%';
+    $('ltxt').textContent=p<1?`Chargement du modèle 3D · ${Math.round(p*100)} %`:'Mise en lumière';
+    if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  let ab;try{ab=await fetchBuf(name,p=>prog=p)}catch(e){$('ltxt').textContent='Le modèle n’a pas pu être chargé.';return}
+  prog=1;
+  let gltf;try{gltf=await new Promise((res,rej)=>loader.parse(ab,'',res,rej))}catch(e){$('ltxt').textContent='Le modèle n’a pas pu être affiché : '+(e&&e.message||e);return}
+  await new Promise(r=>{const w=()=>performance.now()-t0>=minT+350?r():setTimeout(w,40);w()});
+  if(my!==token)return;
+  if(lampObj){scene.remove(lampObj);lampObj.traverse(o=>o.geometry&&o.geometry.dispose())}
+  lampObj=gltf.scene;const lift=m.name==='BAROD 2'?.55:0;lampObj.position.y=lift;
+  lampObj.traverse(o=>{if(o.isMesh){const k=o.name.replace(/_\d+$/,'');const mk=Object.keys(MATS).find(x=>k.startsWith(x))||'metal';
+    o.material=MATS[mk];o.castShadow=mk!=='led';o.receiveShadow=mk==='wood'||mk==='metal';if(mk==='shade')o.castShadow=true}});
+  woodU.tGrainX.value=m.size[0]>m.size[1]*1.5?1:0;
+  const ROUND=new Set(['CONOD 1','CONOD 3','COUOD 4','STELOD 1','NOSSOD 3','DUOD 1','ELOD 1','ELOD 3']),rd=ROUND.has(name);
+  const rad=g=>g?Math.max(.01,((g.bb[3]-g.bb[0])+(g.bb[5]-g.bb[2]))/4*.82):.05;
+  woodU.tMode.value=rd?1:0;woodU.tRad.value=rad(m.groups.wood);fabU.tMode.value=rd?1:0;fabU.tRad.value=rad(m.groups.shade);
+  scene.add(lampObj);controls.autoRotate=AUTOROT;buildLights(m);lights.position.y=lift;frame(m);applyLook();MIX.dirty=true;
+  L.classList.add('off');
+}
+
+// ---------- events ----------
+$('models').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===st.lamp)return;st.lamp=b.dataset.l;history.replaceState(null,'','#'+slug(st.lamp));syncUI();save();loadLamp(st.lamp)};
+$('woods').onclick=e=>{const b=e.target.closest('button');if(b){st.wood=b.dataset.w;applyLook()}};
+$('metals').onclick=e=>{const b=e.target.closest('button');if(b){st.metal=b.dataset.m;applyLook()}};
+$('temps').onclick=e=>{const b=e.target.closest('button');if(b){st.k=+b.dataset.k;st.on=true;applyLook()}};
+$('fabrics').onclick=e=>{const b=e.target.closest('button');if(b){st.fab=b.dataset.f;applyLook()}};
+$('power').onclick=()=>{st.on=!st.on;applyLook()};
+addEventListener('hashchange',()=>{const l=fromHash();if(l&&l[0]!==st.lamp){st.lamp=l[0];syncUI();loadLamp(st.lamp)}});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyLook);
+new MutationObserver(applyLook).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});ro.observe(stage);
+// intégration dans le portfolio : la page parente adapte la hauteur du cadre quand la mise en page est empilée (mobile)
+const postH=()=>{if(parent!==window)try{parent.postMessage({elekViewerH:document.documentElement.scrollHeight,stacked:matchMedia('(max-width:760px)').matches},'*')}catch(e){}};
+addEventListener('resize',postH);new ResizeObserver(postH).observe(document.querySelector('.panel'));postH();
+const AUTOROT=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const thumbCam=new THREE.PerspectiveCamera(28,1,.01,30);let thumbDirty=false,thumbT=0,thumbAgain=false;
+function snapThumb(){
+  if(!lampObj)return;const m=META[st.lamp],[w,h,d]=m.size,lift=m.name==='BAROD 2'?.55:0,r=.5*Math.hypot(w,h,d);
+  const dist=r/Math.sin(THREE.MathUtils.degToRad(14))*.74,t=new THREE.Vector3(0,lift+h*.5,0);
+  thumbCam.position.set(t.x+dist*Math.sin(.62)*Math.cos(.2),t.y+dist*Math.sin(.2),t.z+dist*Math.cos(.62)*Math.cos(.2));thumbCam.lookAt(t);thumbCam.near=dist*.5;thumbCam.far=dist*2;thumbCam.updateProjectionMatrix();
+  const px=320;if(!window.__tr){const r2=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r2.setPixelRatio(1);r2.setSize(px,px,false);r2.toneMapping=renderer.toneMapping;r2.toneMappingExposure=renderer.toneMappingExposure;r2.shadowMap.enabled=false;r2.setClearColor(0,0);window.__tr=r2;window.__env2=new THREE.PMREMGenerator(r2).fromScene(new RoomEnvironment(),.04).texture}
+  const fv=floor.visible,cvv=contact.visible;floor.visible=false;contact.visible=false;
+  const k0=MIX.k,e0=scene.environment;mix(0);scene.environment=window.__env2;window.__tr.render(scene,thumbCam);scene.environment=e0;mix(k0);floor.visible=fv;contact.visible=cvv;const c=window.__tr.domElement;
+  const img=$('models').querySelector(`button[data-l="${st.lamp}"] img`);
+  c.toBlob(b=>{if(!b)return;if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);const u=URL.createObjectURL(b);img.dataset.u=u;img.src=u;img.parentElement.classList.add('ok')});
+}
+
+let lastT=performance.now();
+renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;const d=MIX.t-MIX.k;if(Math.abs(d)>.001||MIX.dirty){MIX.k+=d*(REDUCED?1:Math.min(1,dt*5));MIX.dirty=false;mix(MIX.k)}controls.update();renderer.render(scene,camera);if(thumbDirty&&Math.abs(MIX.t-MIX.k)<.002&&now>thumbT){thumbDirty=false;snapThumb();if(!thumbAgain){thumbAgain=true;thumbDirty=true;thumbT=now+900}else thumbAgain=false}});
+syncUI();loadLamp(st.lamp);
+}
+</script>
+</body>
+</html>

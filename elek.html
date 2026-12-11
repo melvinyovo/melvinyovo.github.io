@@ -343,6 +343,11 @@
   .cs h3 { margin: 0 0 8px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; color: #3d3f4d; }
   .cs .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); margin: 0 0 clamp(20px, 2.6vw, 32px); }
   .cs .cols p { margin: 0; color: var(--text-muted); font-size: clamp(16px, 1.45vw, 19px); }
+  .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #e3e0da; isolation: isolate; }
+  .viewer-frame iframe { display: block; width: 100%; height: clamp(640px, 88vh, 780px); border: 0; }
+  .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .viewer-hint { margin: 0; font-size: .95em; color: #5a5c70; }
+  @media (max-width: 760px) { .viewer-frame iframe { height: 1180px; } }
   .shot { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #f1f2f8; isolation: isolate; }
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: 426 / 282; object-fit: cover; }
   .shot.uc img { aspect-ratio: 1158 / 482; }
@@ -561,6 +566,12 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     <div class="tags-row"><ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>5 mois</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>15 collaborateurs</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Solidworks / AutoCAD</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>Découpe, cintrage et soudure métallique / Découpe et tournage sur bois</li></ul></div>
     <figure class="shot hero-shot"><img width="1280" height="480" style="aspect-ratio:1280/480" src="images/elek/hero.jpg" loading="lazy" alt="Collage de luminaires Elek en bois, abat-jours textiles et métal sur socles blancs."></figure>
   </section>
+  <section class="panel glass reveal cs" aria-labelledby="t-viewer">
+    <h2 id="t-viewer"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span>Visionneuse 3D des lampes</span></h2>
+    <p class="intro">J’ai transformé les modèles 3D des dix lampes en une <strong>visionneuse 3D interactive</strong> : on tourne autour de chaque lampe, on choisit l’essence de bois, la finition du métal et le tissu de l’abat-jour parmi la bibliothèque de matériaux, puis on allume la lampe pour comparer les températures de lumière.</p>
+    <div class="viewer-frame"><iframe src="visionneuse-lampes/index.html" title="Visionneuse 3D interactive des lampes Elek" loading="lazy" allow="fullscreen"></iframe></div>
+    <div class="viewer-actions"><p class="viewer-hint">Glisser pour tourner autour de la lampe, molette pour zoomer, double-clic pour recentrer.</p><a class="btn" href="visionneuse-lampes/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
+  </section>
   <section class="panel glass reveal cs" aria-labelledby="t-gestion">
     <h2 id="t-gestion"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/></svg><span>Processus de conception</span></h2>
     <p class="intro"><strong>À partir de la vision du CEO</strong>, j’ai conçu plusieurs collections de luminaires destinées à développer la future offre B2C de l’entreprise. Mon intervention a couvert l’ensemble du processus de développement, depuis la création d’une <strong>bibliothèque de matériaux</strong> et la définition des principes d’assemblage jusqu’à la conception, la personnalisation et la production des produits. J’ai également assuré le <strong>suivi de fabrication et l’assemblage des pièces</strong> afin de garantir la cohérence entre l’intention de design et le produit final.</p>
@@ -692,6 +703,15 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     }, { passive: true });
   }
 
+  // Visionneuse 3D : sur mobile, le cadre prend la hauteur de son contenu empilé
+  (function () {
+    var fr = document.querySelector('.viewer-frame iframe');
+    if (!fr) return;
+    window.addEventListener('message', function (e) {
+      if (e.source !== fr.contentWindow || !e.data || !e.data.elekViewerH) return;
+      fr.style.height = e.data.stacked ? Math.min(2400, e.data.elekViewerH) + 'px' : '';
+    });
+  })();
   // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
   if (window.matchMedia('(pointer:fine)').matches) {
     var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), lab = document.querySelector('.cur-label');
@@ -717,6 +737,8 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
+    var vfr = document.querySelector('.viewer-frame');
+    if (vfr) vfr.addEventListener('pointerenter', function () { root.classList.remove('has-cursor'); seen = false; });
     (function loop() {
       var k = calm ? 1 : 0.22;
       x += (tx - x) * k; y += (ty - y) * k; w += (tw - w) * k; h += (th - h) * k;
