@@ -52,7 +52,7 @@ button{font:inherit;color:inherit}
 </style>
 <div class="app">
 <section class="stage" id="stage" aria-label="Lampe en 3D">
-  <div class="head"><div class="logo" role="img" aria-label="Elek"></div><h1 id="lname">CONOD 1</h1><p id="ltype">Lampe à poser</p></div>
+  <div class="head"><div class="logo" role="img" aria-label="Elek"></div><h1 id="lname">CONOD 3</h1><p id="ltype">Lampe à poser</p></div>
   <div class="lbar" role="group" aria-label="Lumière"><button class="pw" id="power" role="switch" aria-checked="true" title="Allumer / éteindre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glow" d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 19.5h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="kname">Allumée</span></button><span class="sep"></span>
     <div id="temps" style="display:flex;gap:2px"><button data-k="2700" aria-pressed="false"><u style="background:#ffb066"></u><span>Chaude</span></button><button data-k="4000" aria-pressed="false"><u style="background:#ffe6c8"></u><span>Neutre</span></button><button data-k="6500" aria-pressed="false"><u style="background:#dfe9ff"></u><span>Froide</span></button></div></div>
 <style>
@@ -133,9 +133,9 @@ const WOODS=[['chene','Chêne'],['frene','Frêne'],['pin','Pin'],['pyinkado','Py
 const FIN={brut:{r:.78,cc:0},mat:{r:.6,cc:0},vernis:{r:.42,cc:.7}};
 const KCOL={2700:0xffad5e,4000:0xffdcb4,6500:0xe4ecff};
 const slug=s=>s.toLowerCase().replace(' ','-');
-let st={lamp:'CONOD 1',wood:'chene',metal:'den_mo',k:2700,on:true,fab:'Cream',spin:true};
-try{Object.assign(st,JSON.parse(localStorage.getItem('elek-viewer')||'{}'))}catch(e){}
-st.fin='vernis';if(!LAMPS.find(l=>l[0]===st.lamp))st.lamp='CONOD 1';
+let st={lamp:'CONOD 3',wood:'pyinkado',metal:'trang_mo',k:2700,on:false,fab:'Ecru',spin:true};
+
+st.fin='vernis';if(!LAMPS.find(l=>l[0]===st.lamp))st.lamp='CONOD 3';
 const fromHash=()=>LAMPS.find(l=>slug(l[0])===location.hash.slice(1));
 if(fromHash()) st.lamp=fromHash()[0];
 const save=()=>{try{localStorage.setItem('elek-viewer',JSON.stringify(st))}catch(e){}};
@@ -146,7 +146,7 @@ const [ISO,META,MAT]=await Promise.all(['iso.json','lamps.json','materials.json'
 const svgOf=(d,cls='')=>`<svg viewBox="-8 -8 ${d.w+16} ${d.h+16}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${d.paths.map(p=>`<path class="${cls}" pathLength="1" d="${p}"/>`).join('')}</svg>`;
 $('models').innerHTML=LAMPS.map(([n])=>`<button data-l="${n}" aria-label="${n}"><span class="pic">${svgOf(ISO[n])}<img alt=""></span><span>${n}</span></button>`).join('');
 $('woods').innerHTML=WOODS.map(([k,n])=>`<button data-w="${k}"><i style="background-image:url(tex/${MAT.wood[k].vernis})"></i>${n}</button>`).join('');
-if(!MAT.metal.find(x=>x.id===st.metal))st.metal='den_mo';
+if(!MAT.metal.find(x=>x.id===st.metal))st.metal='trang_mo';
 $('metals').innerHTML=MAT.metal.map(x=>`<button data-m="${x.id}" title="${x.name} (${x.code})"><i style="background-image:url(tex/${x.file})"></i>${x.name}</button>`).join('');
 $('fabrics').innerHTML=MAT.fabric.map(f=>`<button data-f="${f.name}" title="${f.name}" aria-label="${f.name}"><i style="background-image:url(tex/${f.file})"></i></button>`).join('');
 const press=(box,attr,val)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))));
@@ -166,7 +166,7 @@ const stage=$('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;renderer.setClearColor(0x000000,0);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;
 stage.prepend(renderer.domElement);
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
@@ -178,7 +178,7 @@ controls.addEventListener('start',()=>{controls.autoRotate=false});
 renderer.domElement.addEventListener('dblclick',()=>{if(lampObj)frame(META[st.lamp])});
 
 const hemi=new THREE.HemisphereLight(0xffffff,0x8a8072,.9);scene.add(hemi);
-const key=new THREE.DirectionalLight(0xfff6ea,1.6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key,key.target);
+const key=new THREE.DirectionalLight(0xfff6ea,1.6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=14;key.shadow.blurSamples=24;key.shadow.bias=-.0006;key.shadow.intensity=.62;scene.add(key,key.target);
 
 // floor with radial fade
 const fc=document.createElement('canvas');fc.width=fc.height=256;const g=fc.getContext('2d');
@@ -264,7 +264,7 @@ function applyLook(){
   woodMat.roughness=FIN[st.fin].r;woodMat.clearcoat=FIN[st.fin].cc;woodMat.clearcoatRoughness=.18;
   const ME=MAT.metal.find(x=>x.id===st.metal),mc=new THREE.Color(ME.avg);mc.r=Math.max(mc.r,.009);mc.g=Math.max(mc.g,.009);mc.b=Math.max(mc.b,.009);
   metalMat.color.copy(mc);metalMat.roughness=ME.r;metalMat.metalness=ME.m;
-  if(!MAT.fabric.find(f=>f.name===st.fab))st.fab='Cream';const F=MAT.fabric.find(f=>f.name===st.fab);fabU.tMap.value=tex(F.file);
+  if(!MAT.fabric.find(f=>f.name===st.fab))st.fab='Ecru';const F=MAT.fabric.find(f=>f.name===st.fab);fabU.tMap.value=tex(F.file);
   const lc=new THREE.Color(KCOL[st.k]),avg=new THREE.Color(F.avg),lum=avg.r*.3+avg.g*.55+avg.b*.15;
   const n=lights.userData.n||1,m=META[st.lamp],big=Math.max(...m.size);
   LK.I=(META[st.lamp].name==='COUOD 4'?2.4:META[st.lamp].name==='BAROD 2'?2.2:META[st.lamp].name==='SLOD 1'?1.6:3)*Math.max(.6,big*2)/n;LK.lum=lum*(META[st.lamp].groups.shade?1:0);LK.lc.copy(lc);LK.avg.copy(avg);
