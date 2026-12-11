@@ -30,6 +30,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctl button:active,.link:active{background:#eeedf1;box-shadow:inset 0 1px 2px rgba(20,15,30,.1)}
 .ctl i{width:8px;height:8px;border-radius:50%;background:var(--d);flex:none}
 .link{justify-content:center;font-weight:500}
+.wrap{flex-direction:column;gap:44px!important;padding:16px 20px!important}
+.side{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px!important;width:auto!important}
+.side>*{flex:none}.side .link{width:auto;padding:8px 18px}
+.dd{position:relative}
+.dd summary{white-space:nowrap;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:8px 12px;border:1px solid #d6d4db;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;user-select:none;box-shadow:0 1px 2px rgba(20,15,30,.06);transition:background .15s,border-color .15s}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"";width:7px;height:7px;border-right:1.5px solid #6b6872;border-bottom:1.5px solid #6b6872;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.dd summary:hover{background:#f6f5f8;border-color:#bdbac4}
+.dd[open] summary{border-color:#9c98a6}
+.dd .ctl{position:absolute;left:0;min-width:100%;bottom:calc(100% + 6px);z-index:5;background:#fff;border:1px solid #e3e1e7;border-radius:10px;padding:6px;gap:0;box-shadow:0 12px 32px rgba(20,15,30,.14);animation:ddin .18s ease both}
+@keyframes ddin{from{opacity:0;transform:translateY(4px)}}
+.dd .ctl button{border:0;box-shadow:none;border-radius:6px;min-height:34px;background:none}
+.dd .ctl button:hover{background:#f3f2f6}
 .note{font-size:11.5px;color:var(--mute);margin:0;line-height:1.5}
 @media (max-width:760px){.wrap{padding:12px}.side{display:none}}
 @media (max-height:760px) and (min-width:761px){.side{gap:14px}.ctl{gap:4px}.ctl button,.link{min-height:30px;padding:4px 12px}}
@@ -66,9 +80,9 @@ background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 
 </div></div></div></div>
 
 <aside class="side r">
-  <div><h2>Simuler des états de l'assistant</h2><div class="ctl" id="states"></div></div>
-  <div><h2>Simuler des notifications de l'assistant</h2><div class="ctl" id="scenes"></div></div>
-  <div><button class="link" id="replay">Redémarrer</button></div>
+  <details class="dd"><summary>Simuler des états de l'assistant</summary><div class="ctl" id="states"></div></details>
+  <details class="dd"><summary>Simuler des notifications de l'assistant</summary><div class="ctl" id="scenes"></div></details>
+  <button class="link" id="replay">Redémarrer</button>
 </aside>
 </div>
 
@@ -600,7 +614,11 @@ $('#replay').onclick=boot;
 
 /* fit the phone to the viewport */
 const holder=$('#holder'),dev=$('#dev');
-const ro=new ResizeObserver(fit);function fit(){const narrow=innerWidth<=760,availH=innerHeight-(narrow?24:40),availW=Math.min(innerWidth-24,384);
+const dds=[...document.querySelectorAll('.dd')];
+dds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)dds.forEach(o=>{if(o!==d)o.open=false})}));
+document.querySelectorAll('.dd .ctl').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('button'))c.closest('.dd').open=false}));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))dds.forEach(d=>d.open=false)});
+const ro=new ResizeObserver(fit);function fit(){const narrow=innerWidth<=760,sd=document.querySelector('.side'),availH=innerHeight-(narrow?24:32+sd.offsetHeight+44),availW=Math.min(innerWidth-24,384);
  const k=Math.min(1,availH/828,availW/384);dev.style.transform=`scale(${k})`;holder.style.width=384*k+'px';holder.style.height=828*k+'px'}
 ro.observe(document.body);fit();
 const tick=()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,20000);
