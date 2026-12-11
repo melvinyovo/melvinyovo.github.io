@@ -677,8 +677,10 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
-    (function loop() {
-      var k = calm ? 1 : 0.22;
+    var last = performance.now();
+    (function loop(now) {
+      var dt = Math.min(48, Math.max(1, (now || last) - last)); last = now || last;
+      var k = calm ? 1 : 1 - Math.pow(1 - 0.5, dt / 16.7);
       x += (tx - x) * k; y += (ty - y) * k; w += (tw - w) * k; h += (th - h) * k;
       ring.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       ring.style.width = w + 'px'; ring.style.height = h + 'px';
