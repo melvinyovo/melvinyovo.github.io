@@ -714,7 +714,10 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     var mx = -100, my = -100, x = -100, y = -100, w = 34, h = 34, tw = 34, th = 34, tx = -100, ty = -100, seen = false;
     var sel = 'a, button, [role="button"], .card, .chips li';
     function pad(n) { return ('0000' + Math.round(n)).slice(-4); }
+    var inV = false;
+    function enterV() { if (inV) return; inV = true; root.classList.remove('has-cursor'); ring.classList.remove('is-hover', 'is-down'); seen = false; }
     document.addEventListener('pointermove', function (e) {
+      if (inV || (e.target.closest && e.target.closest('.viewer-frame'))) { enterV(); return; }
       mx = e.clientX; my = e.clientY;
       if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-cursor'); }
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
@@ -733,7 +736,17 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
     var vfr = document.querySelector('.viewer-frame');
-    if (vfr) vfr.addEventListener('pointerenter', function () { root.classList.remove('has-cursor'); seen = false; });
+    if (vfr) {
+      vfr.addEventListener('pointerenter', enterV);
+      vfr.addEventListener('pointerleave', function (e) {
+        if (!inV) return;
+        inV = false; mx = e.clientX; my = e.clientY;
+        x = tx = mx - 17; y = ty = my - 17; w = h = tw = th = 34;
+        dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+        lab.textContent = 'x ' + pad(mx) + ' · y ' + pad(my);
+        seen = true; root.classList.add('has-cursor');
+      });
+    }
     var last = performance.now();
     (function loop(now) {
       var dt = Math.min(48, Math.max(1, (now || last) - last)); last = now || last;
