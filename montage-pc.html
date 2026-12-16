@@ -473,6 +473,10 @@
   .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.6vw, 20px); }
   .g3.sq .shot img { aspect-ratio: 1; object-fit: cover; }
   @media (max-width: 700px) { .g3 { grid-template-columns: repeat(2, 1fr); } }
+  .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #e6eaed; isolation: isolate; }
+  .viewer-frame iframe { display: block; width: 100%; height: 640px; border: 0; }
+  .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .viewer-hint { margin: 0; font-size: .95em; color: #5a5c70; }
   .univ { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; }
   .univ h3 { margin: 0 0 14px; font-size: clamp(20px, 2vw, 26px); color: #3d3f4d; }
   .univ p { margin: 0 0 16px; color: var(--text-muted); font-size: clamp(16px, 1.45vw, 19px); }
@@ -586,6 +590,12 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     <p class="lead">C’est une <strong>expérience immersive en réalité virtuelle</strong> conçue pour apprendre de manière ludique les composants d’un ordinateur <strong>en l’assemblant</strong>.</p>
     <div class="tags-row"><ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 mois</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>4 collaborateurs</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4l-2-3h-4l-2 3H4a2 2 0 0 1-2-2z"/></svg>VR headset</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>Photoshop / Illustrator</li></ul></div>
     <div class="mp-gallery"><div class="mp-grid"><figure class="mp-fig"><img src="images/montage-pc/mp-1.jpg" width="1000" height="1000" loading="lazy" alt="Scène VR Montage PC : l’assistant Ned rappelle qu’il faut terminer l’assemblage avant qu’il ne soit trop tard, dans une salle de serveurs teintée de rouge."></figure><figure class="mp-fig"><img src="images/montage-pc/mp-2.jpg" width="1000" height="1000" loading="lazy" alt="Vue en réalité virtuelle : la smartpad en main devant le tapis roulant et les étagères de composants."></figure><div class="mp-small"><figure class="mp-fig"><img class="top" src="images/montage-pc/mp-3.jpg" width="640" height="1280" loading="lazy" alt="Scène VR Montage PC : l’assistant Ned se présente dans la salle de serveurs."></figure><figure class="mp-fig"><img class="bot" src="images/montage-pc/mp-3.jpg" width="640" height="1280" loading="lazy" alt="Vue en réalité virtuelle : carte graphique en cours d’installation dans le boîtier ouvert d’un PC."></figure></div></div></div>
+  </section>
+  <section class="panel glass reveal cs" aria-labelledby="t-viewer">
+    <h2 id="t-viewer"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Visionneuse du wireframe interactif</span></h2>
+    <p class="intro">La <strong>maquette cliquable de la tablette Smartpad</strong> de l’expérience en réalité virtuelle : on navigue entre <strong>Inventaire</strong>, <strong>Saisir le code</strong> et <strong>Recommencer</strong>, on génère des périphériques, on tape un code sur le clavier numérique et on maintient la gâchette pour réinitialiser.</p>
+    <div class="viewer-frame"><iframe src="visionneuse-montage-pc/index.html?embed=1" title="Visionneuse du wireframe interactif de la tablette Smartpad de l’expérience VR Montage PC" loading="lazy" allow="fullscreen"></iframe></div>
+    <div class="viewer-actions"><p class="viewer-hint">Toucher les onglets en haut de la tablette pour passer d’un écran à l’autre.</p><a class="btn" href="visionneuse-montage-pc/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
   </section>
   <section class="panel glass reveal cs" aria-labelledby="t-gestion">
     <h2 id="t-gestion"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/></svg><span>Gestion de projet</span></h2>
@@ -731,6 +741,14 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     }, { passive: true });
   }
 
+  (function () {
+    var fr = document.querySelector('.viewer-frame iframe');
+    if (!fr) return;
+    window.addEventListener('message', function (e) {
+      if (e.source !== fr.contentWindow || !e.data || !e.data.montageViewerH) return;
+      fr.style.height = Math.min(1400, e.data.montageViewerH) + 'px';
+    });
+  })();
   // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
   if (window.matchMedia('(pointer:fine)').matches) {
     var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), lab = document.querySelector('.cur-label');
@@ -738,7 +756,10 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     var mx = -100, my = -100, x = -100, y = -100, w = 34, h = 34, tw = 34, th = 34, tx = -100, ty = -100, seen = false;
     var sel = 'a, button, [role="button"], .card, .chips li';
     function pad(n) { return ('0000' + Math.round(n)).slice(-4); }
+    var inV = false;
+    function enterV() { if (inV) return; inV = true; root.classList.remove('has-cursor'); ring.classList.remove('is-hover', 'is-down'); seen = false; }
     document.addEventListener('pointermove', function (e) {
+      if (inV || (e.target.closest && e.target.closest('.viewer-frame'))) { enterV(); return; }
       mx = e.clientX; my = e.clientY;
       if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-cursor'); }
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
@@ -756,6 +777,18 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
+    var vfr = document.querySelector('.viewer-frame');
+    if (vfr) {
+      vfr.addEventListener('pointerenter', enterV);
+      vfr.addEventListener('pointerleave', function (e) {
+        if (!inV) return;
+        inV = false; mx = e.clientX; my = e.clientY;
+        x = tx = mx - 17; y = ty = my - 17; w = h = tw = th = 34;
+        dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+        lab.textContent = 'x ' + pad(mx) + ' · y ' + pad(my);
+        seen = true; root.classList.add('has-cursor');
+      });
+    }
     var last = performance.now();
     (function loop(now) {
       var dt = Math.min(48, Math.max(1, (now || last) - last)); last = now || last;
