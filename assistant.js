@@ -196,7 +196,8 @@
         X('tool', 'Le prototypage s’est fait sous Axure RP, très puissant pour les interactions et la logique conditionnelle. Figma ou ProtoPie auraient été des alternatives, selon l’équipe.', 'Prototyping was done in Axure RP, very powerful for interactions and conditional logic. Figma or ProtoPie would have been alternatives, depending on the team.'),
         X('method', 'Le Live Prototyping avec les développeurs front-end et back-end a servi à concevoir cette plateforme web d’EPITA.', 'Live Prototyping with front-end and back-end developers was used to design this EPITA web platform.', 'brainstorming.html', 'Voir les brainstormings', 'See the brainstormings')
       ],
-      sec: { 't-gestion': 'gestion',
+      sec: { 't-viewer': X('test', 'À vous de tester : choisissez d’abord un profil, étudiant ou administration, sur la page de connexion, puis naviguez de page en page grâce au menu. Basculez enfin entre les formats ordinateur et mobile pour voir comment l’interface s’adapte.', 'Your turn to test it: first pick a profile, student or administration, on the login page, then browse from page to page using the menu. Finally, switch between desktop and mobile formats to see how the interface adapts.'),
+        't-gestion': 'gestion',
         't-proto': X('method', 'On part de la structure des données pour chaque parcours avant de dessiner les écrans. Modéliser les données d’abord évite de refaire les interfaces ensuite.', 'You start from the data structure of each journey before drawing screens. Modelling data first avoids redoing interfaces later.') }
     },
     'serious-game': {
