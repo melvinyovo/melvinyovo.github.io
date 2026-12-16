@@ -250,6 +250,18 @@
   .js .entry.reveal.in-view:hover { transform: translateX(6px); }
   .js .chips li.reveal.in-view:hover { transform: translateY(-3px) scale(1.04); }
 
+  .ds-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .ds-tabs button { font: inherit; font-size: .95em; font-weight: 600; color: #3d3f4d; background: rgba(255,255,255,.7); border: 1px solid rgba(40,40,90,.14); border-radius: 999px; padding: 7px 16px; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s, transform .18s; }
+  .ds-tabs button:hover { background: rgba(79,70,229,.1); border-color: rgba(79,70,229,.3); }
+  .ds-tabs button[aria-selected="true"] { background: rgba(79,70,229,.16); border-color: rgba(79,70,229,.4); color: #2a2f8f; }
+  .ds-tabs button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  .ds-stage { margin-top: 14px; }
+  .ds-panel { margin: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(40,40,90,.14); padding: clamp(10px, 2.4vw, 32px); animation: dsIn .3s ease; }
+  .ds-panel[hidden] { display: none; }
+  .ds-panel img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  @media (max-width: 760px) { .ds-panel { padding: 8px; border-radius: 14px; } .ds-panel img { width: 100%; max-width: 100%; border-radius: 6px; } }
+  @keyframes dsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ds-panel { animation: none; } }
   /* ---------- Curseur tech (réticule + coordonnées), souris uniquement ---------- */
   .cur-dot, .cur-ring, .cur-label { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .25s; }
   .has-cursor .cur-dot, .has-cursor .cur-ring, .has-cursor .cur-label { opacity: 1; }
@@ -652,6 +664,12 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     <h2 id="t-high"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2-10 5 10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>Wireframes high fidelity</span></h2>
     <p class="intro">À la suite du développement du prototype et des échanges réguliers avec le client et l’équipe de développement, les wireframes high fidelity ont permis d’<strong>affiner l’interface avec des améliorations ergonomiques et esthétiques</strong>. Cette version finale a optimisé la lisibilité, les interactions et la cohérence visuelle.</p>
     <div class="g4"><figure class="shot zoom"><img width="299" height="207" style="aspect-ratio:299/207" src="images/flowell/high1.jpg" loading="lazy" alt="Maquette haute fidélité – Bibliothèque de composants"></figure><figure class="shot zoom"><img width="299" height="207" style="aspect-ratio:299/207" src="images/flowell/high2.jpg" loading="lazy" alt="Maquette haute fidélité – Réglage des bandes"></figure><figure class="shot zoom"><img width="299" height="207" style="aspect-ratio:299/207" src="images/flowell/high3.jpg" loading="lazy" alt="Maquette haute fidélité – Choix de la couleur"></figure><figure class="shot zoom"><img width="299" height="207" style="aspect-ratio:299/207" src="images/flowell/high4.jpg" loading="lazy" alt="Maquette haute fidélité – Réglage des animations"></figure></div>
+  </section>
+  <section class="panel glass reveal cs" aria-labelledby="t-ds">
+    <h2 id="t-ds"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9z"/></svg><span>Design system</span></h2>
+    <p class="intro">Le design system de l’application iPad AR de Flowell repose sur une <strong>palette de marque navy, cyan et violet</strong>, des surfaces claires, un voile noir et les <strong>couleurs des LED</strong> (rouge, blanc, vert, ambre, éteinte), le tout en <strong>Inter</strong> (SF Pro dans l’app iOS). Les composants de l’interface (boutons, cartes, modale, interrupteurs, sélecteurs et réglages sur la scène) sont documentés avec leurs différentes versions.</p>
+    <div class="ds-tabs" role="tablist" aria-label="Éléments du design system"><button type="button" role="tab" id="dst-couleurs" aria-controls="dsp-couleurs" aria-selected="true" tabindex="0">Couleurs</button><button type="button" role="tab" id="dst-typo" aria-controls="dsp-typo" aria-selected="false" tabindex="-1">Typographie</button><button type="button" role="tab" id="dst-icones" aria-controls="dsp-icones" aria-selected="false" tabindex="-1">Icônes</button><button type="button" role="tab" id="dst-boutons" aria-controls="dsp-boutons" aria-selected="false" tabindex="-1">Boutons</button><button type="button" role="tab" id="dst-composants" aria-controls="dsp-composants" aria-selected="false" tabindex="-1">Cartes et messages</button><button type="button" role="tab" id="dst-interrupteurs" aria-controls="dsp-interrupteurs" aria-selected="false" tabindex="-1">Interrupteurs</button><button type="button" role="tab" id="dst-reglages" aria-controls="dsp-reglages" aria-selected="false" tabindex="-1">Réglages sur la scène</button></div>
+    <div class="ds-stage"><figure class="ds-panel" role="tabpanel" id="dsp-couleurs" aria-labelledby="dst-couleurs"><img src="images/flowell/ds-couleurs.png" width="1400" height="1562" loading="lazy" alt="Fondations · Couleurs : marque (navy, cyan, violet), surfaces, texte, bordures, couleurs des LED (rouge, blanc, vert, ambre, éteinte) et voile."></figure><figure class="ds-panel" role="tabpanel" id="dsp-typo" aria-labelledby="dst-typo" hidden><img src="images/flowell/ds-typographie.png" width="1400" height="911" loading="lazy" alt="Typographie : échelle Inter (SF Pro dans l’app iOS), du titre 28 px à la consigne 15 px, avec le compteur à 34 px."></figure><figure class="ds-panel" role="tabpanel" id="dsp-icones" aria-labelledby="dst-icones" hidden><img src="images/flowell/ds-icones.png" width="1400" height="272" loading="lazy" alt="Jeu de dix icônes : plein écran, plus, moins, corbeille, fermer, inverser, valider, sablier, lune et soleil."></figure><figure class="ds-panel" role="tabpanel" id="dsp-boutons" aria-labelledby="dst-boutons" hidden><img src="images/flowell/ds-boutons.png" width="1400" height="408" loading="lazy" alt="Composants : bouton icône, bouton valider, ondes et bouton réglage « Phasage », en version repos et active."></figure><figure class="ds-panel" role="tabpanel" id="dsp-composants" aria-labelledby="dst-composants" hidden><img src="images/flowell/ds-composants.png" width="1400" height="438" loading="lazy" alt="Composants : carte bibliothèque, modale de suppression, message flottant et étiquette de composant."></figure><figure class="ds-panel" role="tabpanel" id="dsp-interrupteurs" aria-labelledby="dst-interrupteurs" hidden><img src="images/flowell/ds-interrupteurs.png" width="1400" height="384" loading="lazy" alt="Composants : interrupteur nuit, onglet et pastilles de couleur."></figure><figure class="ds-panel" role="tabpanel" id="dsp-reglages" aria-labelledby="dst-reglages" hidden><img src="images/flowell/ds-reglages.png" width="1400" height="538" loading="lazy" alt="Réglages sur la scène : compteur, jauge de longueur, phasage et vitesse."></figure></div>
   </section></main>
 
 <div class="band reveal">
@@ -736,6 +754,30 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     window.addEventListener('message', function (e) {
       if (e.source !== fr.contentWindow || !e.data || !e.data.flowellViewerH) return;
       fr.style.height = Math.min(1400, e.data.flowellViewerH) + 'px';
+    });
+  })();
+  // Design system : onglets (flèches, Début, Fin)
+  (function () {
+    var tl = document.querySelector('.ds-tabs');
+    if (!tl) return;
+    var tabs = Array.prototype.slice.call(tl.querySelectorAll('[role="tab"]'));
+    function pick(tab, focus) {
+      tabs.forEach(function (b) {
+        var on = b === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b, false); });
+      b.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); pick(tabs[n], true); }
+      });
     });
   })();
   // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
