@@ -292,6 +292,10 @@
   .project:hover .p-media::after { transform: translateX(120%); transition: transform .9s var(--ease); }
   .p-media img { display: block; width: 100%; height: auto; aspect-ratio: 645 / 420; object-fit: cover; transition: transform .8s var(--ease); }
   .project:hover .p-media img { transform: scale(1.04); }
+  .p-media.trio { background: none; border: 0; box-shadow: none; overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
+  .p-media.trio::after { display: none; }
+  .p-media.trio .tf { margin: 0; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #dcdee8; box-shadow: 0 3px 8px rgba(40,40,90,.16), 0 0 3px rgba(40,40,90,.10); }
+  .p-media.trio img { aspect-ratio: 360 / 800; }
   .p-media.contain img { object-fit: contain; background: linear-gradient(#f4f5fb,#e9ebf6); }
   .p-copy h2 { margin: 0 0 16px; color: #3d3f4d; font-size: clamp(26px, 2.78vw, 40px); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
   .p-copy .chips { margin: 0 0 18px; }
@@ -403,7 +407,7 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
       </div>
     </article>
     <article class="project glass reveal flip" aria-labelledby="p-serenite">
-      <a class="p-media-link" href="serenite.html" tabindex="-1" aria-hidden="true"><figure class="p-media"><img src="images/projets/serenite.jpg" width="645" height="420" loading="lazy" alt="Trois écrans mobiles de Sérénité : liste des trajets planifiés, planification du trajet et récapitulatif du voyage."></figure></a>
+      <a class="p-media-link" href="serenite.html" tabindex="-1" aria-hidden="true"><figure class="p-media trio"><span class="tf"><img src="images/projets/serenite-1.jpg" width="360" height="800" loading="lazy" alt="Écran d’accueil de Sérénité : trajet planifié La Rochelle – Madrid et bouton Nouveau trajet."></span><span class="tf"><img src="images/projets/serenite-2.jpg" width="360" height="800" loading="lazy" alt="Écran de planification du trajet de Sérénité : points de départ et d’arrivée, date et heure."></span><span class="tf"><img src="images/projets/serenite-3.jpg" width="360" height="800" loading="lazy" alt="Écran de récapitulatif du trajet de Sérénité : étapes du voyage et boutons Précédent et Terminer."></span></figure></a>
       <div class="p-copy">
         <h2 id="p-serenite">Sérénité</h2>
         <ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Mobile</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg><span>Figma</span></li></ul>
