@@ -287,7 +287,7 @@
   .projects { display: grid; gap: clamp(20px, 3vw, 36px); }
   .project { border-radius: clamp(24px, 3vw, 40px); padding: clamp(14px, 2.2vw, 28px); display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(20px, 3.5vw, 56px); align-items: center; }
   .project.flip .p-media { order: 2; }
-  .p-media { margin: 0; border-radius: 22px; overflow: hidden; position: relative; background: #f1f2f8; box-shadow: 0 6px 24px rgba(40,40,90,.14); }
+  .p-media { margin: 0; border-radius: max(10px, calc(clamp(24px, 3vw, 40px) - clamp(14px, 2.2vw, 28px))); overflow: hidden; position: relative; background: #f1f2f8; border: 1px solid #dcdee8; box-shadow: 0 3px 8px rgba(40,40,90,.16), 0 0 3px rgba(40,40,90,.10); }
   .p-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
   .project:hover .p-media::after { transform: translateX(120%); transition: transform .9s var(--ease); }
   .p-media img { display: block; width: 100%; height: auto; aspect-ratio: 645 / 420; object-fit: cover; transition: transform .8s var(--ease); }
@@ -299,7 +299,7 @@
   .p-copy .chips svg { width: 20px; height: 20px; flex: none; color: #3d3f4d; }
   .p-copy .chips li { color: #3d3f4d; }
   .p-copy p { margin: 0; font-size: clamp(17px, 1.67vw, 22px); color: var(--text-muted); max-width: 52ch; }
-  .p-media-link { display: block; border-radius: 22px; cursor: pointer; }
+  .p-media-link { display: block; border-radius: max(10px, calc(clamp(24px, 3vw, 40px) - clamp(14px, 2.2vw, 28px))); cursor: pointer; }
   .project.flip .p-media-link { order: 2; }
   .p-link { margin-top: 20px; }
   .p-soon { display: inline-block; margin-top: 20px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #4a4d62; border: 1px dashed rgba(80,80,120,.4); background: rgba(255,255,255,.4); }
@@ -421,7 +421,7 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
       </div>
     </article>
     <article class="project glass reveal flip" aria-labelledby="p-flowell">
-      <a class="p-media-link" href="flowell.html" tabindex="-1" aria-hidden="true"><figure class="p-media"><img src="images/projets/flowell.jpg" width="645" height="420" loading="lazy" alt="Application AR Flowell : marquages lumineux de passage piéton simulés dans une rue."></figure></a>
+      <a class="p-media-link" href="flowell.html" tabindex="-1" aria-hidden="true"><figure class="p-media"><img src="images/projets/flowell.jpg?v=2" width="645" height="420" loading="lazy" alt="Application AR Flowell : marquages lumineux de passage piéton simulés dans une rue."></figure></a>
       <div class="p-copy">
         <h2 id="p-flowell">Flowell AR</h2>
         <ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Tablet</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg><span>Adobe Xd / Unity</span></li></ul>

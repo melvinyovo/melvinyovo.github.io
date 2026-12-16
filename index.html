@@ -287,7 +287,7 @@
   .projects { display: grid; gap: clamp(20px, 3vw, 36px); }
   .project { border-radius: clamp(24px, 3vw, 40px); padding: clamp(14px, 2.2vw, 28px); display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(20px, 3.5vw, 56px); align-items: center; }
   .project.flip .p-media { order: 2; }
-  .p-media { margin: 0; border-radius: 22px; overflow: hidden; position: relative; background: #f1f2f8; box-shadow: 0 6px 24px rgba(40,40,90,.14); }
+  .p-media { margin: 0; border-radius: max(10px, calc(clamp(24px, 3vw, 40px) - clamp(14px, 2.2vw, 28px))); overflow: hidden; position: relative; background: #f1f2f8; border: 1px solid #dcdee8; box-shadow: 0 3px 8px rgba(40,40,90,.16), 0 0 3px rgba(40,40,90,.10); }
   .p-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
   .project:hover .p-media::after { transform: translateX(120%); transition: transform .9s var(--ease); }
   .p-media img { display: block; width: 100%; height: auto; aspect-ratio: 645 / 420; object-fit: cover; transition: transform .8s var(--ease); }
