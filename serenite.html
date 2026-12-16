@@ -344,7 +344,7 @@
   .cs .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); margin: 0 0 clamp(20px, 2.6vw, 32px); }
   .cs .cols p { margin: 0; color: var(--text-muted); font-size: clamp(16px, 1.45vw, 19px); }
   .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #f4f3f8; isolation: isolate; }
-  .viewer-frame iframe { display: block; width: 100%; height: clamp(700px, 92vh, 820px); border: 0; }
+  .viewer-frame iframe { display: block; width: 100%; height: clamp(750px, calc(92vh + 50px), 870px); border: 0; }
   .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
   .viewer-hint { margin: 0; font-size: .95em; color: #5a5c70; }
   @media (max-width: 760px) { .viewer-frame iframe { height: clamp(580px, 90svh, 880px); } }

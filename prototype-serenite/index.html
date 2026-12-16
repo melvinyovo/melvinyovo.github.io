@@ -624,7 +624,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))dds.forEach(d=
 
 /* fit the phone to the viewport */
 const holder=$('#holder'),dev=$('#dev');
-const ro=new ResizeObserver(fit);function fit(){const narrow=innerWidth<=760,sd=document.querySelector('.side'),availH=innerHeight-(narrow?24:32+sd.offsetHeight+44),availW=Math.min(innerWidth-24,384);
+const ro=new ResizeObserver(fit);function fit(){const narrow=innerWidth<=760,sd=document.querySelector('.side'),availH=innerHeight-(narrow?24:32+sd.offsetHeight+84),availW=Math.min(innerWidth-24,384);
  const k=Math.min(1,availH/760,availW/360);dev.style.transform=`scale(${k})`;holder.style.width=360*k+'px';holder.style.height=760*k+'px'}
 ro.observe(document.body);fit();
 const tick=()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,20000);
