@@ -359,15 +359,16 @@
   @media (max-width: 760px) { .ds-panel { padding: 8px; border-radius: 14px; } .ds-panel img { width: 100%; max-width: 100%; border-radius: 6px; } }
   @keyframes dsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .ds-panel { animation: none; } }
-  .ic-gallery { margin-top: clamp(20px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); align-items: center; }
-  .ic-fig { margin: 0; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #dcdee8; box-shadow: 0 4px 18px rgba(40,40,90,.12); }
-  .ic-fig img { display: block; width: 100%; height: auto; }
-  .ic-side { display: grid; gap: clamp(14px, 2vw, 24px); }
-  .ic-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .4875fr); gap: clamp(10px, 1.4vw, 18px); align-items: stretch; }
+  .ic-gallery { --g: 22px; --gv: 20px; --gh: 14px; container-type: inline-size; margin-top: clamp(20px, 2.6vw, 32px); }
+  .ic-grid { --H: calc((100cqw - var(--g) + 1.04375 * var(--gv) - var(--gh)) / 2.64375); --hr: calc((var(--H) - var(--gv)) / 2); display: grid; grid-template-columns: calc(1.6 * var(--H)) minmax(0, 1fr); gap: var(--g); align-items: start; }
+  .ic-fig { margin: 0; box-sizing: border-box; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #dcdee8; box-shadow: 0 4px 18px rgba(40,40,90,.12); }
+  .ic-fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .ic-big { height: var(--H); }
+  .ic-side { display: grid; gap: var(--gv); }
+  .ic-row { display: grid; grid-template-columns: calc(1.6 * var(--hr)) minmax(0, 1fr); gap: var(--gh); height: var(--hr); }
   .ic-row .ic-fig { height: 100%; }
-  .ic-row .ic-fig img { height: 100%; object-fit: cover; object-position: left top; }
   .ic-row .ic-fig:last-child { border-radius: 14px; }
-  @media (max-width: 900px) { .ic-gallery { display: block; } .ic-side { display: none; } }
+  @media (max-width: 900px) { .ic-grid { display: block; } .ic-big { height: auto; } .ic-big img { height: auto; } .ic-side { display: none; } }
   .shot { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #f1f2f8; isolation: isolate; }
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: 426 / 282; object-fit: cover; }
   .shot.uc img { aspect-ratio: 1158 / 482; }
@@ -575,13 +576,13 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     <h1 id="titre-page">Intracom</h1>
     <p class="lead">Refonte d’une <strong>plateforme collaborative</strong> de création, de gestion et d’inscription aux événements, destinée à l’administration et aux étudiants de l’<strong>EPITA</strong>.</p>
     <div class="tags-row"><ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12 mois</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>7 collaborateurs</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>Axure RP</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Engagement ×2</li></ul></div>
-    <div class="ic-gallery">
+    <div class="ic-gallery"><div class="ic-grid">
       <figure class="ic-fig ic-big"><img src="images/intracom/hero-accueil-admin.jpg" width="1280" height="800" loading="lazy" alt="Tableau de bord de l’administrateur : prochains événements, création d’un événement et encarts « À traiter »."></figure>
       <div class="ic-side">
         <div class="ic-row"><figure class="ic-fig"><img src="images/intracom/hero-fiche-evenement.jpg" width="1280" height="800" loading="lazy" alt="Fiche d’un événement : lieu, participants et liste des postes avec leurs inscrits."></figure><figure class="ic-fig"><img src="images/intracom/hero-mobile-accueil.jpg" width="390" height="800" loading="lazy" alt="Écran mobile de l’accueil étudiant : inscriptions à venir, points ENAC et événements ouverts aux inscriptions."></figure></div>
         <div class="ic-row"><figure class="ic-fig"><img src="images/intracom/hero-modale-creation.jpg" width="1280" height="800" loading="lazy" alt="Fenêtre de proposition d’un événement par un étudiant : titre, date, lieu et informations du contact."></figure><figure class="ic-fig"><img src="images/intracom/hero-mobile-espace.jpg" width="390" height="800" loading="lazy" alt="Écran mobile « Mon espace » de l’étudiant : informations personnelles, historique et points ENAC."></figure></div>
       </div>
-    </div>
+    </div></div>
   </section>
   <section class="panel glass reveal cs" aria-labelledby="t-viewer">
     <h2 id="t-viewer"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Visionneuse du wireframe interactif</span></h2>
