@@ -1,6 +1,6 @@
 /* Liens courbes pour userflows et arborescences (style Figma / Miro).
    Markup : <div class="fx" data-fx='[{"f":"a","t":"b"}]' data-mq="(max-width:700px)"> … éléments [data-n="a"] …
-   Lien : f (départ) t (arrivée) s ("d" pointillé par défaut | "s" plein) a ("end" par défaut | "both" | "start")
+   Lien : f (départ) t (arrivée) s ("d" pointillé par défaut | "s" plein) a ("end" par défaut | "both" | "start" | "none")
           p ("auto" | "b-t" | "r-l" | "b@22-l" | "r-r" …) pm (variante quand data-mq est vrai) o (marge depuis le bord droit pour une boucle) g (écart de boucle) via (id à contourner) */
 (function () {
   'use strict';
@@ -29,6 +29,10 @@
       if (a0.s === 'l') { out = (narrow && e.om != null) ? e.om : Math.min(x0, x1, via ? via.l : 1e9) - g; return [P0, [out, y0], [out, y1], P1]; }
       if (a0.s === 'b') { out = Math.max(y0, y1, via ? via.t + via.h : 0) + g; return [P0, [x0, out], [x1, out], P1]; }
       out = Math.min(y0, y1, via ? via.t : 1e9) - g; return [P0, [x0, out], [x1, out], P1];
+    }
+    if (a0.s === 'l' && a1.s === 't') {
+      out = (narrow && e.om != null) ? e.om : Math.min(x0, via ? via.l : 1e9) - g;
+      var yy = y1 - 18; return [P0, [out, y0], [out, yy], [x1, yy], P1];
     }
     if (isV(a0.s) && isV(a1.s)) {
       if (Math.abs(x0 - x1) < 2) return [P0, P1];
@@ -87,7 +91,8 @@
         var pts = route(anchor(A, a0), anchor(B, a1), a0, a1, A, B, e, cw, ch, vn ? rect(vn, cr) : null, narrow);
         var d = rounded(pts); if (!d) return;
         var p = el('path', { d: d, 'class': 'e' + (e.s === 's' ? '' : ' d'), 'marker-end': 'url(#' + id + 'g)' });
-        if (e.a === 'both') p.setAttribute('marker-start', 'url(#' + id + 'g)');
+        if (e.a === 'none') p.removeAttribute('marker-end');
+        else if (e.a === 'both') p.setAttribute('marker-start', 'url(#' + id + 'g)');
         else if (e.a === 'start') { p.removeAttribute('marker-end'); p.setAttribute('marker-start', 'url(#' + id + 'g)'); }
         svg.appendChild(p); paths.push({ p: p, e: e });
       });
