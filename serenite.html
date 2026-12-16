@@ -359,6 +359,8 @@
   .shot.zoom img { transition: transform .8s var(--ease); }
   .shot.zoom:hover img { transform: scale(1.04); }
   .shot.zoom { position: relative; }
+  /* petit contour gris autour des écrans de wireframes */
+  [aria-labelledby="t-low"] .shot, [aria-labelledby="t-med"] .shot, [aria-labelledby="t-high"] .shot { border: 1px solid #dcdee8; }
   .sr-gallery { --gb: 16px; --gs: 12px; --gg: 28px; container-type: inline-size; margin-top: clamp(20px, 2.6vw, 32px); }
   .sr-grid { --H: calc((100cqw - 2 * var(--gb) - var(--gg) - 1.325 * var(--gs)) / 2.025); --hs: calc((var(--H) - var(--gs)) / 2); display: flex; gap: var(--gg); align-items: flex-start; }
   .sr-big { display: flex; gap: var(--gb); }

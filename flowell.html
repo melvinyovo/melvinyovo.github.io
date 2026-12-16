@@ -366,6 +366,8 @@
   .shot.zoom img { transition: transform .8s var(--ease); }
   .shot.zoom:hover img { transform: scale(1.04); }
   .shot.zoom { position: relative; }
+  /* petit contour gris autour des écrans de wireframes */
+  [aria-labelledby="t-low"] .shot, [aria-labelledby="t-med"] .shot, [aria-labelledby="t-high"] .shot { border: 1px solid #dcdee8; }
   .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #e6eaed; isolation: isolate; }
   .viewer-frame iframe { display: block; width: 100%; height: 720px; border: 0; }
   .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }

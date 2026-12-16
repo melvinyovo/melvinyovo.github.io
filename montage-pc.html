@@ -354,6 +354,8 @@
   .shot.zoom img { transition: transform .8s var(--ease); }
   .shot.zoom:hover img { transform: scale(1.04); }
   .shot.zoom { position: relative; }
+  /* petit contour gris autour des écrans de wireframes */
+  [aria-labelledby="t-low"] .shot, [aria-labelledby="t-med"] .shot, [aria-labelledby="t-high"] .shot { border: 1px solid #dcdee8; }
   .hero-shot { margin-top: clamp(20px, 2.6vw, 32px); }
   .hero-shot img { aspect-ratio: 1141 / 500; object-fit: cover; }
   .tags-row { margin-top: 24px; }
