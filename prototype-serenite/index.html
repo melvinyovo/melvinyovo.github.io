@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .link{justify-content:center;font-weight:500}
 .wrap{flex-direction:column;gap:44px!important;padding:16px 20px!important}
 .side{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px!important;width:auto!important}
-.side>*{flex:none}.side .link{width:auto;padding:8px 18px}
+.side{order:-1}.side>*{flex:none}.dd{width:304px}.side .link{width:auto;padding:8px 18px}
 .dd{position:relative}
 .dd summary{white-space:nowrap;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:8px 12px;border:1px solid #d6d4db;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;user-select:none;box-shadow:0 1px 2px rgba(20,15,30,.06);transition:background .15s,border-color .15s}
 .dd summary::-webkit-details-marker{display:none}
@@ -40,8 +40,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dd[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 .dd summary:hover{background:#f6f5f8;border-color:#bdbac4}
 .dd[open] summary{border-color:#9c98a6}
-.dd .ctl{position:absolute;left:0;min-width:100%;bottom:calc(100% + 6px);z-index:5;background:#fff;border:1px solid #e3e1e7;border-radius:10px;padding:6px;gap:0;box-shadow:0 12px 32px rgba(20,15,30,.14);animation:ddin .18s ease both}
-@keyframes ddin{from{opacity:0;transform:translateY(4px)}}
+.dd .ctl{position:absolute;left:0;min-width:100%;top:calc(100% + 6px);z-index:5;background:#fff;border:1px solid #e3e1e7;border-radius:10px;padding:6px;gap:0;box-shadow:0 12px 32px rgba(20,15,30,.14);animation:ddin .18s ease both}
+@keyframes ddin{from{opacity:0;transform:translateY(-4px)}}
 .dd .ctl button{border:0;box-shadow:none;border-radius:6px;min-height:34px;background:none}
 .dd .ctl button:hover{background:#f3f2f6}
 .note{font-size:11.5px;color:var(--mute);margin:0;line-height:1.5}
@@ -54,18 +54,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .stage{position:relative}
 .dev-holder{position:relative}
-.dev{position:absolute;left:0;top:0;transform-origin:0 0;width:384px;height:828px;border-radius:52px;padding:12px;
-background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 1.5px #c9c5cf,0 30px 60px rgba(30,20,50,.18)}
-.dev::before,.dev::after{content:"";position:absolute;right:-4px;width:4px;border-radius:0 3px 3px 0;background:#3b3542}
-.dev::before{top:150px;height:90px}.dev::after{top:270px;height:50px}
-.scr{position:relative;width:360px;height:804px;border-radius:40px;overflow:hidden;background:#000;color:#1d1d1f;font-size:12px;line-height:1.4;isolation:isolate}
-.cam{position:absolute;top:9px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#0b0b0d;box-shadow:0 0 0 2px #1d1b21;z-index:60}
-.sb{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 24px;font-size:12px;font-weight:500;background:#000;color:#fff;position:relative;z-index:50;box-shadow:0 1px 0 #000;transition:background .4s,color .4s,box-shadow .4s}
-.sb.lt{background:#fff;color:#111;box-shadow:0 1px 0 #fff}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0;width:360px;height:760px;border-radius:18px;padding:0;background:#fff;box-shadow:0 0 0 1px rgba(20,30,50,.06),0 24px 60px rgba(20,30,50,.18),0 6px 16px rgba(20,30,50,.08)}
+.scr{position:relative;width:360px;height:760px;border-radius:18px;overflow:hidden;background:#fff;color:#1d1d1f;font-size:12px;line-height:1.4;isolation:isolate}
+.cam,.sb,.nb{display:none!important}
+.sb{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 24px;font-size:12px;font-weight:500;background:#000;color:#fff;position:relative;z-index:50;transition:background .4s,color .4s}
+.sb.lt{background:#fff;color:#111}
 .sb .ic{display:flex;gap:5px;align-items:center}
 .sb svg{width:14px;height:14px;fill:currentColor}
-.app{position:absolute;top:28px;bottom:44px;left:0;right:0;overflow:hidden;background:#fff}
-.nb{position:absolute;bottom:0;left:0;right:0;height:44px;background:#000;box-shadow:0 -1px 0 #000;display:flex;justify-content:space-around;align-items:center;z-index:50}
+.app{position:absolute;top:0;bottom:0;left:0;right:0;overflow:hidden;background:#fff}
+.nb{position:absolute;bottom:0;left:0;right:0;height:44px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:50}
 .nb button{background:none;border:0;width:64px;height:40px;display:grid;place-items:center}
 .nb svg{width:16px;height:16px;fill:#fff}
 </style>
@@ -81,8 +78,8 @@ background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 
 
 <aside class="side r">
   <details class="dd"><summary>Simuler des états de l'assistant</summary><div class="ctl" id="states"></div></details>
-  <details class="dd"><summary>Simuler des notifications de l'assistant</summary><div class="ctl" id="scenes"></div></details>
   <button class="link" id="replay">Redémarrer</button>
+  <details class="dd"><summary>Simuler des notifications de l'assistant</summary><div class="ctl" id="scenes"></div></details>
 </aside>
 </div>
 
@@ -138,9 +135,9 @@ background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 
 .wake .say{background:#fff;color:#111;border-radius:12px;padding:10px 18px;font-size:14px;opacity:0;transform:translateY(8px);transition:.5s}
 .wake .say.show{opacity:1;transform:none}
 .wake .skip{position:absolute;bottom:22px;font-size:11px;color:#6f667c;background:none;border:0}
-.hdr{position:absolute;left:0;right:0;top:0;background:#000;color:#fff;border-radius:0 0 16px 16px;padding:6px 16px 14px;z-index:20;transition:transform .55s cubic-bezier(.3,1.1,.4,1),box-shadow .6s}
+.hdr{position:absolute;left:0;right:0;top:0;background:#000;color:#fff;border-radius:0 0 16px 16px;padding:10px 16px 14px;z-index:20;transition:transform .55s cubic-bezier(.3,1.1,.4,1),box-shadow .6s}
 .hdr.hide{transform:translateY(-110%);box-shadow:none!important}
-.hdr .top{display:flex;justify-content:space-between;align-items:center;height:34px;margin-bottom:10px}
+.hdr .top{display:flex;justify-content:space-between;align-items:center;height:34px;border-bottom:1px solid #2a2a2a;margin-bottom:10px}
 .vlogo{font:italic 800 21px Poppins;letter-spacing:-1px;background:none;border:0;color:#fff;padding:0 4px}
 .pbtn{position:relative;background:none;border:0;padding:4px}
 .pbtn svg{width:22px;height:22px;fill:#fff;display:block}
@@ -153,7 +150,7 @@ background:linear-gradient(145deg,#3a3540,#18151c 40%,#2b2730);box-shadow:0 0 0 
 .bub.err{color:#e5303c}.bub.warn{color:#e88a00}.bub.ok{color:#3c9a10}.bub.info{color:#1f7fd6}
 .g{color:#6cc000;font-weight:500}.u{color:#2a8de0}
 @keyframes txt{from{opacity:0;transform:translateX(-6px)}}
-.view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:132px 18px 22px;display:flex;flex-direction:column}
+.view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:136px 18px 22px;display:flex;flex-direction:column}
 .view::-webkit-scrollbar{display:none}
 .view.nohdr{padding-top:0}
 .view.anim{animation:vin .35s ease both}
@@ -262,6 +259,7 @@ h3{font-size:15px;font-weight:500;margin:6px 0 10px}
 .bt.dng{background:#fff;color:#e5303c;border:1px solid #e5303c}
 .undo{background:none;border:0;color:var(--vg);font:600 11px Poppins;margin-left:8px;padding:0}
 .morph{position:absolute;inset:0;z-index:26;pointer-events:none}.morph .say{background:#fff;color:#111;border-radius:12px;padding:10px 18px;font-size:14px;opacity:1;transform:none}.mbg{position:absolute;left:0;right:0;top:0;height:100%;background:#000}
+.crew{display:flex;justify-content:flex-end;align-items:center}.crew .ava{width:24px;height:24px;border:2px solid #fff;margin-left:-8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}.crew .ava:first-child{margin-left:0}
 .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#111;color:#fff;font-size:11px;padding:8px 14px;border-radius:999px;z-index:45;animation:pop .3s both;white-space:nowrap}
 </style>
 
@@ -269,7 +267,10 @@ h3{font-size:15px;font-weight:500;margin:6px 0 10px}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A='assets/';const AV=i=>A+(i?'user-woman.png':'user-man.png');
+const A='assets/';const DRV=['adult1','adult2'];const PH=p=>A+'people/'+p+'.jpg';const AV=i=>PH(DRV[i]);
+const ADULTS=['adult1','adult2','adult3','adult4','adult5','adult6','adult7','adult8'],KIDS=['kid1','kid2','kid3','kid4','kid5','kid6','kid7','kid8'];
+const pick=(pool,used)=>{const c=pool.filter(x=>!used.includes(x));return c.length?c[Math.floor(Math.random()*c.length)]:null};
+const crewOf=t=>[t.drvP||DRV[t.drv||0],...(t.pax||[]).filter(Boolean).map(x=>x.p)];
 /* ---------- icons ---------- */
 const I={
 pin:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
@@ -302,7 +303,7 @@ const orbHTML=(s='idle',cls='')=>`<div class="orb ${cls}" data-s="${s}"><i class
 /* ---------- state ---------- */
 const S={user:'John',driver:0,battery:.28,warned:false,
  trips:[{from:'La Rochelle',to:'Madrid',img:'madrid',tag:'In 2 days',dur:'8h43',km:'878 km | 12% of automated sections',date:'05 August 2023',iso:'2023-08-05',time:'08:30',auto:'some',pax:[null,null,null,null],pois:[],rawWps:['Bordeaux','Burgos'],wps:['Bordeaux','Burgos']},
-        {from:'Paris',to:'Montbéliard',img:'montbeliard',tag:'Past',dur:'5h12',km:'468 km | 30% of automated sections',date:'14 July 2023',iso:'2023-07-14',time:'07:45',auto:'all',pax:['adult',null,null,null],pois:[],rawWps:['Troyes'],wps:['Troyes']}],sel:0,editIdx:null,
+        {from:'Paris',to:'Montbéliard',img:'montbeliard',tag:'Past',dur:'5h12',km:'468 km | 30% of automated sections',date:'14 July 2023',iso:'2023-07-14',time:'07:45',auto:'all',pax:[null,null,null,null],pois:[],rawWps:['Troyes'],wps:['Troyes']}],sel:0,editIdx:null,
  t:null,food:['Fast food','Seafood','Sandwich'],poi:['Landmark attraction'],detour:15,meals:{lunch:'12:30',dinner:'19:30',snack:true},
  prof:{name:'John Martin',home:'11, rue *******, Paris',work:'7, rue *******, Créteil',gender:'Male',birth:'1982-06-21',height:'173 cm',weight:'75 kg'},
  drive:{session:3,short:10,long:90},stops:{ev:true,rest:false,food:false,mall:true,hotel:false},
@@ -310,8 +311,8 @@ const S={user:'John',driver:0,battery:.28,warned:false,
 const nm=()=>S.driver?'Emma':S.user;
 const fmtH=h=>Number.isInteger(h)?h+'h':Math.floor(h)+'h30';
 const newTrip=()=>({dst0:'',dep:'',dst:'',wps:[''],date:'',time:'',auto:'some',pax:[null,null,null,null],pois:[],img:''});
-const POOL=['madrid','montbeliard','castle','mountain','goldengate','highway','smartroad'];
-const pickImg=d=>{const used=S.trips.map(t=>t.img),c=POOL.filter(x=>!used.includes(x)),L=c.length?c:POOL;let h=0;for(const ch of d)h+=ch.charCodeAt(0);return L[h%L.length]};
+const POOL=['paris','lyon','bordeaux','bilbao','barcelona'];
+const pickImg=d=>{const used=S.trips.map(t=>t.img),c=POOL.filter(x=>!used.includes(x)),L=c.length?c:POOL,key=d.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),hit=L.find(x=>key.includes(x)||(x==='barcelona'&&key.includes('barcelone')));if(hit)return hit;let h=0;for(const ch of d)h+=ch.charCodeAt(0);return L[h%L.length]};
 const FOOD_T=['Fast food','Vegan','Vegetarian','Seafood','Sandwich','Local cuisine'];
 const POI_T=['Landmark attraction','Museum','Nature & parks','Viewpoints','Beaches','Historic city centres'];
 const POIS=[['f','Fast food','Burger Stop','A10 · Poitiers'],['f','Vegan','Green Bowl','Bordeaux centre'],['f','Vegetarian','Le Potager','Saintes'],['f','Seafood','La Marée','Biarritz harbour'],['f','Sandwich','Pain & Co','Aire de Tours'],['f','Local cuisine','Asador del Castillo','Burgos'],['p','Landmark attraction','Dune du Pilat','Arcachon'],['p','Museum','Guggenheim Museum','Bilbao'],['p','Nature & parks','Landes forest park','Mimizan'],['p','Viewpoints','Mirador de la Concha','San Sebastián'],['p','Beaches','Grande Plage','Biarritz'],['p','Historic city centres','Old town','Burgos']];
@@ -320,6 +321,10 @@ const sec=(t,k,rows,lab='Modify')=>`<div class="hrow"><h3>${t}</h3><button class
 
 const LIGHT={Red:['#ff4d4f','#ff8a8a','#d4232b','#a8131b'],Blue:['#3fa9ff','#7cc4ff','#1f7fd6','#0d4f99'],White:['#ffffff','#f0f0f0','#dedede','#c9c9c9'],Green:['#7fd31a','#a7e85c','#33c48a','#0b7a53']};
 S.t=newTrip();
+{const MEN=['adult3','adult5','adult7'],WOMEN=['adult4','adult6','adult8'];
+S.trips.forEach((t,i)=>{const used=[];t.drvP=pick(i===1?MEN:ADULTS.filter(x=>!DRV.includes(x)),used);used.push(t.drvP);
+ const a=pick(i===1?WOMEN:ADULTS,used);used.push(a);t.pax=[{type:'adult',p:a},null,null,null];if(i===0){t.pax[2]={type:'child',p:pick(KIDS,used)}}});}
+const fixPax=pax=>{const used=[DRV[S.driver]];return pax.map(x=>{if(!x)return null;let p=x.p;if(used.includes(p))p=pick(x.type==='child'?KIDS:ADULTS,used);used.push(p);return p?{type:x.type,p}:null})};
 const greet=()=>({Friendly:`Hello <span class="u">${esc(nm())}</span>! Shall we start a trip together?`,Concise:`Hi <span class="u">${esc(nm())}</span>. Ready when you are.`,Coach:`Good to see you <span class="u">${esc(nm())}</span>! Let's plan a calm, safe drive.`})[S.behavior];
 
 /* ---------- shell ---------- */
@@ -352,7 +357,7 @@ function modal(title,text,yes='Yes',no='No'){return new Promise(res=>{const m=do
 /* ---------- screens ---------- */
 const fld=(id,lbl,ph,val='',ico='',type='text',extra='')=>`<div class="fld" id="f-${id}">${lbl?`<label class="lbl" for="${id}">${lbl}</label>`:''}<input class="in" id="${id}" type="${type}" placeholder="${ph}" value="${esc(val)}" ${extra}>${ico}</div>`;
 const sel=(id,lbl,ph,opts,val='')=>`<div class="fld"><label class="lbl" for="${id}">${lbl}</label><select class="in" id="${id}"><option value="">${ph}</option>${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>${I.down}</div>`;
-const tripCard=(t,i)=>`<button class="trip" data-trip="${i}"><div class="ph" style="background-image:url(${A}${t.img}.jpg)"><span class="tag">${esc(t.tag)}</span></div><div class="bd"><div><div class="t">${esc(t.from)} &gt; ${esc(t.to)}</div><div class="s">${esc(t.km)}</div></div><div class="d">${esc(t.dur)}</div><div class="dt">${esc(t.date)}</div><img class="ava" src="${AV(t.drv||0)}" alt=""></div></button>`;
+const tripCard=(t,i)=>`<button class="trip" data-trip="${i}"><div class="ph" style="background-image:url(${A}${t.img}.jpg)"><span class="tag">${esc(t.tag)}</span></div><div class="bd"><div><div class="t">${esc(t.from)} &gt; ${esc(t.to)}</div><div class="s">${esc(t.km)}</div></div><div class="d">${esc(t.dur)}</div><div class="dt">${esc(t.date)}</div><span class="crew">${crewOf(t).map(p=>`<img class="ava" src="${PH(p)}" alt="">`).join('')}</span></div></button>`;
 const dots=n=>`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 const CITIES=['La Rochelle','Madrid','Paris','Montbéliard','Lyon','Bordeaux','Bilbao','Burgos','Biarritz','Valladolid','Tours','Poitiers'];
 
@@ -406,11 +411,12 @@ auto:{label:'Automated mode',grp:'Nouveau trajet',hint:()=>'Choose the automated
 pax:{label:'Passenger declaration',grp:'Nouveau trajet',hint:()=>'Indicate the number of passenger to <span class="g">Serenite</span>',
  html:()=>{const P=[[64.1,43.7],[34.8,65.4],[49.5,67],[64.1,65.4]],n=S.t.pax.filter(Boolean).length;
   return `<h3>Passenger declaration</h3><div class="card"><div class="carw"><img src="${A}cartop.jpg" alt="Vue de dessus du véhicule"><span class="seat drv" style="left:34.8%;top:43.7%" title="Driver"><img src="${AV(S.driver)}" alt="Driver"></span>
-  ${P.map(([x,y],i)=>{const v=S.t.pax[i];return `<button class="seat ${v?'on':''}" data-seat="${i}" style="left:${x}%;top:${y}%" aria-label="Seat ${i+1}: ${v||'empty'}">${v==='adult'?`<img src="${AV(S.driver?0:1)}" alt="">`:v==='child'?'<b class="kid">Kid</b>':'+'}</button>`}).join('')}</div>
-  <p class="paxc">Driver + <b>${n}</b> passenger${n>1?'s':''} · tap a seat: adult → child → empty</p></div>${dots(3)}
+  ${P.map(([x,y],i)=>{const v=S.t.pax[i];return `<button class="seat ${v?'on':''}" data-seat="${i}" style="left:${x}%;top:${y}%" aria-label="Seat ${i+1}: ${v?v.type:'empty'}">${v?`<img src="${PH(v.p)}" alt="">`:'+'}</button>`}).join('')}</div>
+  <p class="paxc">Driver + <b>${n}</b> passenger${n>1?'s':''} · tap a seat: adult → kid → empty</p></div>${dots(3)}
   <div class="btns"><button class="bt sec" id="bk">Previous</button><button class="bt" id="nx">Next</button></div>`},
- on(){view.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>{const i=+b.dataset.seat,v=S.t.pax[i];S.t.pax[i]=v==null?'adult':v==='adult'?'child':null;render(true);
-   const n=S.t.pax.filter(Boolean).length;S.t.pax[i]==='child'?say('A child on board: I\'ll plan more frequent breaks and kid-friendly stops.','talk'):say(`${1+n} ${n?'people':'person'} on board. I'll adapt the comfort settings.`,'talk')});
+ on(){view.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>{const i=+b.dataset.seat,v=S.t.pax[i];const used=[DRV[S.driver],...S.t.pax.filter((x,j)=>x&&j!==i).map(x=>x.p)];
+   S.t.pax[i]=v==null?{type:'adult',p:pick(ADULTS,used)}:v.type==='adult'?{type:'child',p:pick(KIDS,used)}:null;if(S.t.pax[i]&&!S.t.pax[i].p)S.t.pax[i]=null;render(true);
+   const n=S.t.pax.filter(Boolean).length;S.t.pax[i]&&S.t.pax[i].type==='child'?say('A child on board: I\'ll plan more frequent breaks and kid-friendly stops.','talk'):say(`${1+n} ${n?'people':'person'} on board. I'll adapt the comfort settings.`,'talk')});
   $('#bk').onclick=back;$('#nx').onclick=()=>go('trip3')}},
 trip3:{label:'Trip overview',grp:'Nouveau trajet',hint:()=>S.editIdx!=null?'Validate the changes of your trip with <span class="g">Serenite</span>':'Validate your trip planification with <span class="g">Serenite</span>',
  calc(){const t=S.t,d=t.date?new Date(t.date+'T12:00'):null;this.dd=d;this.ds=d?d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}):'05 August 2023';
@@ -419,8 +425,8 @@ trip3:{label:'Trip overview',grp:'Nouveau trajet',hint:()=>S.editIdx!=null?'Vali
  html(){this.calc();const t=S.t,dt=this.dd?this.dd.toLocaleDateString('fr-FR'):'00/00/2023',wps=t.wps.filter(w=>w.trim()),n=t.pax.filter(Boolean).length;
   const row=(cls,name,act)=>`<div class="r ${cls}"><i class="k"></i><span>${esc(name)}</span><span>${cls?'—':esc(t.time||'00h00')}</span><span>${dt}</span>${act}</div>`,ed=`<button class="ed" data-edit aria-label="Edit">${I.edit}</button>`;
   const mid=[...wps.map((w,i)=>row('w',w,`<button class="ed" data-del="${i}" aria-label="Delete">${I.trash}</button>`)),...t.pois.map((p,i)=>row('w poi',p.n,`<button class="ed" data-dp="${i}" aria-label="Remove">${I.trash}</button>`))];
-  return `<h3>Overview</h3><div class="card"><div style="margin-bottom:12px">${tripCard({from:t.dep,to:t.dst,img:t.img,tag:'Planned',dur:this.dur,km:this.km,date:this.ds,drv:S.driver},-1)}</div>
-  <div class="meta"><span>${{never:'Never automated',some:'Automated sometimes',all:'Automated all the time'}[t.auto]}</span><span>${1+n} on board${t.pax.includes('child')?' · kid':''}</span></div>
+  return `<h3>Overview</h3><div class="card"><div style="margin-bottom:12px">${tripCard({from:t.dep,to:t.dst,img:t.img,tag:'Planned',dur:this.dur,km:this.km,date:this.ds,drv:S.driver,pax:t.pax},-1)}</div>
+  <div class="meta"><span>${{never:'Never automated',some:'Automated sometimes',all:'Automated all the time'}[t.auto]}</span><span>${1+n} on board${t.pax.some(x=>x&&x.type==='child')?' · kid':''}</span></div>
   <div class="tl">${row('',t.dep,ed)}${mid.join('')}${row('',t.dst,ed)}</div>
   <button class="addwp" id="addpoi" style="margin-top:6px"><b>+</b>Add a point of interest</button><div id="poibox"></div></div>${dots(4)}
   <div class="btns"><button class="bt sec" id="bk">Previous</button><button class="bt grn" id="fin">Finish</button></div>`},
@@ -434,17 +440,17 @@ trip3:{label:'Trip overview',grp:'Nouveau trajet',hint:()=>S.editIdx!=null?'Vali
    box.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const p=sug[+b.dataset.ps];S.t.pois.push(p);render(true);say(`${esc(p.n)} added. I picked it from your ${p.why}.`,'talk')});
    box.scrollIntoView({block:'nearest',behavior:'smooth'})};
   $('#fin').onclick=()=>{const s=SC.trip3,ed=S.editIdx,old=ed!=null?S.trips[ed]:null,rw=S.t.wps.filter(w=>w.trim());
-   const o={from:S.t.dep,to:S.t.dst,img:S.t.img,tag:old?old.tag:'Planned',dur:s.dur,km:s.km,date:s.ds,iso:S.t.date,time:S.t.time,drv:S.driver,auto:S.t.auto,pax:[...S.t.pax],pois:[...S.t.pois],rawWps:rw,wps:[...rw,...S.t.pois.map(p=>p.n)]};
+   const o={from:S.t.dep,to:S.t.dst,img:S.t.img,tag:old?old.tag:'Planned',dur:s.dur,km:s.km,date:s.ds,iso:S.t.date,time:S.t.time,drv:S.driver,drvP:DRV[S.driver],auto:S.t.auto,pax:[...S.t.pax],pois:[...S.t.pois],rawWps:rw,wps:[...rw,...S.t.pois.map(p=>p.n)]};
    if(old)S.trips[ed]=o;else S.trips.unshift(o);S.editIdx=null;
    go('home',{reset:1,silent:1});old?notify('ok',`Your trip to <b>${esc(o.to)}</b> has been updated. I've adjusted your stops.`,5000):notify('ok',`Success for your trip planification <span class="u">${esc(nm())}</span>! See you on the road to <b>${esc(S.t.dst)}</b>.`,5000)}}},
 tripdetail:{label:'Trip details',grp:'Accueil',hint:()=>{const t=S.trips[S.sel];return t?(t.tag==='Past'?`Your past trip to <b>${esc(t.to)}</b>. Plan it again or delete it.`:`Your trip to <b>${esc(t.to)}</b>. You can modify or delete it.`):'No trip selected.'},
  html(){const t=S.trips[S.sel];if(!t)return '<h3>Trip details</h3><div class="card"><div class="empty">V</div></div>';const past=t.tag==='Past',rows=[t.from,...(t.wps||[]),t.to],n=(t.pax||[]).filter(Boolean).length;
   return `<h3>Trip details</h3><div class="card"><div style="margin-bottom:12px">${tripCard(t,-1)}</div>
-  <div class="meta"><span>${{never:'Never automated',some:'Automated sometimes',all:'Automated all the time'}[t.auto||'some']}</span><span>${1+n} on board${(t.pax||[]).includes('child')?' · kid':''}</span></div>
+  <div class="meta"><span>${{never:'Never automated',some:'Automated sometimes',all:'Automated all the time'}[t.auto||'some']}</span><span>${1+n} on board${(t.pax||[]).some(x=>x&&x.type==='child')?' · kid':''}</span></div>
   <div class="tl">${rows.map((r,i)=>{const mid=i>0&&i<rows.length-1,poi=(t.pois||[]).some(p=>p.n===r);return `<div class="r ${mid?'w':''}${poi?' poi':''}"><i class="k"></i><span>${esc(r)}</span><span>${mid?'—':i?'':esc(t.time||'')}</span><span>${i?'':esc(t.iso?new Date(t.iso+'T12:00').toLocaleDateString('fr-FR'):'')}</span><span></span></div>`}).join('')}</div></div>
   <div class="btns"><button class="bt dng" id="del">Delete</button><button class="bt" id="mod">${past?'Plan again':'Modify'}</button></div>`},
  on(){const t=S.trips[S.sel];if(!t)return;const past=t.tag==='Past';
-  $('#mod').onclick=()=>{S.t={...newTrip(),dep:t.from,dst:t.to,dst0:past?'':t.to,wps:t.rawWps&&t.rawWps.length?[...t.rawWps]:[''],date:past?'':(t.iso||''),time:t.time||'',auto:t.auto||'some',pax:[...(t.pax||[null,null,null,null])],pois:[...(t.pois||[])],img:past?'':t.img};
+  $('#mod').onclick=()=>{S.t={...newTrip(),dep:t.from,dst:t.to,dst0:past?'':t.to,wps:t.rawWps&&t.rawWps.length?[...t.rawWps]:[''],date:past?'':(t.iso||''),time:t.time||'',auto:t.auto||'some',pax:fixPax(t.pax||[null,null,null,null]),pois:[...(t.pois||[])],img:past?'':t.img};
    S.editIdx=past?null:S.sel;go('trip1');if(past)say('Same route, new date: pick when you want to leave.','talk')};
   $('#del').onclick=async()=>{if(!await modal('Delete confirmation',`Do you really want to delete the trip [${esc(t.from)} &gt; ${esc(t.to)}] ?`,'Delete','Cancel'))return;
    const i=S.sel;S.trips.splice(i,1);go('home',{reset:1,silent:1});notify('info',`Trip to <b>${esc(t.to)}</b> deleted.`,4000);
@@ -611,15 +617,15 @@ const SN=[['warn','#ff9a1f','Batterie faible',()=>{S.battery=.18;if(cur==='home'
 $('#scenes').innerHTML=SN.map(([k,c,l],i)=>`<button data-sn="${i}" style="--d:${c}"><i></i>${l}</button>`).join('');
 document.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{if(cur==='splash'||cur==null)return;const [k,,,f]=SN[b.dataset.sn];notify(k,f())});
 $('#replay').onclick=boot;
-
-/* fit the phone to the viewport */
-const holder=$('#holder'),dev=$('#dev');
 const dds=[...document.querySelectorAll('.dd')];
 dds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)dds.forEach(o=>{if(o!==d)o.open=false})}));
 document.querySelectorAll('.dd .ctl').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('button'))c.closest('.dd').open=false}));
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))dds.forEach(d=>d.open=false)});
+
+/* fit the phone to the viewport */
+const holder=$('#holder'),dev=$('#dev');
 const ro=new ResizeObserver(fit);function fit(){const narrow=innerWidth<=760,sd=document.querySelector('.side'),availH=innerHeight-(narrow?24:32+sd.offsetHeight+44),availW=Math.min(innerWidth-24,384);
- const k=Math.min(1,availH/828,availW/384);dev.style.transform=`scale(${k})`;holder.style.width=384*k+'px';holder.style.height=828*k+'px'}
+ const k=Math.min(1,availH/760,availW/360);dev.style.transform=`scale(${k})`;holder.style.width=360*k+'px';holder.style.height=760*k+'px'}
 ro.observe(document.body);fit();
 const tick=()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,20000);
 ambient();boot();
