@@ -516,6 +516,8 @@
 if(window.__L==='en'){document.documentElement.lang='en';document.documentElement.classList.add('i18n-wait');
 document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500);}})();
 </script>
+<link rel="stylesheet" href="flowlinks.css?v=1">
+<script src="flowlinks.js?v=1" defer></script>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -615,18 +617,13 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
   <section class="panel glass reveal cs" aria-labelledby="t-archi">
     <h2 id="t-archi"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Architecture de l’information</span></h2>
     <p class="intro">Le <strong>user flow</strong> de la web app en <strong>mobile first</strong> a été conçu afin de permettre au conducteur de renseigner ses informations personnelles, définir ses préférences, planifier ses trajets avant de monter dans son véhicule et consulter un bilan des événements à la fin du trajet. Le userflow s’articule autour de <strong>trois grandes étapes</strong> : l’inscription ou la connexion à la plateforme, la configuration des préférences du profil et la planification du trajet.</p>
-    <div class="fgroups">
-      <div class="fgroup"><h3>Splash screen</h3><ol><li>Splash screen</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup"><h3>Sign in / Log in</h3><ol><li>Sign in</li><li>Log in</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup"><h3>Profile preferences</h3><ol><li>Car registration</li><li>Favorite Address</li><li>Personal details</li><li>Profile picture</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup"><h3>Home</h3><ol><li>Home</li><li>All trips</li><li>Last trip report</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup"><h3>Trip planification</h3><ol><li>Trip planification</li><li>Driving mode</li><li>Passenger</li><li>Trip overview</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup"><h3>Settings</h3><ol><li>Account</li><li>Profile details</li><li>Time session</li><li>Stop services</li><li>POI</li><li>Digital assistant</li></ol></div>
+    <div class="fgroups fx" data-mq="(max-width:700px)" data-fx='[{"f":"splash","t":"sign"},{"f":"splash","t":"login"},{"f":"sign","t":"car"},{"f":"login","t":"home","p":"l-l","via":"car","g":26,"om":8},{"f":"car","t":"fav"},{"f":"fav","t":"pers"},{"f":"pers","t":"pic"},{"f":"pic","t":"home"},{"f":"home","t":"trips"},{"f":"trips","t":"last"},{"f":"last","t":"plan"},{"f":"plan","t":"drive"},{"f":"drive","t":"pass"},{"f":"pass","t":"over"},{"f":"over","t":"settings"}]'>
+      <div class="fgroup"><h3>Splash screen</h3><ol><li data-n="splash">Splash screen</li></ol></div>
+      <div class="fgroup pair"><h3>Sign in / Log in</h3><ol><li data-n="login">Log in</li><li data-n="sign">Sign in</li></ol></div>
+      <div class="fgroup"><h3>Profile preferences</h3><ol><li data-n="car">Car registration</li><li data-n="fav">Favorite Address</li><li data-n="pers">Personal details</li><li data-n="pic">Profile picture</li></ol></div>
+      <div class="fgroup"><h3>Home</h3><ol><li data-n="home">Home</li><li data-n="trips">All trips</li><li data-n="last">Last trip report</li></ol></div>
+      <div class="fgroup"><h3>Trip planification</h3><ol><li data-n="plan">Trip planification</li><li data-n="drive">Driving mode</li><li data-n="pass">Passenger</li><li data-n="over">Trip overview</li></ol></div>
+      <div class="fgroup" data-n="settings"><h3>Settings</h3><ol><li data-n="acc">Account</li><li data-n="prof">Profile details</li><li data-n="time">Time session</li><li data-n="stop">Stop services</li><li data-n="poi">POI</li><li data-n="ass">Digital assistant</li></ol></div>
     </div>
   </section>
   <section class="panel glass reveal cs" aria-labelledby="t-low">

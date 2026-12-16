@@ -549,6 +549,8 @@
 if(window.__L==='en'){document.documentElement.lang='en';document.documentElement.classList.add('i18n-wait');
 document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500);}})();
 </script>
+<link rel="stylesheet" href="flowlinks.css?v=1">
+<script src="flowlinks.js?v=1" defer></script>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -647,13 +649,11 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
   <section class="panel glass reveal cs" aria-labelledby="t-archi">
     <h2 id="t-archi"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Architecture de l’information</span></h2>
     <p class="intro">L’architecture de l’information a été pensée pour <strong>guider l’utilisateur de manière progressive et intuitive</strong>, en réduisant la complexité liée à la configuration en réalité augmentée. Le parcours débute par un écran splash, suivi d’une <strong>phase de calibrage</strong> essentielle pour la détection du plan et la mise en contexte AR. L’utilisateur accède ensuite à une <strong>bibliothèque centrale de composants</strong>, point d’entrée principal de sélection. Une fois le composant placé dans la scène, l’architecture se déploie en <strong>modules de configuration</strong> organisés par catégories fonctionnelles.</p>
-    <div class="fgroups">
-      <div class="fgroup"><h3>Démarrage</h3><ol><li>Écran splash</li><li>Calibrage</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup"><h3>Sélection</h3><ol><li>Bibliothèque</li></ol></div>
-      <div class="fg-link" aria-hidden="true"><svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v24M2 20l6 7 6-7"/></svg></div>
-      <div class="fgroup par"><h3>Modules de configuration</h3><ol><li>Dimensions</li><li>Inclinaisons</li><li>Bandes</li><li>Couleurs</li><li>Éclairage</li><li>Animations</li></ol></div>
-    </div>
+    <div class="fxbox"><h3>Flowell AR</h3>
+      <div class="fx fx-tree" data-mq="(max-width:1040px)" data-fx='[{"f":"splash","t":"calib","pm":"b@22-t@22"},{"f":"calib","t":"biblio","pm":"b@22-t@22"},{"f":"biblio","t":"dim","pm":"b@22-l"},{"f":"biblio","t":"inc","pm":"b@22-l"},{"f":"biblio","t":"band","pm":"b@22-l"},{"f":"biblio","t":"col","pm":"b@22-l"},{"f":"biblio","t":"ecl","pm":"b@22-l"},{"f":"biblio","t":"ani","pm":"b@22-l"}]'>
+        <ol class="fx-trunk"><li class="start" data-n="splash">Écran splash</li><li data-n="calib">Calibrage</li><li data-n="biblio">Bibliothèque</li></ol>
+        <ol class="fx-row"><li data-n="dim">Dimensions</li><li data-n="inc">Inclinaisons</li><li data-n="band">Bandes</li><li data-n="col">Couleurs</li><li data-n="ecl">Éclairage</li><li data-n="ani">Animations</li></ol>
+      </div></div>
   </section>
   <section class="panel glass reveal cs" aria-labelledby="t-med">
     <h2 id="t-med"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg><span>Wireframes medium fidelity</span></h2>

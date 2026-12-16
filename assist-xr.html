@@ -478,6 +478,8 @@
 if(window.__L==='en'){document.documentElement.lang='en';document.documentElement.classList.add('i18n-wait');
 document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500);}})();
 </script>
+<link rel="stylesheet" href="flowlinks.css?v=1">
+<script src="flowlinks.js?v=1" defer></script>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -582,10 +584,10 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
   <section class="panel glass reveal cs" aria-labelledby="t-archi">
     <h2 id="t-archi"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Architecture de l’information</span></h2>
     <p class="intro">Le user flow du portail et du plugin a été conçu pour offrir une <strong>expérience fluide et cohérente</strong> entre les deux interfaces. Le portail centralise la gestion des appels bCall et eCall, tandis que le plugin s’intègre aux outils des centres d’appel sous forme de <strong>fenêtre interactive personnalisable</strong>, facilitant l’accès et l’interaction avec les données en temps réel (version simplifiée ci-dessous).</p>
-    <div class="flows">
-      <div class="flowbox"><h3>Operator portal</h3><ol class="flow"><li>Launching portal</li><li>Login</li><li>Dashboard</li><li>Beneficiary file</li><li>Beneficiary services</li><li>Case closed</li><li>Re-open case</li></ol></div>
+    <div class="flows fx" data-mq="(max-width:860px)" data-fx='[{"f":"p1","t":"p2"},{"f":"p2","t":"p3"},{"f":"p3","t":"p4"},{"f":"p4","t":"p5"},{"f":"p5","t":"p6"},{"f":"p6","t":"p7"},{"f":"a1","t":"a2"},{"f":"a2","t":"popup"},{"f":"nav","t":"tool"},{"f":"tool","t":"act"},{"f":"act","t":"alert"},{"f":"popup","t":"a3"},{"f":"a3","t":"a1","p":"r-r","via":"popup","g":26,"om":8},{"f":"boxA","t":"boxB","p":"r-l","pm":"b-t","s":"s","a":"both"}]'>
+      <div class="flowbox" data-n="boxA"><h3>Operator portal</h3><ol class="flow"><li data-n="p1">Launching portal</li><li data-n="p2">Login</li><li data-n="p3">Dashboard</li><li data-n="p4">Beneficiary file</li><li data-n="p5">Beneficiary services</li><li data-n="p6">Case closed</li><li data-n="p7">Re-open case</li></ol></div>
       <div class="flow-link" role="img" aria-label="Échanges entre le portail et le plugin"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h50M10 5l-7 7 7 7M46 5l7 7-7 7"/></svg></div>
-      <div class="flowbox"><h3>Assist XR plugin</h3><ol class="flow"><li>Plugin appears</li><li>Plugin connects</li><li class="sub"><p class="sub-t">Pop-up</p><ol><li>Nav bar</li><li>Tool bar</li><li>Operator actions</li><li>System alerts</li></ol></li><li>Session closed</li></ol></div>
+      <div class="flowbox" data-n="boxB"><h3>Assist XR plugin</h3><ol class="flow"><li data-n="a1">Plugin appears</li><li data-n="a2">Plugin connects</li><li class="sub" data-n="popup"><p class="sub-t">Pop-up</p><ol><li data-n="nav">Nav bar</li><li data-n="tool">Tool bar</li><li data-n="act">Operator actions</li><li data-n="alert">System alerts</li></ol></li><li data-n="a3">Session closed</li></ol></div>
     </div>
   </section>
   <section class="panel glass reveal cs" aria-labelledby="t-low">
