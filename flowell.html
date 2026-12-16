@@ -354,6 +354,10 @@
   .shot.zoom img { transition: transform .8s var(--ease); }
   .shot.zoom:hover img { transform: scale(1.04); }
   .shot.zoom { position: relative; }
+  .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #e6eaed; isolation: isolate; }
+  .viewer-frame iframe { display: block; width: 100%; height: 720px; border: 0; }
+  .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .viewer-hint { margin: 0; font-size: .95em; color: #5a5c70; }
   .fl-gallery { --g: 22px; --gv: 16px; --r: 1.4317; container-type: inline-size; margin-top: clamp(20px, 2.6vw, 32px); }
   .fl-grid { --H: calc((100cqw - var(--g) + var(--r) * var(--gv) / 2) / (1.5 * var(--r))); --hr: calc((var(--H) - var(--gv)) / 2); display: grid; grid-template-columns: calc(var(--r) * var(--H)) minmax(0, 1fr); gap: var(--g); align-items: start; }
   .fl-fig { margin: 0; box-sizing: border-box; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #dcdee8; box-shadow: 0 4px 18px rgba(40,40,90,.12); }
@@ -584,6 +588,12 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     <div class="tags-row"><ul class="chips" aria-label="Contexte et outils"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>3 mois</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>3 collaborateurs</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>Tablet</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>Adobe Xd / Unity</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Conversion ×3</li></ul></div>
     <div class="fl-gallery"><div class="fl-grid"><figure class="fl-fig fl-big"><img src="images/flowell/hero-big.jpg?v=1" width="2156" height="1506" loading="lazy" alt="Écran de l’application Flowell AR sur tablette : réglage des dimensions d’un passage piéton en réalité augmentée."></figure><div class="fl-side"><figure class="fl-fig fl-top"><img src="images/flowell/hero-top.jpg?v=1" width="2156" height="1506" loading="lazy" alt="Écran de l’application Flowell AR : choix de la couleur des bandes du passage piéton."></figure><figure class="fl-fig fl-bot"><img src="images/flowell/hero-bot.jpg?v=1" width="2156" height="1506" loading="lazy" alt="Écran de l’application Flowell AR : choix de l’animation des bandes (clignotement, alternat, chenillard, constant)."></figure></div></div></div>
   </section>
+  <section class="panel glass reveal cs" aria-labelledby="t-viewer">
+    <h2 id="t-viewer"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Visionneuse du wireframe interactif</span></h2>
+    <p class="intro">La <strong>maquette cliquable de l’application iPad</strong>, en format tablette paysage : on ouvre Flowell depuis l’écran d’accueil, on détecte le sol, on place un marquage depuis la bibliothèque, puis on règle ses <strong>dimensions, couleurs, éclairage et animations</strong>.</p>
+    <div class="viewer-frame"><iframe src="visionneuse-flowell/index.html?embed=1" title="Visionneuse du wireframe interactif de l’application Flowell AR" loading="lazy" allow="fullscreen"></iframe></div>
+    <div class="viewer-actions"><p class="viewer-hint">Toucher l’icône Flowell, puis suivre les indications sous la tablette.</p><a class="btn" href="visionneuse-flowell/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
+  </section>
   <section class="panel glass reveal cs" aria-labelledby="t-gestion">
     <h2 id="t-gestion"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/></svg><span>Gestion de projet</span></h2>
     <p class="intro">Le projet Flowell AR a été mené en <strong>collaboration étroite entre un chef de projet, un développeur Unity et moi le designer UX/UI</strong>. L’organisation s’appuyait sur un fonctionnement en cycles courts avec des <strong>sprints de 2 semaines</strong>, ponctués de livraisons d’avancement régulières et de points de validation avec le client.</p>
@@ -720,6 +730,14 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     }, { passive: true });
   }
 
+  (function () {
+    var fr = document.querySelector('.viewer-frame iframe');
+    if (!fr) return;
+    window.addEventListener('message', function (e) {
+      if (e.source !== fr.contentWindow || !e.data || !e.data.flowellViewerH) return;
+      fr.style.height = Math.min(1400, e.data.flowellViewerH) + 'px';
+    });
+  })();
   // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
   if (window.matchMedia('(pointer:fine)').matches) {
     var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), lab = document.querySelector('.cur-label');
@@ -727,7 +745,10 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     var mx = -100, my = -100, x = -100, y = -100, w = 34, h = 34, tw = 34, th = 34, tx = -100, ty = -100, seen = false;
     var sel = 'a, button, [role="button"], .card, .chips li';
     function pad(n) { return ('0000' + Math.round(n)).slice(-4); }
+    var inV = false;
+    function enterV() { if (inV) return; inV = true; root.classList.remove('has-cursor'); ring.classList.remove('is-hover', 'is-down'); seen = false; }
     document.addEventListener('pointermove', function (e) {
+      if (inV || (e.target.closest && e.target.closest('.viewer-frame'))) { enterV(); return; }
       mx = e.clientX; my = e.clientY;
       if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-cursor'); }
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
@@ -745,6 +766,18 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
+    var vfr = document.querySelector('.viewer-frame');
+    if (vfr) {
+      vfr.addEventListener('pointerenter', enterV);
+      vfr.addEventListener('pointerleave', function (e) {
+        if (!inV) return;
+        inV = false; mx = e.clientX; my = e.clientY;
+        x = tx = mx - 17; y = ty = my - 17; w = h = tw = th = 34;
+        dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+        lab.textContent = 'x ' + pad(mx) + ' · y ' + pad(my);
+        seen = true; root.classList.add('has-cursor');
+      });
+    }
     var last = performance.now();
     (function loop(now) {
       var dt = Math.min(48, Math.max(1, (now || last) - last)); last = now || last;
