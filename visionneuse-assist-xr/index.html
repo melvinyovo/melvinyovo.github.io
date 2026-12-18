@@ -282,6 +282,9 @@ input[type=range]{height:28px}input[type=range]::-webkit-slider-thumb{width:18px
 #ring,#tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .35s ease}#ring{border:3px solid #35b6ff;border-radius:14px;box-shadow:0 0 0 6px rgba(53,182,255,.3)}#ring.on,#tip.on{opacity:1}#ring.on{animation:rin .6s cubic-bezier(.32,.72,0,1)}@keyframes rin{from{transform:scale(1.35);opacity:0}}
 #tip{left:0;top:0;max-width:340px;padding:10px 14px;border-radius:10px;background:#12202a;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 8px 26px rgba(0,0,0,.35),0 0 0 1px rgba(53,182,255,.6)}
 
+html.emb #stage{overflow:visible}
+html.emb #fit{box-shadow:0 14px 32px -14px rgba(10,30,40,.30),0 2px 10px rgba(10,30,40,.12)}
+
 </style></head>
 <body>
 <h1 class="sr">Assist XR, visionneuse interactive du portail opérateur et du plugin</h1>
@@ -1335,7 +1338,7 @@ function timer() { const e = $('#tm'); if (e) e.textContent = mmss((Date.now() -
 function waits() { /* Au-delà de 8 min, une carte reste en bout de frise et les suivantes s'empilent dessus */
   $$('[data-w]').forEach(e => { const c = S.calls.find(c => c.id === e.dataset.w); if (c) e.textContent = mmss(wait(c) * 60); }); layout(); }
 let n = 0; setInterval(() => { timer(); waits(); if (++n % 2 === 0 && $('#up')) $('#up').textContent = clock(); }, 1000);
-const EMB = /[?&]embed=1/.test(location.search); function postH() { try { parent.postMessage({ assistViewerH: Math.ceil(1192 * K + 32 + (($('#dock') || {}).offsetHeight || 0)) }, '*'); } catch (e) {} }
+const EMB = /[?&]embed=1/.test(location.search); if (EMB) document.documentElement.classList.add('emb'); function postH() { try { parent.postMessage({ assistViewerH: Math.ceil(1192 * K + 32 + (($('#dock') || {}).offsetHeight || 0)) }, '*'); } catch (e) {} }
 let K = 1; function fit() { const s = $('#stage'), w = s.clientWidth, h = s.clientHeight; K = EMB ? Math.max(.1, (w - 32) / 1920) : Math.max(.1, Math.min((w - 32) / 1920, (h - 32) / 1192)); $('#fit').style.transform = `translate(${(w - 1920 * K) / 2}px,${(h - 1192 * K) / 2}px) scale(${K})`; if (V3.scale) V3.scale.v = K; if (EMB) postH(); }
 const ro = new ResizeObserver(fit); ro.observe($('#stage'));
 let lt = 0; (function loop(t) { const d = Math.min(.1, (t - lt) / 1e3 || 0); lt = t; if (S.playing && $('#rg')) { S.rt += d * S.rate; if (S.rt >= V3.DUR) { S.rt = V3.DUR; S.playing = false; if (S.rpl === true) { S.rpl = 'vu'; S.rw = 0; } } rep(); }
