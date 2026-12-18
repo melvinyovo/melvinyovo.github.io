@@ -326,14 +326,14 @@
   .back:hover { background: #fff; }
   .cs h2 { margin: 0 0 clamp(14px, 1.8vw, 22px); color: #3d3f4d; }
   .cs .intro { margin: 0 0 clamp(20px, 2.6vw, 32px); max-width: 1100px; font-size: clamp(17px, 1.6vw, 22px); color: var(--text-muted); }
-  .cs h2 { display: flex; align-items: center; gap: clamp(10px, 1.2vw, 16px); }
-  .cs h2 .h-ic { width: .8em; height: .8em; flex: none; color: #3d3f4d; }
+  .cs h2 { display: flex; align-items: flex-start; gap: clamp(10px, 1.2vw, 16px); }
+  .cs h2 .h-ic { width: .8em; height: .8em; flex: none; color: #3d3f4d; margin-top: .175em; margin-top: calc((1lh - .8em) / 2); }
   .cs strong, .lead strong { font-weight: 600; color: #2d2e44; }
   .rcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 24px); margin: 0 0 clamp(20px, 2.6vw, 32px); }
   .rcard { padding: clamp(18px, 2vw, 26px); border-radius: 22px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 4px 18px rgba(60,60,120,.07), inset 0 1px 0 #fff; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
   .rcard:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(79,70,229,.15), inset 0 1px 0 #fff; }
-  .rcard h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
-  .rcard h3 .h-ic { width: 26px; height: 26px; flex: none; color: #3d3f4d; }
+  .rcard h3 { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; }
+  .rcard h3 .h-ic { width: 26px; height: 26px; flex: none; color: #3d3f4d; margin-top: calc((1lh - 26px) / 2); }
   .rcard p { margin: 0; color: var(--text-muted); font-size: clamp(16px, 1.45vw, 19px); }
   .carousel { position: relative; }
   .car-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 0; outline-offset: 4px; padding: 0; margin-bottom: 0; }
