@@ -391,6 +391,13 @@
     .card { padding: 10px 10px 18px; }
     .card h3, .card .card-title { font-size: 20px; }
   }
+  /* mobile : les 3 tags restent sur une seule ligne et se redimensionnent avec la largeur */
+  @media (max-width: 560px) {
+    .home-hero .copy { min-width: 0; }
+    .home-hero .roles { flex-wrap: nowrap; gap: 1.6vw; min-width: 0; }
+    .home-hero .roles li { flex: 0 1 auto; min-width: 0; white-space: nowrap; font-size: clamp(7.5px, 2.55vw, 14px); padding: .5em .7em; gap: .35em; }
+    .home-hero .roles svg { width: 1.15em; height: 1.15em; }
+  }
 
   .i18n-wait body { visibility: hidden; }
 
