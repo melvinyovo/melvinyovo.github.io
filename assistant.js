@@ -340,9 +340,9 @@
   function readTime(t) { return 4200 + (EN ? t[2] : t[1]).length * 60; }
 
   /* la bulle reste masquée tant que la navigation Précédent / Suivant entre projets est à l’écran */
-  var navVis = false, navEl = document.querySelector('.band-nav');
+  var navVis = false, userOpen = false, navEl = document.querySelector('.band-nav');
   function render(t) {
-    if (navVis) return;
+    if (navVis && !userOpen) return;
     cur = t;
     var k = KIND[t[0]];
     kind.innerHTML = svg(k.d) + '<span>' + (EN ? k.en : k.fr) + '</span>';
@@ -354,11 +354,12 @@
     root.classList.add('open', 'seen'); root.classList.remove('nudge'); btn.setAttribute('aria-expanded', 'true');
   }
   function hide() {
+    userOpen = false;
     clearTimeout(hideT); clearTimeout(rotT); clearTimeout(typing);
     root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
   }
   if (navEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { navVis = e.isIntersecting; if (navVis) hide(); }); }, { threshold: 0 }).observe(navEl);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { navVis = e.isIntersecting; if (!navVis) userOpen = false; else if (!userOpen) hide(); }); }, { threshold: 0 }).observe(navEl);
   }
   function later(fn, ms) {
     var t = setTimeout(function wait() { if (hovered || (root.contains(document.activeElement) && document.activeElement !== btn)) { t = setTimeout(wait, 1200); hideT = t; return; } fn(); }, ms);
@@ -408,11 +409,15 @@
     });
   }
   function replay() {
-    store('ma-off-' + page, '0'); hide();
+    store('ma-off-' + page, '0'); hide(); userOpen = navVis; /* choix explicite : on ouvre même près de la navigation */
     if (key === 'hero' || /^z/.test(key)) {
       var list = cfg.intro, idx = key === 'hero' ? heroIdx++ % list.length : +key.slice(1);
       render(list[idx]); later(hide, readTime(list[idx]));
-    } else if (secTips[key]) { render(secTips[key]); later(hide, readTime(secTips[key])); }
+    } else {
+      /* section sans conseil dédié (ex. près de Précédent/Suivant) : on retombe sur un message d’introduction */
+      var tip = secTips[key] || cfg.intro[heroIdx++ % cfg.intro.length];
+      render(tip); later(hide, readTime(tip));
+    }
   }
   btn.addEventListener('click', function () { if (root.classList.contains('open')) { hide(); store('ma-off-' + page, '1'); } else replay(); });
   x.addEventListener('click', function () { hide(); store('ma-off-' + page, '1'); btn.focus(); });
