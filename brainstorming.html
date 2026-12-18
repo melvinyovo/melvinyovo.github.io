@@ -522,6 +522,11 @@
   }
   @media (max-width: 380px) { .js .nav .brand span { display: none; } }
   .i18n-wait body { visibility: hidden; }
+  /* Performance : le flou d’arrière-plan reste sur la barre de navigation ; les panneaux ont un fond plus dense, sans flou */
+  .glass:not(.nav) { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.8); }
+  .liquid-ok .btn.liquid { -webkit-backdrop-filter: blur(8px) saturate(180%); backdrop-filter: blur(8px) saturate(180%); }
+  .cur-ring { contain: layout style; }
+  .cur-label { contain: layout paint style; }
 </style>
 <script>
 (function(){var l='fr';try{l=localStorage.getItem('lang')||'fr'}catch(e){}window.__L=l==='en'?'en':'fr';
@@ -677,13 +682,17 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
 
   // Reflet qui suit le pointeur
   if (window.matchMedia('(pointer:fine)').matches) {
+    /* position relue une seule fois par panneau, écriture groupée à l’image suivante */
+    var sg = null, sr = null, sx = 0, sy = 0, sraf = 0;
+    function sflush() { sraf = 0; if (!sg) return; sg.style.setProperty('--mx', (sx - sr.left) + 'px'); sg.style.setProperty('--my', (sy - sr.top) + 'px'); }
     document.addEventListener('pointermove', function (ev) {
       var g = ev.target.closest && ev.target.closest('.glass');
-      if (!g) return;
-      var r = g.getBoundingClientRect();
-      g.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-      g.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+      if (!g) { sg = null; return; }
+      if (g !== sg) { sg = g; sr = g.getBoundingClientRect(); }
+      sx = ev.clientX; sy = ev.clientY;
+      if (!sraf) sraf = requestAnimationFrame(sflush);
     }, { passive: true });
+    window.addEventListener('scroll', function () { sg = null; }, { passive: true });
   }
 
   // Curseur tech : point exact + réticule qui suit en douceur et s'accroche aux éléments cliquables
@@ -697,30 +706,40 @@ document.write('<script src="i18n-en.js"><\/script>');setTimeout(function(){docu
       mx = e.clientX; my = e.clientY;
       if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-cursor'); }
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      lab.textContent = 'x ' + pad(mx) + ' · y ' + pad(my);
       var t = e.target.closest ? e.target.closest(sel) : null;
       if (t) {
-        var r = t.getBoundingClientRect(), p = 6;
-        tx = r.left - p; ty = r.top - p; tw = r.width + 2 * p; th = r.height + 2 * p;
+        if (t !== curT) { /* la position n’est relue que lorsque la cible change */
+          curT = t; var r = t.getBoundingClientRect(), p = 6;
+          tx = r.left - p; ty = r.top - p; tw = r.width + 2 * p; th = r.height + 2 * p;
+        }
         ring.classList.add('is-hover');
       } else {
-        tw = th = 34; tx = mx - 17; ty = my - 17;
+        curT = null; tw = th = 34; tx = mx - 17; ty = my - 17;
         ring.classList.remove('is-hover');
       }
+      kick();
     }, { passive: true });
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
     document.documentElement.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); seen = false; });
-    var last = performance.now();
-    (function loop(now) {
+    /* Boucle à la demande : elle s’arrête dès que le réticule a rejoint sa cible, et le texte des coordonnées n’est réécrit que s’il change */
+    var last = performance.now(), raf = 0, ls = '', curT = null;
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function frame(now) {
+      raf = 0;
       var dt = Math.min(48, Math.max(1, (now || last) - last)); last = now || last;
       var k = calm ? 1 : 1 - Math.pow(1 - 0.85, dt / 16.7);
       x += (tx - x) * k; y += (ty - y) * k; w += (tw - w) * k; h += (th - h) * k;
+      var rest = Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2 && Math.abs(tw - w) < .2 && Math.abs(th - h) < .2;
+      if (rest) { x = tx; y = ty; w = tw; h = th; }
       ring.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       ring.style.width = w + 'px'; ring.style.height = h + 'px';
       lab.style.transform = 'translate(' + (mx + 22) + 'px,' + (my + 20) + 'px)';
-      requestAnimationFrame(loop);
-    })();
+      var s = 'x ' + pad(mx) + ' · y ' + pad(my);
+      if (s !== ls) { ls = s; lab.textContent = s; }
+      if (!rest) raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener('scroll', function () { curT = null; }, { passive: true });
   }
 
   // Progression de lecture
