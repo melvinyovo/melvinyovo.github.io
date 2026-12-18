@@ -339,7 +339,10 @@
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} }
   function readTime(t) { return 4200 + (EN ? t[2] : t[1]).length * 60; }
 
+  /* la bulle reste masquée tant que la navigation Précédent / Suivant entre projets est à l’écran */
+  var navVis = false, navEl = document.querySelector('.band-nav');
   function render(t) {
+    if (navVis) return;
     cur = t;
     var k = KIND[t[0]];
     kind.innerHTML = svg(k.d) + '<span>' + (EN ? k.en : k.fr) + '</span>';
@@ -353,6 +356,9 @@
   function hide() {
     clearTimeout(hideT); clearTimeout(rotT); clearTimeout(typing);
     root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+  }
+  if (navEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { navVis = e.isIntersecting; if (navVis) hide(); }); }, { threshold: 0 }).observe(navEl);
   }
   function later(fn, ms) {
     var t = setTimeout(function wait() { if (hovered || (root.contains(document.activeElement) && document.activeElement !== btn)) { t = setTimeout(wait, 1200); hideT = t; return; } fn(); }, ms);
