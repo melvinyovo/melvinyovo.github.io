@@ -70,12 +70,13 @@
     box.insertBefore(svg, box.firstChild);
     var paths = [];
 
-    function rect(n, cr) { var r = n.getBoundingClientRect(); return { l: r.left - cr.left, t: r.top - cr.top, w: r.width, h: r.height }; }
+    /* positions en coordonnées de mise en page (offsetLeft/Top) : insensibles aux transformations (animation d'apparition, survol) */
+    function rect(n) { var l = 0, t = 0, e = n; while (e && e !== box) { l += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return { l: l, t: t, w: n.offsetWidth, h: n.offsetHeight }; }
     function draw() {
       raf = 0;
       var narrow = mq ? window.matchMedia(mq).matches : false;
       box.classList.toggle('fx-narrow', narrow);
-      var cr = box.getBoundingClientRect(), cw = Math.round(cr.width), ch = Math.round(cr.height);
+      var cr = null, cw = box.offsetWidth, ch = box.offsetHeight;
       svg.setAttribute('width', cw); svg.setAttribute('height', ch);
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var defs = el('defs', {}); defs.appendChild(marker(id + 'g', COL)); defs.appendChild(marker(id + 'i', ACC)); svg.appendChild(defs);
