@@ -474,6 +474,12 @@
   .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.6vw, 20px); }
   .g3.sq .shot img { aspect-ratio: 1; object-fit: cover; }
   @media (max-width: 700px) { .g3 { grid-template-columns: repeat(2, 1fr); } }
+  /* mobile : galerie VR limitée aux 4 premières captures, une seule maquette par niveau de fidélité */
+  @media (max-width: 560px) {
+    [aria-labelledby="t-vr"] .g3 .shot:nth-child(n+5) { display: none; }
+    [aria-labelledby="t-low"] .g3 .shot:nth-child(n+2), [aria-labelledby="t-med"] .g3 .shot:nth-child(n+2), [aria-labelledby="t-high"] .g3 .shot:nth-child(n+2) { display: none; }
+    [aria-labelledby="t-low"] .g3, [aria-labelledby="t-med"] .g3, [aria-labelledby="t-high"] .g3 { grid-template-columns: 1fr; }
+  }
   .viewer-frame { position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 24px rgba(40,40,90,.14); background: #e6eaed; isolation: isolate; }
   .viewer-frame iframe { display: block; width: 100%; height: 640px; border: 0; }
   .viewer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }

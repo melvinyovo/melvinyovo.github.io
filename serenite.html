@@ -317,6 +317,10 @@
   .cs h2 { display: flex; align-items: flex-start; gap: clamp(10px, 1.2vw, 16px); }
   .cs h2 .h-ic { width: .8em; height: .8em; flex: none; color: #3d3f4d; margin-top: .175em; margin-top: calc((1lh - .8em) / 2); }
   @media (max-width: 560px) { .cs h2 { font-size: clamp(21px, 6.4vw, 32px); white-space: nowrap; } }
+  /* mobile : seulement les 2 premiers écrans en low et high fidelity */
+  @media (max-width: 560px) {
+    [aria-labelledby="t-low"] .phones .shot:nth-child(n+3), [aria-labelledby="t-high"] .phones .shot:nth-child(n+3) { display: none; }
+  }
   .cs strong, .lead strong { font-weight: 600; color: #2d2e44; }
   .rcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 24px); margin: 0 0 clamp(20px, 2.6vw, 32px); }
   .rcard { padding: clamp(18px, 2vw, 26px); border-radius: 22px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 4px 18px rgba(60,60,120,.07), inset 0 1px 0 #fff; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
